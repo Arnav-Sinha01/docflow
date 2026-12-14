@@ -1,21 +1,15 @@
-# DocFlow: receipts and invoices in, validated data out
+# DocFlow
 
 [![CI](https://github.com/Arnav-Sinha01/docflow/actions/workflows/ci.yml/badge.svg)](https://github.com/Arnav-Sinha01/docflow/actions/workflows/ci.yml)
-![Python](https://img.shields.io/badge/python-3.10%20%7C%203.12-3776ab)
-![Postgres](https://img.shields.io/badge/PostgreSQL-16-336791)
-![MCP](https://img.shields.io/badge/MCP-server-black)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
-DocFlow is an intelligent-document-processing (IDP) service. It reads receipts and invoices (PDFs, scans and phone photos),
-extracts structured data with OCR and a local LLM, and checks the arithmetic. Documents it can trust are **auto-approved**.
-The rest go to a **human review queue** with the reason attached. Around the core it has the pieces a finance or
-ops team would actually wire up:
+DocFlow reads receipts and invoices (PDFs, scans and phone photos), pulls out the merchant, date, line items, tax and
+total, and checks that the numbers add up. If they do, the document is approved automatically. If they don't, it goes
+to a review queue with the reason, and a person approves, rejects or corrects it.
 
-- **REST API:** FastAPI, idempotent uploads, review actions with an audit trail, CSV export and spend reports.
-- **Storage:** PostgreSQL (SQLite for local use), tested on both.
-- **Agent access:** an **MCP server**, plus a **tool-calling agent** on a local model that answers "how much did we spend at X?" from SQL.
-- **RPA:** a **Playwright bot** that logs into a supplier portal and harvests new invoices.
-- **Automation:** an **n8n workflow** that alerts reviewers and posts a daily digest, using signed webhooks.
+Around the extraction there are the parts that usually come with it in a real setup: a FastAPI service on PostgreSQL,
+an MCP server and a small tool-calling agent for asking questions about the data, a Playwright bot that downloads
+invoices from a supplier portal, and an n8n workflow that alerts reviewers.
 
 ```mermaid
 flowchart LR
@@ -44,99 +38,110 @@ flowchart LR
 
 ## Results
 
-Evaluated on **[CORD v2](https://huggingface.co/datasets/naver-clova-ix/cord-v2)**: real Indonesian restaurant and shop
-receipts with labelled totals, taxes, discounts, payments and line items. All rule and prompt work used the validation
-split (100 receipts) and the train split (800). The **test split (100 receipts)** is reported below, twice: from the
-dataset's own OCR text (extraction and validation alone), and from the **receipt photos** through RapidOCR (the full
-pipeline).
+Measured on the test split of [CORD v2](https://huggingface.co/datasets/naver-clova-ix/cord-v2): 100 real receipts from
+Indonesian shops and restaurants, with labelled totals, taxes, discounts, payments and line items. All my rule and
+prompt work used the validation split (100 receipts) and the train split (800). Each setup was run on the dataset's own
+OCR text, which measures extraction on its own, and on the receipt photos through RapidOCR, which is the whole pipeline.
 
 | Input | Extractor | Totals correct | Field F1 | Item F1 | Auto-approved | Correct when auto-approved | LLM used | Extraction p50 / p95 |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
 | Dataset text | Regex rules only | 82% | 0.875 | 0.779 | 67% | 97.0% | 0% | 0.1 ms / 0.2 ms |
 | Dataset text | LLM only | 75% | 0.817 | 0.712 | 42% | 97.6% | 100% | 8.3 s / 17.6 s |
-| Dataset text | **Cascade** (rules, LLM on failure) | **88%** | **0.894** | **0.813** | **77%** | **97.4%** | 33% | 0.2 ms / 12.9 s |
+| Dataset text | **Cascade** | **88%** | **0.894** | **0.813** | **77%** | **97.4%** | 33% | 0.2 ms / 12.9 s |
 | Photo → RapidOCR | Regex rules only | 66% | 0.768 | 0.618 | 45% | 95.6% | 0% | 0.3 ms / 0.7 ms |
 | Photo → RapidOCR | LLM only | 65% | 0.735 | 0.555 | 28% | 100% | 100% | 7.4 s / 18.0 s |
 | Photo → RapidOCR | **Cascade** | **72%** | **0.791** | 0.595 | **54%** | **96.3%** | 55% | 5.2 s / 16.6 s |
 
-- **The cascade is the shipped default.** It gets 6 more points of totals right than rules alone and auto-approves 10 more
-  receipts per hundred at the same precision, while calling the model for only a third of documents. Two thirds of receipts cost about a millisecond.
-- **Why not send everything to the LLM?** Alone, Qwen2.5-3B is less accurate than the rules (75% vs 82% of totals),
-  about 65,000x slower (8.3 s vs 0.13 ms per receipt), and auto-approves far fewer receipts. A small local model is most useful as the fallback for
-  receipts the rules cannot reconcile, and that is where the cascade's gains come from.
-- **Validation keeps photos safe even when OCR is messy.** From photos, totals drop to 72%, but the receipts that skip
-  review are still 96.3% correct: misread digits usually break the arithmetic, so those receipts land in the review queue.
-- **"Auto-approved" is the number that matters to a finance team:** a receipt that skips human review was right
-  97.4% of the time. Every other receipt waits in the review queue with the reason attached.
-- Per-field scores, latency and every prediction are in [`evals/results/`](evals/results).
+"Cascade" means rules first, and the LLM only when the rules' result doesn't add up. It's the default. Compared with
+rules alone it gets 6 more totals right per hundred receipts and auto-approves 10 more at about the same precision. The
+model is called for a third of the receipts, so the other two thirds still take about a millisecond.
 
-### How the test set was used (and why there are two runs)
+Running the LLM on everything is worse. On its own, Qwen2.5-3B gets 75% of totals against 82% for the rules, takes
+8.3 s per receipt instead of 0.13 ms, and auto-approves far fewer. It works better as a fallback for the receipts the
+rules can't reconcile.
 
-The first test run, made with the rules as they stood after validation work, scored **76%** totals and only **87.1%**
-correct among auto-approved receipts, against 89% and 98.6% on validation. The rules had been fitted to the layouts in
-the validation split. While confirming the drop, I read four test receipts, then switched to the **train split** for
-the error analysis so that the fixes would come from data the test set does not contain. The failure types were:
+Photos are harder: totals drop to 72%. The receipts that still get auto-approved are 96.3% correct, though, because a
+misread digit usually breaks the arithmetic and the receipt goes to review instead.
 
-- item-count lines (`Total Item: 3`) read as the total;
-- `SUB. TOTAL` not recognised as a subtotal;
-- register abbreviations for the total (`TL`, `DUE`, `Amount:`, `Netto`);
-- most importantly, **no check that the total covers the line items** when a receipt has no subtotal.
+The column I watch most is "correct when auto-approved", since those receipts never get looked at by a person.
+Per-field scores, latencies and every prediction are in [`evals/results/`](evals/results).
 
-The new `items_exceed_total` rule now sends those receipts to the LLM or to review instead of approving them.
-On train, totals went from 75.9% to 87.6% and auto-approved precision from 93.4% to 98.5%. The table above is the
-second and final test run. Both runs are disclosed here because a test set that has been looked at is no longer fully
-blind.
+### The test set was used twice
 
+My first test run got 76% of totals right, and only 87.1% of the auto-approved receipts were correct. The same rules
+had scored 89% and 98.6% on validation, so they were overfitted to the validation layouts. I read four test receipts
+while confirming the drop, then moved the error analysis to the train split so the fixes wouldn't come from test data.
+The main problems were:
 
-## How the pieces work
+- item-count lines like `Total Item: 3` were read as the total
+- `SUB. TOTAL` wasn't recognised as a subtotal
+- register abbreviations for the total (`TL`, `DUE`, `Amount:`, `Netto`) were missed
+- nothing checked that the total covers the line items when a receipt has no subtotal (the important one)
 
-**Extraction cascade.** Most receipts are regular enough for keyword rules, which are free and take about 1 ms. Every
-result is checked by deterministic business rules:
+I added an `items_exceed_total` check, which sends those receipts to the LLM or to review. On train, totals went from
+75.9% to 87.6% and auto-approved precision from 93.4% to 98.5%. The table above is the second test run. I'm reporting
+both because a test set you've already looked at isn't fully blind any more.
 
-- the items sum to the subtotal;
-- subtotal + tax + service − discount equals the total (tax-inclusive and tax-exclusive printing both accepted);
-- cash − change equals the total;
-- a total exists and is positive.
+## How it works
 
-Only documents that fail go to the LLM (Qwen2.5-3B in Ollama). Its output is constrained to the `Receipt` JSON schema,
-with every key required but nullable, because optional keys let a small model silently drop fields. It gets one worked
-example and is retried with the validation error if its JSON doesn't parse. Whatever still fails reconciliation waits
-for a person, with the reason attached.
+### Extraction
 
-**Amounts are parsed once, carefully.** The model copies amounts exactly as printed (`45.000`, `1,234.50`, `Rp 60.000`), and a
-single audited parser turns them into `Decimal`s. That keeps the model from doing arithmetic, which small models get wrong.
+Most receipts are regular enough for keyword rules, which take about a millisecond. Every result then goes through the
+same checks:
 
-**Human in the loop.** Reviewers can `approve`, `reject` or `correct`. A correction is schema-validated and re-checked by
-the same rules: a fix that still doesn't add up stays in the queue. Every action is written to an append-only
-`review_events` table, and re-uploading the same bytes returns the existing document (SHA-256 de-duplication).
+- line items sum to the subtotal
+- subtotal + tax + service − discount = total (receipts print tax both included and excluded; both are accepted)
+- cash − change = total
+- there is a total and it's positive
 
-**Agents.** `docflow/tools.py` defines the operations once: search, details, review queue, spend by merchant or month,
-queue stats and approve. They are exposed three ways:
+Only receipts that fail go to the LLM (Qwen2.5-3B through Ollama). Its output is constrained to the `Receipt` JSON
+schema. Every key is required but nullable, because with optional keys the small model tended to just leave fields
+out. The prompt has one worked example, and if the JSON doesn't validate the model gets one retry with the error.
+Anything that still doesn't reconcile goes to the review queue.
+
+The model copies amounts as they're printed (`45.000`, `1,234.50`, `Rp 60.000`) and a single parser converts them to
+`Decimal`, so the model never does arithmetic. 3B models are bad at it.
+
+### Review
+
+Reviewers can approve, reject or correct. A correction is validated against the schema and re-checked with the same
+rules, so a fix that still doesn't add up stays in the queue. Every action is written to an append-only
+`review_events` table. Uploading the same file twice returns the existing document (SHA-256 of the bytes).
+
+### Agent access
+
+The operations (search, document details, review queue, spend by merchant or month, queue stats and approve) are
+defined once in `docflow/tools.py` and exposed three ways:
 
 | Interface | Run | Notes |
 |---|---|---|
 | REST | `uvicorn docflow.api:app` | Optional `X-API-Key` auth |
 | MCP server | `python -m docflow.mcp_server` | Read tools carry `readOnlyHint`; approve is the only write |
-| Local agent | `python -m docflow.agent "How much did we spend at each merchant?"` | Ollama tool calling; read-only |
+| Local agent | `python -m docflow.agent "How much did we spend at each merchant?"` | Ollama tool calling, read-only |
 
-The agent has a code-level guardrail. While testing it on the real model, Qwen2.5-3B kept adding a "this year" date filter
-that nobody asked for, which silently emptied the results. Date arguments are now dropped unless the question mentions
-a time period, and the trace records the drop.
+When I tried the agent with the real model, Qwen2.5-3B kept adding a "this year" date filter nobody asked for, which
+quietly returned nothing. Date arguments are now dropped unless the question mentions a time period, and the trace
+shows when that happens.
 
-**RPA.** `rpa/bot.py` signs in to a supplier portal, walks every page of the invoice table, downloads new PDFs and
-uploads them with `source=rpa`. It is idempotent: a state file plus DocFlow's own de-duplication. It retries flaky steps and
-saves a screenshot on failure. `rpa/portal.py` is a mock portal (fictional suppliers) so the whole flow runs locally and in CI.
+### RPA bot
 
-**n8n.** `n8n/docflow-review-alerts.json` is an importable workflow. It verifies DocFlow's HMAC-SHA256 webhook signature
-(timing-safe), fetches flagged documents and alerts a Slack channel, and on weekday mornings posts a queue digest. Tests keep its
-node graph valid and its API paths in sync with the server.
+`rpa/bot.py` logs in to a supplier portal, goes through every page of the invoice table, downloads new PDFs and uploads
+them with `source=rpa`. A state file plus DocFlow's duplicate check make re-runs safe. Flaky steps are retried and a
+screenshot is saved on failure. `rpa/portal.py` is a mock portal with made-up suppliers, so the whole flow runs locally
+and in CI.
 
-## Run it
+### n8n
+
+`n8n/docflow-review-alerts.json` can be imported into n8n. It checks DocFlow's HMAC-SHA256 webhook signature with a
+timing-safe compare, fetches the flagged documents and posts to Slack, and sends a queue summary on weekday mornings. A
+test keeps the node graph valid and checks that the API paths it calls exist.
+
+## Running it
 
 ```bash
 python -m venv .venv && . .venv/bin/activate       # Windows: .venv\Scripts\activate
 pip install -r requirements-dev.txt
-ollama pull qwen2.5:3b                             # optional: the rules path works without a model
+ollama pull qwen2.5:3b                             # optional, the rules work without a model
 uvicorn docflow.api:app --host 127.0.0.1 --port 8000
 
 curl -s -F "file=@receipt.jpg" http://127.0.0.1:8000/v1/documents
@@ -145,7 +150,7 @@ curl -s -X POST http://127.0.0.1:8000/v1/documents/<id>/review -H 'content-type:
      -d '{"action": "correct", "reviewer": "asha", "corrections": {"total": "68.200"}}'
 ```
 
-Full stack (PostgreSQL, Ollama, API, n8n, and the demo portal):
+With Docker (PostgreSQL, Ollama, the API, n8n and the demo portal):
 
 ```bash
 docker compose up -d --build
@@ -154,61 +159,58 @@ docker compose --profile demo up -d portal
 python -m rpa.bot --portal http://127.0.0.1:8100 --docflow http://127.0.0.1:8000
 ```
 
-Configuration is all environment variables (`DOCFLOW_*`, see `.env.example`): database URL, model, extractor
-(`rules` / `llm` / `cascade`), API key, webhook URL and secret, upload limit, arithmetic tolerance.
+Settings are environment variables (`DOCFLOW_*`, see `.env.example`): database URL, model, extractor
+(`rules` / `llm` / `cascade`), API key, webhook URL and secret, upload limit and arithmetic tolerance.
 
 | Endpoint | Purpose |
 |---|---|
-| `POST /v1/documents` | Upload (PDF, PNG, JPG, WEBP, TIFF, BMP). `201` new, `200` + `x-docflow-duplicate` if already seen |
+| `POST /v1/documents` | Upload (PDF, PNG, JPG, WEBP, TIFF, BMP). `201` if new, `200` with `x-docflow-duplicate` if already seen |
 | `GET /v1/documents?q=&status=&date_from=&date_to=` | Search |
 | `GET /v1/documents/{id}` | Fields, validation issues, review history |
-| `GET /v1/review-queue` | Waiting documents with reasons, oldest first |
-| `POST /v1/documents/{id}/review` | `approve` · `reject` · `correct` (409 if already final) |
+| `GET /v1/review-queue` | Documents waiting for review, oldest first |
+| `POST /v1/documents/{id}/review` | `approve`, `reject` or `correct` (409 if already final) |
 | `GET /v1/reports/spend?group_by=merchant\|month` | Approved spend |
-| `GET /v1/stats` · `GET /v1/export.csv` | Queue counts and straight-through rate · accounting export |
-| `POST /v1/ask` | Natural-language question → agent answer + tool trace |
+| `GET /v1/stats`, `GET /v1/export.csv` | Queue counts and straight-through rate; CSV for accounting |
+| `POST /v1/ask` | Question in plain English, answered by the agent, with its tool calls |
 
-## Evaluate it yourself
+## Running the eval
 
 ```bash
-python -m evals.prepare_cord --split validation   # development split (prompt and rule work happened here)
-python -m evals.prepare_cord --split train        # error analysis: labels only, fetched with HTTP range reads
+python -m evals.prepare_cord --split validation   # development split
+python -m evals.prepare_cord --split train        # labels only, fetched with HTTP range reads
 python -m evals.prepare_cord                      # test split
 python -m evals.run_eval --extractor cascade --ocr rapidocr
 ```
 
-## Tests and CI
+Runs save a checkpoint after every receipt, so an interrupted run picks up where it stopped (`--fresh` starts over).
 
-91 tests (89% coverage) cover:
+## Tests
 
-- amount and date parsing, extraction rules and validation;
-- the LLM client against a mock server (schema, retries, outage);
-- the cascade, OCR of PDFs and real images;
-- the full API workflow (review, corrections, idempotency, reports, CSV, API key, signed webhooks);
-- the agent loop and its guardrail;
-- the MCP server through the protocol path;
-- the n8n graph and the eval metrics;
-- an **end-to-end RPA run in a real headless browser**.
+91 tests, 89% coverage. They cover parsing, the rules and validation, the LLM client against a mock server (schema,
+retries, outage), OCR on PDFs and real images, the API workflow (review, corrections, duplicates, reports, CSV, API
+key, signed webhooks), the agent and its guardrail, the MCP server, the n8n graph, the eval metrics, and an end-to-end
+RPA run in a headless browser.
 
-CI runs them on Python 3.10 and 3.12 against SQLite **and PostgreSQL 16**. It then builds the Docker image and pushes a
-photo-only receipt through OCR in the container.
+CI runs them on Python 3.10 and 3.12 against both SQLite and PostgreSQL 16, then builds the Docker image and runs a
+photo-only receipt through OCR inside the container.
 
-## Limitations
+## Known limitations
 
-- OCR is the bigger error source on photos: the cascade gets 88% of totals from clean text but 72% from photos. RapidOCR
-  merges neighbouring rows (`Total... Pay Cash 50.000 Change:9,000`) and glues tokens together (`PB110%`). A
-  layout-aware OCR or a vision-language model reading the photo directly is the next thing to try.
-- Evaluated on Indonesian restaurant receipts (CORD). Invoices with tables spanning pages, or handwriting, would need layout-aware models.
-- The 3B model sometimes adds a currency symbol to answers; amounts themselves come from SQL, never from the model.
-- Schema changes use `create_all`; a real deployment would add Alembic migrations.
+- Most errors on photos come from OCR: 88% of totals from clean text vs 72% from photos. RapidOCR merges neighbouring
+  rows (`Total... Pay Cash 50.000 Change:9,000`) and glues tokens together (`PB110%`). A layout-aware OCR, or a
+  vision-language model reading the photo directly, is what I'd try next.
+- It has only been tested on Indonesian restaurant and shop receipts. Invoices with tables across pages, or
+  handwriting, would need layout-aware models.
+- The 3B model sometimes adds a currency symbol to agent answers. The amounts themselves come from SQL, not the model.
+- Tables are created with `create_all`. A real deployment would need Alembic migrations.
 
 ## Data
 
-CORD v2 (Park et al., 2019, *CORD: A Consolidated Receipt Dataset for Post-OCR Parsing*), CC-BY-4.0, is downloaded at
-eval time and never committed. The per-receipt predictions in `evals/results/` are derived from CORD and shared under
-the same licence. Sample receipts in tests and the portal are generated and fictional.
+CORD v2 (Park et al., 2019, *CORD: A Consolidated Receipt Dataset for Post-OCR Parsing*) is CC BY 4.0. It's
+downloaded when you run the eval and isn't committed. The per-receipt predictions in `evals/results/` are derived from
+it and shared under the same licence. The sample receipts in the tests and the mock portal are generated.
 
-## Tech stack
+## Stack
 
-Python · FastAPI · pydantic · SQLAlchemy 2 · PostgreSQL · PyMuPDF · RapidOCR (ONNX) · Ollama (Qwen2.5-3B) · MCP ·
-Playwright · n8n · pytest · Ruff · Docker Compose · GitHub Actions
+Python, FastAPI, pydantic, SQLAlchemy 2, PostgreSQL, PyMuPDF, RapidOCR (ONNX), Ollama (Qwen2.5-3B), MCP, Playwright,
+n8n, pytest, Ruff, Docker Compose, GitHub Actions
