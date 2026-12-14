@@ -1,0 +1,62 @@
+# Full stack on one machine. Every port binds to 127.0.0.1 only.
+#   docker compose up -d --build
+#   docker compose exec ollama ollama pull qwen2.5:3b
+#   open http://127.0.0.1:8000/docs (API) and http://127.0.0.1:5678 (n8n: import n8n/docflow-review-alerts.json)
+#   docker compose --profile demo up -d portal && python -m rpa.bot   # RPA demo against the mock supplier portal
+
+x-secrets: &secrets
+  DOCFLOW_API_KEY: ${DOCFLOW_API_KEY:-change-me}
+  DOCFLOW_WEBHOOK_SECRET: ${DOCFLOW_WEBHOOK_SECRET:-change-me-too}
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: docflow
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-docflow}
+      POSTGRES_DB: docflow
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U docflow"]
+      interval: 5s
+      retries: 10
+
+  ollama:
+    image: ollama/ollama:latest
+    volumes: [ollama:/root/.ollama]
+    ports: ["127.0.0.1:11434:11434"]
+
+  api:
+    build: .
+    depends_on:
+      postgres: { condition: service_healthy }
+    environment:
+      <<: *secrets
+      DOCFLOW_DATABASE_URL: postgresql+psycopg://docflow:${POSTGRES_PASSWORD:-docflow}@postgres:5432/docflow
+      DOCFLOW_OLLAMA_URL: http://ollama:11434
+      DOCFLOW_EXTRACTOR: cascade
+      DOCFLOW_WEBHOOK_URL: http://n8n:5678/webhook/docflow
+    ports: ["127.0.0.1:8000:8000"]
+
+  n8n:
+    image: n8nio/n8n:latest
+    environment:
+      <<: *secrets
+      DOCFLOW_API_URL: http://api:8000
+      SLACK_WEBHOOK_URL: ${SLACK_WEBHOOK_URL:-}
+      NODE_FUNCTION_ALLOW_BUILTIN: crypto
+      N8N_BLOCK_ENV_ACCESS_IN_NODE: "false"
+    volumes: [n8n:/home/node/.n8n]
+    ports: ["127.0.0.1:5678:5678"]
+
+  portal:
+    profiles: [demo]
+    build: .
+    command: ["uvicorn", "rpa.portal:app", "--host", "0.0.0.0", "--port", "8100"]
+    volumes: ["./rpa:/app/rpa:ro"]
+    ports: ["127.0.0.1:8100:8100"]
+
+volumes:
+  pgdata:
+  ollama:
+  n8n:

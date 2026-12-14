@@ -1,0 +1,4 @@
+*
+!requirements.txt
+!docflow/
+**/__pycache__

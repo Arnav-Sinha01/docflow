@@ -1,0 +1,188 @@
+"""Score an extractor on CORD-v2 test receipts.
+
+python -m evals.prepare_cord                                  # once
+python -m evals.run_eval --extractor rules --ocr gold         # gold OCR isolates extraction quality
+python -m evals.run_eval --extractor llm   --ocr rapidocr     # full pipeline: image -> OCR -> LLM -> validation
+python -m evals.run_eval --report                             # rebuild evals/results/README.md from saved runs
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import statistics
+import time
+from datetime import datetime, timezone
+from pathlib import Path
+
+from docflow.config import get_settings
+from docflow.extract import build_extractor
+from docflow.ocr import ocr_image
+from docflow.validate import validate
+
+from .metrics import FIELDS, field_counts, match_items, prf, same_amount
+
+ROOT = Path(__file__).resolve().parent.parent
+DATA = ROOT / ".cache" / "cord" / "test"  # switched by --split
+RESULTS = ROOT / "evals" / "results"
+
+
+def ocr_text(i: int, source: str) -> str:
+    if source == "gold":
+        return (DATA / f"{i:03d}.goldocr.txt").read_text(encoding="utf-8")
+    cached = DATA / f"{i:03d}.rapidocr.txt"
+    if not cached.exists():
+        cached.write_text(ocr_image((DATA / f"{i:03d}.png").read_bytes()).text, encoding="utf-8")
+    return cached.read_text(encoding="utf-8")
+
+
+def run(extractor_name: str, source: str, limit: int | None) -> dict:
+    extractor = build_extractor(extractor_name)
+    ids = sorted(int(p.name[:3]) for p in DATA.glob("*.gold.json"))[:limit]
+    counts = {f: [0, 0, 0] for f in FIELDS}
+    items = [0, 0, 0]
+    per_doc, latencies, failures = [], [], 0
+    for n, i in enumerate(ids, 1):
+        gold = json.loads((DATA / f"{i:03d}.gold.json").read_text(encoding="utf-8"))
+        text = ocr_text(i, source)
+        started = time.perf_counter()
+        try:
+            ex = validate(extractor.extract(text), get_settings().amount_tolerance)
+            pred = ex.receipt.model_dump()
+            attempts, issues = ex.attempts, [x.code for x in ex.issues if x.severity == "error"]
+            used_llm = "llm" in ex.extractor and "unavailable" not in ex.extractor
+        except ValueError:
+            failures += 1
+            pred, attempts, issues = {"items": []}, get_settings().llm_max_attempts, ["extraction_failed"]
+            used_llm = True
+        latencies.append((time.perf_counter() - started) * 1000)
+        for f, (tp, fp, fn) in field_counts(pred, gold).items():
+            counts[f][0] += tp
+            counts[f][1] += fp
+            counts[f][2] += fn
+        it = match_items(pred.get("items") or [], gold["items"])
+        items = [a + b for a, b in zip(items, it, strict=True)]
+        per_doc.append(
+            {
+                "id": i,
+                "total_correct": same_amount(pred.get("total"), gold.get("total")),
+                "auto_approved": not issues,
+                "issues": issues,
+                "attempts": attempts,
+                "used_llm": used_llm,
+                "pred": pred,
+            }
+        )
+        if n % 10 == 0:
+            print(f"  {n}/{len(ids)}", flush=True)
+
+    auto = [d for d in per_doc if d["auto_approved"]]
+    review = [d for d in per_doc if not d["auto_approved"]]
+    micro = prf(*(sum(c[k] for c in counts.values()) for k in range(3)))
+    return {
+        "extractor": extractor_name,
+        "model": get_settings().model if extractor_name != "rules" else None,
+        "llm_share": sum(d["used_llm"] for d in per_doc) / len(per_doc),
+        "ocr": source,
+        "n": len(ids),
+        "run_at": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
+        "fields": {f: prf(*c) for f, c in counts.items()},
+        "fields_micro": micro,
+        "items": prf(*items),
+        "total_accuracy": sum(d["total_correct"] for d in per_doc) / len(per_doc),
+        "auto_approved_rate": len(auto) / len(per_doc),
+        "total_accuracy_auto_approved": sum(d["total_correct"] for d in auto) / len(auto) if auto else None,
+        "total_accuracy_flagged": sum(d["total_correct"] for d in review) / len(review) if review else None,
+        "extraction_failures": failures,
+        "mean_attempts": statistics.mean(d["attempts"] for d in per_doc),
+        "latency_ms_p50": statistics.median(latencies),
+        "latency_ms_p95": sorted(latencies)[max(0, int(round(0.95 * len(latencies))) - 1)],
+        "per_doc": per_doc,
+    }
+
+
+def _secs(ms: float) -> str:
+    return f"{ms:.1f} ms" if ms < 100 else f"{ms / 1000:.1f} s"
+
+
+def report() -> str:
+    runs = [json.loads(p.read_text(encoding="utf-8")) for p in RESULTS.glob("*.json")]
+    order = {"gold": 0, "rapidocr": 1, "rules": 0, "llm": 1, "cascade": 2}
+    runs.sort(key=lambda r: (order[r["ocr"]], order[r["extractor"]]))
+    label = {"rules": "Regex baseline", "llm": "LLM only", "cascade": "Cascade (rules → LLM on failure)"}
+    lines = [
+        "# DocFlow extraction eval: CORD-v2 test split",
+        "",
+        "100 real Indonesian receipts (CC-BY-4.0). *Gold OCR* uses the dataset's own text, so it isolates extraction. "
+        "*RapidOCR* runs the full pipeline from the photo.",
+        "",
+        "| Extractor | OCR | Total acc. | Field F1 (micro) | Item F1 | Auto-approved | Total acc. when auto-approved | LLM calls | Extraction p50 / p95 |",
+        "|---|---|---:|---:|---:|---:|---:|---:|---:|",
+    ]
+    for r in runs:
+        name = label[r["extractor"]] + (f" (`{r['model']}`)" if r["model"] else "")
+        auto_acc = "n/a" if r["total_accuracy_auto_approved"] is None else f"{r['total_accuracy_auto_approved']:.1%}"
+        lines.append(
+            f"| {name} | {r['ocr']} | {r['total_accuracy']:.1%} | {r['fields_micro']['f1']:.3f} | {r['items']['f1']:.3f} | "
+            f"{r['auto_approved_rate']:.0%} | {auto_acc} | {r.get('llm_share', 0):.0%} | "
+            f"{_secs(r['latency_ms_p50'])} / {_secs(r['latency_ms_p95'])} |"
+        )
+    lines += ["", "## Per-field F1", "", "| Extractor | OCR | " + " | ".join(FIELDS) + " |", "|---|---|" + "---:|" * len(FIELDS)]
+    for r in runs:
+        lines.append(
+            f"| {label[r['extractor']]} | {r['ocr']} | " + " | ".join(f"{r['fields'][f]['f1']:.2f}" for f in FIELDS) + " |"
+        )
+    lines += [
+        "",
+        "Field F1 counts a wrong value as both a false positive and a false negative. Items match on an identical "
+        "line price plus a similar name (token-set ratio ≥ 70). *Auto-approved* = no validation errors "
+        "(total present, arithmetic reconciles). Those receipts skip the human review queue. Latency is extraction only "
+        "(OCR text is cached between runs); the LLM ran locally on a 4 GB laptop GPU.",
+        "",
+    ]
+    return "\n".join(lines)
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--extractor", choices=["rules", "llm", "cascade"], default="rules")
+    ap.add_argument("--ocr", choices=["gold", "rapidocr"], default="gold")
+    ap.add_argument("--limit", type=int)
+    ap.add_argument(
+        "--split", choices=["test", "validation", "train"], default="test", help="develop on validation/train, report on test"
+    )
+    ap.add_argument("--report", action="store_true")
+    args = ap.parse_args()
+    global DATA
+    DATA = ROOT / ".cache" / "cord" / args.split
+    RESULTS.mkdir(parents=True, exist_ok=True)
+    if not args.report and args.split != "test":
+        result = run(args.extractor, args.ocr, args.limit)
+        dev = ROOT / ".cache" / "dev_runs"
+        dev.mkdir(exist_ok=True)
+        (dev / f"{args.split[:3]}_{args.ocr}_{args.extractor}.json").write_text(json.dumps(result, indent=1), encoding="utf-8")
+        print(
+            "DEV",
+            {k: result[k] for k in ("total_accuracy", "auto_approved_rate", "total_accuracy_auto_approved")},
+            "fields F1",
+            round(result["fields_micro"]["f1"], 3),
+            "items F1",
+            round(result["items"]["f1"], 3),
+        )
+        return
+    if not args.report:
+        result = run(args.extractor, args.ocr, args.limit)
+        suffix = f"_n{args.limit}" if args.limit else ""
+        (RESULTS / f"{args.ocr}_{args.extractor}{suffix}.json").write_text(json.dumps(result, indent=1), encoding="utf-8")
+        print(
+            {k: result[k] for k in ("total_accuracy", "auto_approved_rate", "total_accuracy_auto_approved", "latency_ms_p50")},
+            "fields F1",
+            round(result["fields_micro"]["f1"], 3),
+            "items F1",
+            round(result["items"]["f1"], 3),
+        )
+    (RESULTS / "README.md").write_text(report(), encoding="utf-8")
+
+
+if __name__ == "__main__":
+    main()

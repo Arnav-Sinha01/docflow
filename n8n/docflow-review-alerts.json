@@ -1,0 +1,301 @@
+{
+  "name": "DocFlow: review alerts and daily digest",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "docflow",
+        "responseMode": "onReceived",
+        "options": {
+          "rawBody": false
+        }
+      },
+      "id": "8239b370-5b83-5df4-84a5-48d625d00a24",
+      "name": "DocFlow event",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "5beb569f-b8e6-5e21-8758-68cb80ce2c68"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Reject anything not signed by DocFlow (HMAC-SHA256 over the raw body, shared secret in DOCFLOW_WEBHOOK_SECRET).\nconst crypto = require('crypto');\nconst item = $input.first();\nconst secret = $env.DOCFLOW_WEBHOOK_SECRET;\nconst raw = JSON.stringify(item.json.body);\nconst expected = 'sha256=' + crypto.createHmac('sha256', secret).update(raw).digest('hex');\nconst got = item.json.headers['x-docflow-signature'] || '';\nif (!secret || got.length !== expected.length || !crypto.timingSafeEqual(Buffer.from(got), Buffer.from(expected))) {\n  throw new Error('Invalid DocFlow signature');\n}\nreturn [{ json: item.json.body }];"
+      },
+      "id": "04123a17-8130-5007-a232-e856cd4ae58e",
+      "name": "Verify signature",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "is-review",
+              "leftValue": "={{ $json.event }}",
+              "rightValue": "document.needs_review",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ]
+        }
+      },
+      "id": "786dc5d2-b3a1-56ad-85ad-824c918d8a72",
+      "name": "Needs review?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        440,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "url": "={{ $env.DOCFLOW_API_URL }}/v1/documents/{{ $json.data.id }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-API-Key",
+              "value": "={{ $env.DOCFLOW_API_KEY }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "58e01ad2-e4b8-5f8e-9cb4-060e5a51e7e8",
+      "name": "Fetch document",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        660,
+        -100
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.SLACK_WEBHOOK_URL }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ text: `Receipt from ${$json.merchant ?? 'unknown merchant'} (${$json.total ?? 'no total'}) needs review: ${($json.issues_detail || []).filter(i => i.severity === 'error').map(i => i.message).join('; ')}\\n${$env.DOCFLOW_API_URL}/v1/documents/${$json.id}` }) }}",
+        "options": {}
+      },
+      "id": "38b04741-3fb5-5b55-80c2-5880ec7ecbe6",
+      "name": "Alert reviewers",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        880,
+        -100
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 9 * * 1-5"
+            }
+          ]
+        }
+      },
+      "id": "dbcd6e1e-97c4-550d-a550-7ec0b58d4dc0",
+      "name": "Every weekday 09:00",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "url": "={{ $env.DOCFLOW_API_URL }}/v1/stats",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-API-Key",
+              "value": "={{ $env.DOCFLOW_API_KEY }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "315df671-71b1-5fab-8001-a29842d27e82",
+      "name": "Queue stats",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        220,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "url": "={{ $env.DOCFLOW_API_URL }}/v1/review-queue",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-API-Key",
+              "value": "={{ $env.DOCFLOW_API_KEY }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "c1572141-cd48-547f-b20c-f1ff4ebdc824",
+      "name": "Review queue",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const stats = $('Queue stats').first().json;\nconst queue = $('Review queue').all().map(i => i.json);\nconst lines = queue.slice(0, 10).map(d => `\u2022 ${d.merchant ?? 'unknown'}: ${d.total ?? '?'} (${(d.issues || []).join(', ')})`);\nreturn [{ json: { text: `DocFlow daily digest: ${stats.needs_review} waiting for review, straight-through rate ${Math.round((stats.straight_through_rate ?? 0) * 100)}%.\\n` + lines.join('\\n') } }];"
+      },
+      "id": "2ca094ac-a8dc-5ee0-9648-0bf37930515b",
+      "name": "Build digest",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        660,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.SLACK_WEBHOOK_URL }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ text: $json.text }) }}",
+        "options": {}
+      },
+      "id": "5bf882b5-cbee-5e58-be62-42eac69e1eec",
+      "name": "Post digest",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        880,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "DocFlow event": {
+      "main": [
+        [
+          {
+            "node": "Verify signature",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Verify signature": {
+      "main": [
+        [
+          {
+            "node": "Needs review?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Needs review?": {
+      "main": [
+        [
+          {
+            "node": "Fetch document",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch document": {
+      "main": [
+        [
+          {
+            "node": "Alert reviewers",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Every weekday 09:00": {
+      "main": [
+        [
+          {
+            "node": "Queue stats",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Queue stats": {
+      "main": [
+        [
+          {
+            "node": "Review queue",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Review queue": {
+      "main": [
+        [
+          {
+            "node": "Build digest",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build digest": {
+      "main": [
+        [
+          {
+            "node": "Post digest",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "active": false,
+  "tags": []
+}
