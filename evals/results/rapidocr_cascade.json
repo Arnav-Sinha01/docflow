@@ -1,0 +1,4000 @@
+{
+ "extractor": "cascade",
+ "model": "qwen2.5:3b",
+ "llm_share": 0.55,
+ "ocr": "rapidocr",
+ "n": 100,
+ "run_at": "2026-12-14 19:14 UTC",
+ "fields": {
+  "total": {
+   "precision": 0.8674698795180723,
+   "recall": 0.7578947368421053,
+   "f1": 0.8089887640449439,
+   "tp": 72,
+   "fp": 11,
+   "fn": 23
+  },
+  "subtotal": {
+   "precision": 0.8727272727272727,
+   "recall": 0.7384615384615385,
+   "f1": 0.8,
+   "tp": 48,
+   "fp": 7,
+   "fn": 17
+  },
+  "tax": {
+   "precision": 0.7931034482758621,
+   "recall": 0.5609756097560976,
+   "f1": 0.6571428571428573,
+   "tp": 23,
+   "fp": 6,
+   "fn": 18
+  },
+  "service_charge": {
+   "precision": 0.75,
+   "recall": 0.75,
+   "f1": 0.75,
+   "tp": 9,
+   "fp": 3,
+   "fn": 3
+  },
+  "discount": {
+   "precision": 0.625,
+   "recall": 0.8333333333333334,
+   "f1": 0.7142857142857143,
+   "tp": 5,
+   "fp": 3,
+   "fn": 1
+  },
+  "cash": {
+   "precision": 0.8805970149253731,
+   "recall": 0.8805970149253731,
+   "f1": 0.8805970149253731,
+   "tp": 59,
+   "fp": 8,
+   "fn": 8
+  },
+  "change": {
+   "precision": 0.8974358974358975,
+   "recall": 0.625,
+   "f1": 0.736842105263158,
+   "tp": 35,
+   "fp": 4,
+   "fn": 21
+  }
+ },
+ "fields_micro": {
+  "precision": 0.856655290102389,
+  "recall": 0.7339181286549707,
+  "f1": 0.7905511811023621,
+  "tp": 251,
+  "fp": 42,
+  "fn": 91
+ },
+ "items": {
+  "precision": 0.5928853754940712,
+  "recall": 0.5976095617529881,
+  "f1": 0.5952380952380952,
+  "tp": 150,
+  "fp": 103,
+  "fn": 101
+ },
+ "total_accuracy": 0.72,
+ "auto_approved_rate": 0.54,
+ "total_accuracy_auto_approved": 0.9629629629629629,
+ "total_accuracy_flagged": 0.43478260869565216,
+ "extraction_failures": 0,
+ "mean_attempts": 1,
+ "latency_ms_p50": 5241.477650008164,
+ "latency_ms_p95": 16555.323499953374,
+ "per_doc": [
+  {
+   "id": 0,
+   "total_correct": false,
+   "auto_approved": false,
+   "issues": [
+    "missing_total"
+   ],
+   "attempts": 1,
+   "used_llm": true,
+   "pred": {
+    "merchant": "TICKETCP",
+    "date": null,
+    "invoice_number": null,
+    "currency": null,
+    "items": [
+     {
+      "name": "UNKNOWN ITEM",
+      "quantity": "2.0060",
+      "unit_price": "30.000",
+      "price": "60.000"
+     }
+    ],
+    "subtotal": "60.000",
+    "discount": "-60.000",
+    "service_charge": null,
+    "tax": "5.455",
+    "total": null,
+    "cash": "EDC CIMB NIAGA No:XX7730 60.000",
+    "change": null
+   }
+  },
+  {
+   "id": 1,
+   "total_correct": true,
+   "auto_approved": true,
+   "issues": [],
+   "attempts": 1,
+   "used_llm": false,
+   "pred": {
+    "merchant": "J.STB PROMO 17500",
+    "date": null,
+    "invoice_number": null,
+    "currency": null,
+    "items": [
+     {
+      "name": "J.STB PROMO",
+      "quantity": null,
+      "unit_price": null,
+      "price": "17500"
+     },
+     {
+      "name": "Y.B.BAT",
+      "quantity": null,
+      "unit_price": null,
+      "price": "46000"
+     },
+     {
+      "name": "Y.BASO PROM",
+      "quantity": null,
+      "unit_price": null,
+      "price": "27500"
+     }
+    ],
+    "subtotal": null,
+    "discount": null,
+    "service_charge": null,
+    "tax": null,
+    "total": "91000",
+    "cash": "91000",
+    "change": null
+   }
+  },
+  {
+   "id": 2,
+   "total_correct": true,
+   "auto_approved": false,
+   "issues": [
+    "items_vs_subtotal"
+   ],
+   "attempts": 1,
+   "used_llm": true,
+   "pred": {
+    "merchant": "SMINE MTL\uff09",
+    "date": null,
+    "invoice_number": "102",
+    "currency": null,
+    "items": [
+     {
+      "name": "UCONUT JELLY(L",
+      "quantity": "4,000",
+      "unit_price": null,
+      "price": "4,000"
+     }
+    ],
+    "subtotal": "28,000",
+    "discount": null,
+    "service_charge": null,
+    "tax": null,
+    "total": "28,000",
+    "cash": "100.000",
+    "change": "72,000"
+   }
+  },
+  {
+   "id": 3,
+   "total_correct": true,
+   "auto_approved": true,
+   "issues": [],
+   "attempts": 1,
+   "used_llm": false,
+   "pred": {
+    "merchant": "D",
+    "date": null,
+    "invoice_number": null,
+    "currency": null,
+    "items": [
+     {
+      "name": "1X @11000",
+      "quantity": null,
+      "unit_price": null,
+      "price": "11,000"
+     }
+    ],
+    "subtotal": "11,000",
+    "discount": null,
+    "service_charge": null,
+    "tax": null,
+    "total": "11,000",
+    "cash": "11,000",
+    "change": null
+   }
+  },
+  {
+   "id": 4,
+   "total_correct": true,
+   "auto_approved": false,
+   "issues": [
+    "items_exceed_total",
+    "cash_vs_change"
+   ],
+   "attempts": 1,
+   "used_llm": true,
+   "pred": {
+    "merchant": "6C:1",
+    "date": null,
+    "invoice_number": null,
+    "currency": null,
+    "items": [
+     {
+      "name": "MU AVOCADO COFFEE ICE BLACKCDFFE",
+      "quantity": null,
+      "unit_price": null,
+      "price": "82,000"
+     },
+     {
+      "name": "Uee CHIKEN KATSU FF",
+      "quantity": null,
+      "unit_price": null,
+      "price": "51,000"
+     },
+     {
+      "name": "BUSTOTAL",
+      "quantity": null,
+      "unit_price": null,
+      "price": "194,000"
+     },
+     {
+      "name": "IN002510",
+      "quantity": null,
+      "unit_price": null,
+      "price": "19,400"
+     }
+    ],
+    "subtotal": null,
+    "discount": null,
+    "service_charge": null,
+    "tax": null,
+    "total": "174,600",
+    "cash": "200,000",
+    "change": "28,400"
+   }
+  },
+  {
+   "id": 5,
+   "total_correct": true,
+   "auto_approved": true,
+   "issues": [],
+   "attempts": 1,
+   "used_llm": false,
+   "pred": {
+    "merchant": "TRAD KY TOAST CARTE 28.182",
+    "date": null,
+    "invoice_number": null,
+    "currency": null,
+    "items": [
+     {
+      "name": "TRAD KY TOAST CARTE",
+      "quantity": null,
+      "unit_price": null,
+      "price": "28.182"
+     }
+    ],
+    "subtotal": "28.182",
+    "discount": null,
+    "service_charge": null,
+    "tax": "2.818",
+    "total": "31.000",
+    "cash": "31.000",
+    "change": null
+   }
+  },
+  {
+   "id": 6,
+   "total_correct": true,
+   "auto_approved": true,
+   "issues": [],
+   "attempts": 1,
+   "used_llm": false,
+   "pred": {
+    "merchant": "1EGG TART 13,000",
+    "date": null,
+    "invoice_number": null,
+    "currency": null,
+    "items": [
+     {
+      "name": "1EGG TART",
+      "quantity": null,
+      "unit_price": null,
+      "price": "13,000"
+     },
+     {
+      "name": "2CHOCO CUSARD PASTRY",
+      "quantity": null,
+      "unit_price": null,
+      "price": "24,000"
+     },
+     {
+      "name": "REDBEAN BIEAD",
+      "quantity": null,
+      "unit_price": null,
+      "price": "9,000"
+     }
+    ],
+    "subtotal": null,
+    "discount": null,
+    "service_charge": null,
+    "tax": null,
+    "total": "46,000",
+    "cash": "50,000",
+    "change": null
+   }
+  },
+  {
+   "id": 7,
+   "total_correct": true,
+   "auto_approved": true,
+   "issues": [],
+   "attempts": 1,
+   "used_llm": false,
+   "pred": {
+    "merchant": "Kupon i5 100,000",
+    "date": null,
+    "invoice_number": null,
+    "currency": null,
+    "items": [
+     {
+      "name": "Kupon i5",
+      "quantity": null,
+      "unit_price": null,
+      "price": "100,000"
+     },
+     {
+      "name": "ADD CHICKEN BOX",
+      "quantity": null,
+      "unit_price": null,
+      "price": "909"
+     }
+    ],
+    "subtotal": "100,909",
+    "discount": null,
+    "service_charge": null,
+    "tax": "10,091",
+    "total": "111,000",
+    "cash": "Rp.111,000",
+    "change": null
+   }
+  },
+  {
+   "id": 8,
+   "total_correct": true,
+   "auto_approved": true,
+   "issues": [],
+   "attempts": 1,
+   "used_llm": false,
+   "pred": {
+    "merchant": "1[REG]BLACKSAKURA 45,455",
+    "date": null,
+    "invoice_number": null,
+    "currency": null,
+    "items": [
+     {
+      "name": "1[REG]BLACKSAKURA",
+      "quantity": null,
+      "unit_price": null,
+      "price": "45,455"
+     },
+     {
+      "name": "1COOKIEDOH SAUCES",
+      "quantity": null,
+      "unit_price": null,
+      "price": "0"
+     },
+     {
+      "name": "1NATA DE COCO",
+      "quantity": null,
+      "unit_price": null,
+      "price": "0"
+     }
+    ],
+    "subtotal": "45,455",
+    "discount": null,
+    "service_charge": null,
+    "tax": "4,545",
+    "total": "50,000",
+    "cash": null,
+    "change": null
+   }
+  },
+  {
+   "id": 9,
+   "total_correct": false,
+   "auto_approved": false,
+   "issues": [
+    "missing_total"
+   ],
+   "attempts": 1,
+   "used_llm": true,
+   "pred": {
+    "merchant": "Bumbu Kaldu Ayam 1 36000",
+    "date": null,
+    "invoice_number": null,
+    "currency": null,
+    "items": [
+     {
+      "name": "Bumbu Kaldu Ayam 1",
+      "quantity": null,
+      "unit_price": null,
+      "price": "36000"
+     },
+     {
+      "name": "Sub Tofal",
+      "quantity": null,
+      "unit_price": null,
+      "price": "36000"
+     }
+    ],
+    "subtotal": null,
+    "discount": "(0",
+    "service_charge": null,
+    "tax": null,
+    "total": null,
+    "cash": "50000",
+    "change": "14000"
+   }
+  },
+  {
+   "id": 10,
+   "total_correct": true,
+   "auto_approved": true,
+   "issues": [],
+   "attempts": 1,
+   "used_llm": true,
+   "pred": {
+    "merchant": "AuntieAnnes",
+    "date": null,
+    "invoice_number": null,
+    "currency": "DR",
+    "items": [
+     {
+      "name": "CINNAMONSUGAR",
+      "quantity": "X17.000",
+      "unit_price": "17,000",
+      "price": "17,000"
+     }
+    ],
+    "subtotal": null,
+    "discount": null,
+    "service_charge": null,
+    "tax": null,
+    "total": "17,000",
+    "cash": "20,000",
+    "change": "3,000"
+   }
+  },
+  {
+   "id": 11,
+   "total_correct": true,
+   "auto_approved": true,
+   "issues": [],
+   "attempts": 1,
+   "used_llm": false,
+   "pred": {
+    "merchant": "1BANABERRY FRESH CREAM CAK230,000",
+    "date": null,
+    "invoice_number": null,
+    "currency": null,
+    "items": [],
+    "subtotal": null,
+    "discount": null,
+    "service_charge": null,
+    "tax": null,
+    "total": "230,000",
+    "cash": null,
+    "change": "0"
+   }
+  },
+  {
+   "id": 12,
+   "total_correct": true,
+   "auto_approved": true,
+   "issues": [],
+   "attempts": 1,
+   "used_llm": false,
+   "pred": {
+    "merchant": "29",
+    "date": null,
+    "invoice_number": null,
+    "currency": null,
+    "items": [
+     {
+      "name": "0571-1854 BLUS WANITA 1120,0000%",
+      "quantity": null,
+      "unit_price": null,
+      "price": "120,000"
+     },
+     {
+      "name": "1002-0060 SHOPPING BAG",
+      "quantity": null,
+      "unit_price": null,
+      "price": "0"
+     }
+    ],
+    "subtotal": null,
+    "discount": null,
+    "service_charge": null,
+    "tax": null,
+    "total": "120,000",
+    "cash": null,
+    "change": "0"
+   }
+  },
+  {
+   "id": 13,
+   "total_correct": false,
+   "auto_approved": false,
+   "issues": [
+    "items_exceed_total"
+   ],
+   "attempts": 1,
+   "used_llm": true,
+   "pred": {
+    "merchant": "OD JOURNIY CAFUNGAFUNG",
+    "date": null,
+    "invoice_number": null,
+    "currency": null,
+    "items": [
+     {
+      "name": "BASO KUAH",
+      "quantity": null,
+      "unit_price": null,
+      "price": "143.636"
+     },
+     {
+      "name": "A.HTHERAL GELAS 13.000",
+      "quantity": null,
+      "unit_price": null,
+      "price": "3.000"
+     }
+    ],
+    "subtotal": null,
+    "discount": null,
+    "service_charge": null,
+    "tax": "4.66",
+    "total": "06.8",
+    "cash": null,
+    "change": null
+   }
+  },
+  {
+   "id": 14,
+   "total_correct": true,
+   "auto_approved": false,
+   "issues": [
+    "cash_vs_change"
+   ],
+   "attempts": 1,
+   "used_llm": true,
+   "pred": {
+    "merchant": "RedVelvet Cheese Slc 38,000",
+    "date": null,
+    "invoice_number": null,
+    "currency": null,
+    "items": [
+     {
+      "name": "RedVelvet Cheese Slc",
+      "quantity": null,
+      "unit_price": null,
+      "price": "38,000"
+     },
+     {
+      "name": "Chicken Baked Rice",
+      "quantity": null,
+      "unit_price": null,
+      "price": "55,000"
+     },
+     {
+      "name": "Fish n Chips",
+      "quantity": null,
+      "unit_price": null,
+      "price": "65,000"
+     },
+     {
+      "name": "Hushroom Soup",
+      "quantity": null,
+      "unit_price": null,
+      "price": "35,000"
+     },
+     {
+      "name": "Chanonile",
+      "quantity": null,
+      "unit_price": null,
+      "price": "25,000"
+     },
+     {
+      "name": "1Iced Tea",
+      "quantity": null,
+      "unit_price": null,
+      "price": "20,000"
+     }
+    ],
+    "subtotal": "238,000",
+    "discount": null,
+    "service_charge": "17,850",
+    "tax": "25,585",
+    "total": "281.435",
+    "cash": "200,000",
+    "change": "18,565"
+   }
+  },
+  {
+   "id": 15,
+   "total_correct": true,
+   "auto_approved": true,
+   "issues": [],
+   "attempts": 1,
+   "used_llm": false,
+   "pred": {
+    "merchant": "Lemon Tea (L) 25.000",
+    "date": null,
+    "invoice_number": null,
+    "currency": null,
+    "items": [
+     {
+      "name": "Lemon Tea (L)",
+      "quantity": null,
+      "unit_price": null,
+      "price": "25.000"
+     },
+     {
+      "name": "Caramel Small",
+      "quantity": null,
+      "unit_price": null,
+      "price": "38.000"
+     }
+    ],
+    "subtotal": null,
+    "discount": null,
+    "service_charge": null,
+    "tax": null,
+    "total": "63.000",
+    "cash": "70.000",
+    "change": null
+   }
+  },
+  {
+   "id": 16,
+   "total_correct": true,
+   "auto_approved": true,
+   "issues": [],
+   "attempts": 1,
+   "used_llm": false,
+   "pred": {
+    "merchant": "1[LG] BLACKSAKURA 59,091",
+    "date": null,
+    "invoice_number": null,
+    "currency": null,
+    "items": [
+     {
+      "name": "1[LG] BLACKSAKURA",
+      "quantity": null,
+      "unit_price": null,
+      "price": "59,091"
+     },
+     {
+      "name": "1LONGAN",
+      "quantity": null,
+      "unit_price": null,
+      "price": "0"
+     },
+     {
+      "name": "1ROASTED ALMOND",
+      "quantity": null,
+      "unit_price": null,
+      "price": "0"
+     },
+     {
+      "name": "1NANGGO",
+      "quantity": null,
+      "unit_price": null,
+      "price": "0"
+     },
+     {
+      "name": "VINERAL WATER \uff08bundling)5k",
+      "quantity": "1",
+      "unit_price": null,
+      "price": "4,545"
+     }
+    ],
+    "subtotal": "63,636",
+    "discount": null,
+    "service_charge": null,
+    "tax": "6,364",
+    "total": "70,000",
+    "cash": "100,000",
+    "change": "30,000"
+   }
+  },
+  {
+   "id": 17,
+   "total_correct": true,
+   "auto_approved": true,
+   "issues": [],
+   "attempts": 1,
+   "used_llm": false,
+   "pred": {
+    "merchant": "Goblin's Mace 25,000",
+    "date": null,
+    "invoice_number": null,
+    "currency": null,
+    "items": [
+     {
+      "name": "Goblin's Mace",
+      "quantity": null,
+      "unit_price": null,
+      "price": "25,000"
+     },
+     {
+      "name": "Mozarella Hot 2",
+      "quantity": null,
+      "unit_price": null,
+      "price": "38,000"
+     },
+     {
+      "name": "Chilli Pepper",
+      "quantity": null,
+      "unit_price": null,
+      "price": "14,000"
+     },
+     {
+      "name": "Cheese",
+      "quantity": null,
+      "unit_price": null,
+      "price": "14,000"
+     },
+     {
+      "name": "PlastikAmook 1",
+      "quantity": null,
+      "unit_price": null,
+      "price": "0"
+     },
+     {
+      "name": "PlastikPutih",
+      "quantity": null,
+      "unit_price": null,
+      "price": "0"
+     }
+    ],
+    "subtotal": "91,000",
+    "discount": "(0)",
+    "service_charge": null,
+    "tax": null,
+    "total": "Rp.91,000",
+    "cash": null,
+    "change": null
+   }
+  },
+  {
+   "id": 18,
+   "total_correct": false,
+   "auto_approved": false,
+   "issues": [
+    "missing_total"
+   ],
+   "attempts": 1,
+   "used_llm": true,
+   "pred": {
+    "merchant": null,
+    "date": null,
+    "invoice_number": null,
+    "currency": "Rp",
+    "items": [
+     {
+      "name": "Propolis Cair",
+      "quantity": "1",
+      "unit_price": "156000",
+      "price": "156000"
+     }
+    ],
+    "subtotal": "156000",
+    "discount": null,
+    "service_charge": null,
+    "tax": null,
+    "total": null,
+    "cash": "156000",
+    "change": "Rp.0"
+   }
+  },
+  {
+   "id": 19,
+   "total_correct": false,
+   "auto_approved": false,
+   "issues": [
+    "missing_total"
+   ],
+   "attempts": 1,
+   "used_llm": true,
+   "pred": {
+    "merchant": null,
+    "date": null,
+    "invoice_number": null,
+    "currency": null,
+    "items": [
+     {
+      "name": "4ANBUSH DBL CHS",
+      "quantity": null,
+      "unit_price": "60000",
+      "price": null
+     }
+    ],
+    "subtotal": "160000",
+    "discount": null,
+    "service_charge": null,
+    "tax": null,
+    "total": null,
+    "cash": null,
+    "change": null
+   }
+  },
+  {
+   "id": 20,
+   "total_correct": false,
+   "auto_approved": false,
+   "issues": [
+    "missing_total"
+   ],
+   "attempts": 1,
+   "used_llm": true,
+   "pred": {
+    "merchant": "cashew nuts chkn 64,500",
+    "date": null,
+    "invoice_number": null,
+    "currency": null,
+    "items": [
+     {
+      "name": "cashew nuts chkn",
+      "quantity": null,
+      "unit_price": null,
+      "price": "64,500"
+     },
+     {
+      "name": "garlic pepper boef",
+      "quantity": null,
+      "unit_price": null,
+      "price": "79,500"
+     },
+     {
+      "name": "red curry beef",
+      "quantity": null,
+      "unit_price": null,
+      "price": "69500"
+     },
+     {
+      "name": "phad thal",
+      "quantity": null,
+      "unit_price": null,
+      "price": "64,500"
+     },
+     {
+      "name": "steamed rice",
+      "quantity": "4",
+      "unit_price": null,
+      "price": "47.600"
+     }
+    ],
+    "subtotal": null,
+    "discount": null,
+    "service_charge": "17,908",
+    "tax": "34351",
+    "total": null,
+    "cash": null,
+    "change": null
+   }
+  },
+  {
+   "id": 21,
+   "total_correct": false,
+   "auto_approved": false,
+   "issues": [
+    "cash_vs_change"
+   ],
+   "attempts": 1,
+   "used_llm": true,
+   "pred": {
+    "merchant": "NASI GOR SFD ILR",
+    "date": null,
+    "invoice_number": null,
+    "currency": "Rp",
+    "items": [
+     {
+      "name": "Nasi Goreng",
+      "quantity": "13",
+      "unit_price": "35.000",
+      "price": "455.000"
+     },
+     {
+      "name": "Es Teh Tawar",
+      "quantity": "1",
+      "unit_price": null,
+      "price": "3.000"
+     }
+    ],
+    "subtotal": "458.000",
+    "discount": null,
+    "service_charge": null,
+    "tax": null,
+    "total": "458.000",
+    "cash": "50.000",
+    "change": "12.000"
+   }
+  },
+  {
+   "id": 22,
+   "total_correct": true,
+   "auto_approved": true,
+   "issues": [],
+   "attempts": 1,
+   "used_llm": false,
+   "pred": {
+    "merchant": "2 [MD] SOFT STEAMED CHEESEC 20,000",
+    "date": null,
+    "invoice_number": null,
+    "currency": null,
+    "items": [
+     {
+      "name": "[MD] SOFT STEAMED CHEESEC",
+      "quantity": "2",
+      "unit_price": null,
+      "price": "20,000"
+     },
+     {
+      "name": "[MD] SOFT STEAMED CHOCOCA",
+      "quantity": "2",
+      "unit_price": null,
+      "price": "20,000"
+     }
+    ],
+    "subtotal": null,
+    "discount": null,
+    "service_charge": null,
+    "tax": null,
+    "total": "40,000",
+    "cash": "100,000",
+    "change": "60,000"
+   }
+  },
+  {
+   "id": 23,
+   "total_correct": true,
+   "auto_approved": true,
+   "issues": [],
+   "attempts": 1,
+   "used_llm": false,
+   "pred": {
+    "merchant": "6 TWIST DONUT 54,000",
+    "date": null,
+    "invoice_number": null,
+    "currency": null,
+    "items": [
+     {
+      "name": "TWIST DONUT",
+      "quantity": "6",
+      "unit_price": null,
+      "price": "54,000"
+     },
+     {
+      "name": "1REDBEAN BREAD",
+      "quantity": null,
+      "unit_price": null,
+      "price": "9,000"
+     }
+    ],
+    "subtotal": null,
+    "discount": null,
+    "service_charge": null,
+    "tax": null,
+    "total": "63,000",
+    "cash": "70,000",
+    "change": "7,000"
+   }
+  },
+  {
+   "id": 24,
+   "total_correct": true,
+   "auto_approved": true,
+   "issues": [],
+   "attempts": 1,
+   "used_llm": false,
+   "pred": {
+    "merchant": "5001-Corn Flskes Cookies",
+    "date": null,
+    "invoice_number": null,
+    "currency": null,
+    "items": [
+     {
+      "name": "Rp.56.000 X",
+      "quantity": null,
+      "unit_price": null,
+      "price": "Rp.56.000"
+     },
+     {
+      "name": "Rp.62.000",
+      "quantity": null,
+      "unit_price": null,
+      "price": "Rp.62.000"
+     },
+     {
+      "name": "Rp.0 X1",
+      "quantity": null,
+      "unit_price": null,
+      "price": "Rp.0"
+     }
+    ],
+    "subtotal": null,
+    "discount": null,
+    "service_charge": null,
+    "tax": null,
+    "total": "Rp.118.000",
+    "cash": null,
+    "change": null
+   }
+  },
+  {
+   "id": 25,
+   "total_correct": true,
+   "auto_approved": true,
+   "issues": [],
+   "attempts": 1,
+   "used_llm": false,
+   "pred": {
+    "merchant": "1 TWIST STRAWBERRY DONUT 10,000",
+    "date": null,
+    "invoice_number": null,
+    "currency": null,
+    "items": [
+     {
+      "name": "TWIST STRAWBERRY DONUT",
+      "quantity": "1",
+      "unit_price": null,
+      "price": "10,000"
+     },
+     {
+      "name": "1TLJ CROQUETTE",
+      "quantity": null,
+      "unit_price": null,
+      "price": "17,000"
+     },
+     {
+      "name": "1POTATO PEPPER BAGEL",
+      "quantity": null,
+      "unit_price": null,
+      "price": "16,000"
+     }
+    ],
+    "subtotal": null,
+    "discount": null,
+    "service_charge": null,
+    "tax": null,
+    "total": "43,000",
+    "cash": "50,000",
+    "change": "7,000"
+   }
+  },
+  {
+   "id": 26,
+   "total_correct": false,
+   "auto_approved": false,
+   "issues": [
+    "missing_total"
+   ],
+   "attempts": 1,
+   "used_llm": true,
+   "pred": {
+    "merchant": "Cap Cay",
+    "date": null,
+    "invoice_number": null,
+    "currency": "Rp",
+    "items": [
+     {
+      "name": "Nasi Cap Cay Porsi B",
+      "quantity": "1",
+      "unit_price": "65.000",
+      "price": "65.000"
+     },
+     {
+      "name": "Teh Tawar",
+      "quantity": "2",
+      "unit_price": "4.000",
+      "price": "8.000"
+     },
+     {
+      "name": "Fu Yung Hai",
+      "quantity": "1",
+      "unit_price": "65.000",
+      "price": "65.000"
+     }
+    ],
+    "subtotal": "138.000",
+    "discount": null,
+    "service_charge": null,
+    "tax": null,
+    "total": null,
+    "cash": "138.000",
+    "change": null
+   }
+  },
+  {
+   "id": 27,
+   "total_correct": true,
+   "auto_approved": true,
+   "issues": [],
+   "attempts": 1,
+   "used_llm": true,
+   "pred": {
+    "merchant": null,
+    "date": null,
+    "invoice_number": null,
+    "currency": null,
+    "items": [
+     {
+      "name": "PKT AYAM",
+      "quantity": "33,000",
+      "unit_price": null,
+      "price": "33,000"
+     },
+     {
+      "name": "GULAI OTAK",
+      "quantity": "23,000",
+      "unit_price": null,
+      "price": "23,000"
+     }
+    ],
+    "subtotal": "56,000",
+    "discount": null,
+    "service_charge": null,
+    "tax": "5,600",
+    "total": "61,600",
+    "cash": "61,600",
+    "change": null
+   }
+  },
+  {
+   "id": 28,
+   "total_correct": true,
+   "auto_approved": true,
+   "issues": [],
+   "attempts": 1,
+   "used_llm": false,
+   "pred": {
+    "merchant": "SAMGYOPSAL 2 194,000",
+    "date": null,
+    "invoice_number": null,
+    "currency": null,
+    "items": [
+     {
+      "name": "SAMGYOPSAL 2",
+      "quantity": null,
+      "unit_price": null,
+      "price": "194,000"
+     },
+     {
+      "name": "SUL LUNG TANG 1",
+      "quantity": null,
+      "unit_price": null,
+      "price": "75,000"
+     },
+     {
+      "name": "MAKOLI",
+      "quantity": null,
+      "unit_price": null,
+      "price": "100,000"
+     }
+    ],
+    "subtotal": "369,000",
+    "discount": "0",
+    "service_charge": "18,450",
+    "tax": "38,745",
+    "total": "426,195",
+    "cash": null,
+    "change": null
+   }
+  },
+  {
+   "id": 29,
+   "total_correct": true,
+   "auto_approved": true,
+   "issues": [],
+   "attempts": 1,
+   "used_llm": false,
+   "pred": {
+    "merchant": "0",
+    "date": null,
+    "invoice_number": null,
+    "currency": null,
+    "items": [
+     {
+      "name": "COLD OCHA 1",
+      "quantity": null,
+      "unit_price": null,
+      "price": "10,909"
+     },
+     {
+      "name": "BCA FROMO 1",
+      "quantity": null,
+      "unit_price": null,
+      "price": "54,455"
+     },
+     {
+      "name": "+-ABURA UDON SPICY 1",
+      "quantity": null,
+      "unit_price": null,
+      "price": "0"
+     },
+     {
+      "name": "I-KAKE UDON 1",
+      "quantity": null,
+      "unit_price": null,
+      "price": "0"
+     },
+     {
+      "name": "SKEWERED SHUMAI 1",
+      "quantity": null,
+      "unit_price": null,
+      "price": "12,727"
+     },
+     {
+      "name": "SKEWERED TOFU ROLL 1",
+      "quantity": null,
+      "unit_price": null,
+      "price": "12,727"
+     },
+     {
+      "name": "EBI TEMPURA 1",
+      "quantity": null,
+      "unit_price": null,
+      "price": "13,636"
+     },
+     {
+      "name": "KITSUNE UDON (KIDS) 1",
+      "quantity": null,
+      "unit_price": null,
+      "price": "28,182"
+     }
+    ],
+    "subtotal": "132,636",
+    "discount": null,
+    "service_charge": null,
+    "tax": "13,264",
+    "total": "145,900",
+    "cash": null,
+    "change": null
+   }
+  },
+  {
+   "id": 30,
+   "total_correct": false,
+   "auto_approved": false,
+   "issues": [
+    "missing_total",
+    "items_vs_subtotal"
+   ],
+   "attempts": 1,
+   "used_llm": true,
+   "pred": {
+    "merchant": null,
+    "date": null,
+    "invoice_number": null,
+    "currency": null,
+    "items": [
+     {
+      "name": "PB1(107)",
+      "quantity": "1",
+      "unit_price": "2,864",
+      "price": "2,864"
+     }
+    ],
+    "subtotal": "28,636",
+    "discount": null,
+    "service_charge": null,
+    "tax": null,
+    "total": null,
+    "cash": "50,000",
+    "change": "18,500"
+   }
+  },
+  {
+   "id": 31,
+   "total_correct": true,
+   "auto_approved": false,
+   "issues": [
+    "items_vs_subtotal",
+    "subtotal_vs_total"
+   ],
+   "attempts": 1,
+   "used_llm": true,
+   "pred": {
+    "merchant": null,
+    "date": null,
+    "invoice_number": null,
+    "currency": "KRW",
+    "items": [
+     {
+      "name": "SALMON PESTO",
+      "quantity": "2",
+      "unit_price": "85,500",
+      "price": "171,000"
+     }
+    ],
+    "subtotal": "85,500",
+    "discount": "-85,500",
+    "service_charge": "6%",
+    "tax": null,
+    "total": "113,886",
+    "cash": null,
+    "change": null
+   }
+  },
+  {
+   "id": 32,
+   "total_correct": true,
+   "auto_approved": true,
+   "issues": [],
+   "attempts": 1,
+   "used_llm": true,
+   "pred": {
+    "merchant": "THAI ICED GREEN TEA",
+    "date": null,
+    "invoice_number": null,
+    "currency": null,
+    "items": [
+     {
+      "name": "THAI ICED GREEN TEA",
+      "quantity": "24",
+      "unit_price": "24.000",
+      "price": "24.000"
+     }
+    ],
+    "subtotal": "24.000",
+    "discount": null,
+    "service_charge": null,
+    "tax": null,
+    "total": "24.000",
+    "cash": "50.000",
+    "change": "26.000"
+   }
+  },
+  {
+   "id": 33,
+   "total_correct": true,
+   "auto_approved": false,
+   "issues": [
+    "subtotal_vs_total"
+   ],
+   "attempts": 1,
+   "used_llm": true,
+   "pred": {
+    "merchant": null,
+    "date": null,
+    "invoice_number": null,
+    "currency": "R",
+    "items": [
+     {
+      "name": "GRILLED BABY POTATO",
+      "quantity": null,
+      "unit_price": "50.500",
+      "price": "50.500"
+     },
+     {
+      "name": "HOT TUNA",
+      "quantity": "2",
+      "unit_price": "67.000",
+      "price": "134.000"
+     }
+    ],
+    "subtotal": "184.500",
+    "discount": "-67.000",
+    "service_charge": "11,070",
+    "tax": null,
+    "total": "148,127",
+    "cash": null,
+    "change": null
+   }
+  },
+  {
+   "id": 34,
+   "total_correct": true,
+   "auto_approved": false,
+   "issues": [
+    "subtotal_vs_total"
+   ],
+   "attempts": 1,
+   "used_llm": true,
+   "pred": {
+    "merchant": "Ash Chick Sambal Matah",
+    "date": null,
+    "invoice_number": null,
+    "currency": null,
+    "items": [
+     {
+      "name": "Ash Chick Sambal Matah",
+      "quantity": null,
+      "unit_price": "75.000",
+      "price": "75.000"
+     },
+     {
+      "name": "Jaur Goreng2",
+      "quantity": null,
+      "unit_price": "10.000",
+      "price": "10.000"
+     }
+    ],
+    "subtotal": "85.000",
+    "discount": null,
+    "service_charge": null,
+    "tax": "5.800",
+    "total": "93.500",
+    "cash": "100.000",
+    "change": "6.500"
+   }
+  },
+  {
+   "id": 35,
+   "total_correct": false,
+   "auto_approved": false,
+   "issues": [
+    "items_exceed_total",
+    "cash_vs_change"
+   ],
+   "attempts": 1,
+   "used_llm": true,
+   "pred": {
+    "merchant": "2 TWIST DONUT 18,000",
+    "date": null,
+    "invoice_number": null,
+    "currency": null,
+    "items": [
+     {
+      "name": "TWIST DONUT",
+      "quantity": "2",
+      "unit_price": null,
+      "price": "18,000"
+     },
+     {
+      "name": "1BANANA DONUT",
+      "quantity": null,
+      "unit_price": null,
+      "price": "11,000"
+     },
+     {
+      "name": "1CREAMCHEESE BREAD",
+      "quantity": null,
+      "unit_price": null,
+      "price": "13,000"
+     },
+     {
+      "name": "1FRANKFRUT SAUSAGE ROLL",
+      "quantity": null,
+      "unit_price": null,
+      "price": "12,000"
+     }
+    ],
+    "subtotal": null,
+    "discount": null,
+    "service_charge": null,
+    "tax": null,
+    "total": "5,000",
+    "cash": "104,000",
+    "change": "000"
+   }
+  },
+  {
+   "id": 36,
+   "total_correct": false,
+   "auto_approved": false,
+   "issues": [
+    "missing_total"
+   ],
+   "attempts": 1,
+   "used_llm": true,
+   "pred": {
+    "merchant": null,
+    "date": null,
+    "invoice_number": null,
+    "currency": null,
+    "items": [
+     {
+      "name": "XOXL Cnspy Chicken",
+      "quantity": "1",
+      "unit_price": "40.000",
+      "price": "40.000"
+     }
+    ],
+    "subtotal": "40.000",
+    "discount": null,
+    "service_charge": null,
+    "tax": null,
+    "total": null,
+    "cash": "100.000",
+    "change": "60.000"
+   }
+  },
+  {
+   "id": 37,
+   "total_correct": false,
+   "auto_approved": true,
+   "issues": [],
+   "attempts": 1,
+   "used_llm": false,
+   "pred": {
+    "merchant": "Popcorn Salt (S) 20.000",
+    "date": null,
+    "invoice_number": null,
+    "currency": null,
+    "items": [
+     {
+      "name": "Popcorn Salt (S)",
+      "quantity": null,
+      "unit_price": null,
+      "price": "20.000"
+     }
+    ],
+    "subtotal": null,
+    "discount": null,
+    "service_charge": null,
+    "tax": null,
+    "total": "20.000",
+    "cash": "50.000",
+    "change": null
+   }
+  },
+  {
+   "id": 38,
+   "total_correct": true,
+   "auto_approved": true,
+   "issues": [],
+   "attempts": 1,
+   "used_llm": false,
+   "pred": {
+    "merchant": "11111151 LM Pork Belly XLB Org Park 10x 78,000",
+    "date": null,
+    "invoice_number": null,
+    "currency": null,
+    "items": [
+     {
+      "name": "LM Pork Belly XLB Org Park 10x",
+      "quantity": "11111151",
+      "unit_price": null,
+      "price": "78,000"
+     },
+     {
+      "name": "Sicito Babi",
+      "quantity": null,
+      "unit_price": null,
+      "price": "65,000"
+     },
+     {
+      "name": "Hotplate Tahu",
+      "quantity": null,
+      "unit_price": null,
+      "price": "58,000"
+     },
+     {
+      "name": "DF Fish Fillet Garlc",
+      "quantity": null,
+      "unit_price": null,
+      "price": "108,000"
+     },
+     {
+      "name": "Siew Mal",
+      "quantity": null,
+      "unit_price": null,
+      "price": "38,800"
+     },
+     {
+      "name": "Kwan Yin Cup",
+      "quantity": null,
+      "unit_price": null,
+      "price": "50,000"
+     },
+     {
+      "name": "Herbal Jelly",
+      "quantity": null,
+      "unit_price": null,
+      "price": "38,000"
+     },
+     {
+      "name": "Onde-Onde",
+      "quantity": "1",
+      "unit_price": null,
+      "price": "38,000"
+     }
+    ],
+    "subtotal": null,
+    "discount": null,
+    "service_charge": "42,135",
+    "tax": null,
+    "total": "664,329",
+    "cash": null,
+    "change": null
+   }
+  },
+  {
+   "id": 39,
+   "total_correct": false,
+   "auto_approved": false,
+   "issues": [
+    "missing_total"
+   ],
+   "attempts": 1,
+   "used_llm": true,
+   "pred": {
+    "merchant": null,
+    "date": null,
+    "invoice_number": null,
+    "currency": null,
+    "items": [],
+    "subtotal": null,
+    "discount": null,
+    "service_charge": null,
+    "tax": null,
+    "total": null,
+    "cash": null,
+    "change": null
+   }
+  },
+  {
+   "id": 40,
+   "total_correct": true,
+   "auto_approved": true,
+   "issues": [],
+   "attempts": 1,
+   "used_llm": false,
+   "pred": {
+    "merchant": "Snack LastariAll",
+    "date": null,
+    "invoice_number": null,
+    "currency": null,
+    "items": [],
+    "subtotal": null,
+    "discount": null,
+    "service_charge": null,
+    "tax": null,
+    "total": "68,000",
+    "cash": "100,000",
+    "change": "32000"
+   }
+  },
+  {
+   "id": 41,
+   "total_correct": false,
+   "auto_approved": false,
+   "issues": [
+    "subtotal_vs_total"
+   ],
+   "attempts": 1,
+   "used_llm": true,
+   "pred": {
+    "merchant": null,
+    "date": null,
+    "invoice_number": "47619.00",
+    "currency": null,
+    "items": [
+     {
+      "name": "Chicken Maryland",
+      "quantity": "2",
+      "unit_price": "47619.00",
+      "price": "95238.00"
+     },
+     {
+      "name": "Cappucino (Hot/Iced)",
+      "quantity": "1",
+      "unit_price": "30303.00",
+      "price": "30303.00"
+     },
+     {
+      "name": "Naga Lychee Juice 34632.0U",
+      "quantity": "1",
+      "unit_price": null,
+      "price": null
+     },
+     {
+      "name": "CafeLatte",
+      "quantity": "1",
+      "unit_price": "30303.00",
+      "price": "30303.00"
+     },
+     {
+      "name": "Hot Chocolate Marshmallo",
+      "quantity": "1",
+      "unit_price": "30303.00",
+      "price": "30303.00"
+     },
+     {
+      "name": "Chicken Cesar Salad",
+      "quantity": "1",
+      "unit_price": "43290.00",
+      "price": "43290.00"
+     },
+     {
+      "name": "Mineral Water",
+      "quantity": "2",
+      "unit_price": "12987.00",
+      "price": "25974.00"
+     },
+     {
+      "name": "Lychee/Peach/Lemon/Mango",
+      "quantity": "1",
+      "unit_price": "25974.00",
+      "price": "25974.00"
+     }
+    ],
+    "subtotal": "316017.00",
+    "discount": null,
+    "service_charge": "4898.26",
+    "tax": null,
+    "total": "36500.00",
+    "cash": null,
+    "change": null
+   }
+  },
+  {
+   "id": 42,
+   "total_correct": true,
+   "auto_approved": false,
+   "issues": [
+    "subtotal_vs_total"
+   ],
+   "attempts": 1,
+   "used_llm": true,
+   "pred": {
+    "merchant": null,
+    "date": null,
+    "invoice_number": null,
+    "currency": null,
+    "items": [
+     {
+      "name": "Chicken HCC",
+      "quantity": "1",
+      "unit_price": "15.000",
+      "price": "15000"
+     }
+    ],
+    "subtotal": "15000",
+    "discount": null,
+    "service_charge": null,
+    "tax": null,
+    "total": "16500",
+    "cash": "50000",
+    "change": null
+   }
+  },
+  {
+   "id": 43,
+   "total_correct": true,
+   "auto_approved": true,
+   "issues": [],
+   "attempts": 1,
+   "used_llm": false,
+   "pred": {
+    "merchant": "6Pcs Cheese Tart 165000.00",
+    "date": null,
+    "invoice_number": null,
+    "currency": null,
+    "items": [
+     {
+      "name": "6Pcs Cheese Tart",
+      "quantity": null,
+      "unit_price": null,
+      "price": "165000.00"
+     },
+     {
+      "name": "Box of",
+      "quantity": null,
+      "unit_price": null,
+      "price": "6"
+     }
+    ],
+    "subtotal": "Rp165000,00",
+    "discount": null,
+    "service_charge": null,
+    "tax": "Rp15000.00",
+    "total": "Rp165000.00",
+    "cash": "Rp200000.00",
+    "change": "Rp35000.00"
+   }
+  },
+  {
+   "id": 44,
+   "total_correct": true,
+   "auto_approved": true,
+   "issues": [],
+   "attempts": 1,
+   "used_llm": false,
+   "pred": {
+    "merchant": "Combo 1 30.000",
+    "date": null,
+    "invoice_number": null,
+    "currency": null,
+    "items": [
+     {
+      "name": "Combo 1",
+      "quantity": null,
+      "unit_price": null,
+      "price": "30.000"
+     }
+    ],
+    "subtotal": null,
+    "discount": null,
+    "service_charge": null,
+    "tax": null,
+    "total": "30.000",
+    "cash": "50.000",
+    "change": null
+   }
+  },
+  {
+   "id": 45,
+   "total_correct": true,
+   "auto_approved": true,
+   "issues": [],
+   "attempts": 1,
+   "used_llm": false,
+   "pred": {
+    "merchant": "25.000",
+    "date": null,
+    "invoice_number": null,
+    "currency": null,
+    "items": [
+     {
+      "name": "Mike & Ike Original Lemon Tea (L)",
+      "quantity": null,
+      "unit_price": null,
+      "price": "28.000"
+     },
+     {
+      "name": "Mike & Berry",
+      "quantity": null,
+      "unit_price": null,
+      "price": "28.000"
+     },
+     {
+      "name": "Roti Keju Manis",
+      "quantity": null,
+      "unit_price": null,
+      "price": "7.000"
+     }
+    ],
+    "subtotal": null,
+    "discount": null,
+    "service_charge": null,
+    "tax": null,
+    "total": "88.000",
+    "cash": "0",
+    "change": null
+   }
+  },
+  {
+   "id": 46,
+   "total_correct": true,
+   "auto_approved": true,
+   "issues": [],
+   "attempts": 1,
+   "used_llm": false,
+   "pred": {
+    "merchant": "1X S-Bubble Milk Tea @20,000 20,000",
+    "date": null,
+    "invoice_number": null,
+    "currency": null,
+    "items": [
+     {
+      "name": "S-Bubble Milk Tea @20,000",
+      "quantity": "1",
+      "unit_price": null,
+      "price": "20,000"
+     },
+     {
+      "name": "S-Caramel Milk Tea @20,000",
+      "quantity": "1",
+      "unit_price": null,
+      "price": "20,000"
+     }
+    ],
+    "subtotal": null,
+    "discount": null,
+    "service_charge": null,
+    "tax": null,
+    "total": "40,000",
+    "cash": "40,000",
+    "change": "0"
+   }
+  },
+  {
+   "id": 47,
+   "total_correct": true,
+   "auto_approved": true,
+   "issues": [],
+   "attempts": 1,
+   "used_llm": false,
+   "pred": {
+    "merchant": "COPIA 1/GB 45,000.00",
+    "date": null,
+    "invoice_number": null,
+    "currency": null,
+    "items": [
+     {
+      "name": "COPIA 1/GB",
+      "quantity": null,
+      "unit_price": null,
+      "price": "45,000.00"
+     },
+     {
+      "name": "PLASTIC BAG RED CENTRAL SI",
+      "quantity": null,
+      "unit_price": null,
+      "price": "0.00"
+     },
+     {
+      "name": "COPIA1/GB",
+      "quantity": null,
+      "unit_price": null,
+      "price": "18,000.00"
+     }
+    ],
+    "subtotal": null,
+    "discount": "0.00",
+    "service_charge": null,
+    "tax": null,
+    "total": "63,000.00",
+    "cash": null,
+    "change": null
+   }
+  },
+  {
+   "id": 48,
+   "total_correct": true,
+   "auto_approved": false,
+   "issues": [
+    "items_vs_subtotal"
+   ],
+   "attempts": 1,
+   "used_llm": true,
+   "pred": {
+    "merchant": "1X S-Hazelnut KOI Cafe @25,000 25,000",
+    "date": null,
+    "invoice_number": null,
+    "currency": null,
+    "items": [
+     {
+      "name": "S-Hazelnut KOI Cafe @25,000",
+      "quantity": "1",
+      "unit_price": null,
+      "price": "25,000"
+     }
+    ],
+    "subtotal": "22,728",
+    "discount": null,
+    "service_charge": null,
+    "tax": "2,272",
+    "total": "25,000",
+    "cash": "100,000",
+    "change": "75,000"
+   }
+  },
+  {
+   "id": 49,
+   "total_correct": false,
+   "auto_approved": false,
+   "issues": [
+    "missing_total"
+   ],
+   "attempts": 1,
+   "used_llm": true,
+   "pred": {
+    "merchant": null,
+    "date": null,
+    "invoice_number": null,
+    "currency": null,
+    "items": [
+     {
+      "name": "Ptgs Eggtart",
+      "quantity": "1",
+      "unit_price": "12,000",
+      "price": "12,000"
+     },
+     {
+      "name": "Choco Melt",
+      "quantity": "1",
+      "unit_price": "11,000",
+      "price": "11,000"
+     }
+    ],
+    "subtotal": "23,000",
+    "discount": null,
+    "service_charge": null,
+    "tax": null,
+    "total": null,
+    "cash": "50,000",
+    "change": "27,000"
+   }
+  },
+  {
+   "id": 50,
+   "total_correct": true,
+   "auto_approved": true,
+   "issues": [],
+   "attempts": 1,
+   "used_llm": false,
+   "pred": {
+    "merchant": "SpFrice Cauiurry 17%",
+    "date": null,
+    "invoice_number": null,
+    "currency": null,
+    "items": [
+     {
+      "name": "SuuTuial",
+      "quantity": null,
+      "unit_price": null,
+      "price": "17,727"
+     },
+     {
+      "name": "rBi",
+      "quantity": null,
+      "unit_price": null,
+      "price": "1,773"
+     }
+    ],
+    "subtotal": null,
+    "discount": null,
+    "service_charge": null,
+    "tax": null,
+    "total": "19,500",
+    "cash": null,
+    "change": null
+   }
+  },
+  {
+   "id": 51,
+   "total_correct": true,
+   "auto_approved": false,
+   "issues": [
+    "items_exceed_total"
+   ],
+   "attempts": 1,
+   "used_llm": true,
+   "pred": {
+    "merchant": "N",
+    "date": null,
+    "invoice_number": null,
+    "currency": null,
+    "items": [
+     {
+      "name": "(TA)NASI\u3001RGTERI 4",
+      "quantity": null,
+      "unit_price": null,
+      "price": "165,460"
+     },
+     {
+      "name": "(TA) BIHUN GORENG 1",
+      "quantity": null,
+      "unit_price": null,
+      "price": "40,456"
+     },
+     {
+      "name": "(TA)KWETIAW SEAFOOD",
+      "quantity": null,
+      "unit_price": null,
+      "price": "42,274"
+     },
+     {
+      "name": "(TA) NASI GORENG /",
+      "quantity": null,
+      "unit_price": null,
+      "price": "55,456"
+     },
+     {
+      "name": "e Rounding",
+      "quantity": null,
+      "unit_price": null,
+      "price": "334,011"
+     },
+     {
+      "name": "Rounding",
+      "quantity": null,
+      "unit_price": null,
+      "price": "11"
+     }
+    ],
+    "subtotal": null,
+    "discount": null,
+    "service_charge": null,
+    "tax": null,
+    "total": "334,000",
+    "cash": null,
+    "change": null
+   }
+  },
+  {
+   "id": 52,
+   "total_correct": true,
+   "auto_approved": false,
+   "issues": [
+    "items_vs_subtotal"
+   ],
+   "attempts": 1,
+   "used_llm": true,
+   "pred": {
+    "merchant": "THAI ICED TEA",
+    "date": null,
+    "invoice_number": null,
+    "currency": null,
+    "items": [
+     {
+      "name": "THAI ICED TEA",
+      "quantity": "1",
+      "unit_price": "20.000",
+      "price": "20.000"
+     }
+    ],
+    "subtotal": "40.000",
+    "discount": null,
+    "service_charge": null,
+    "tax": null,
+    "total": "40.000",
+    "cash": "100.000",
+    "change": "60.000"
+   }
+  },
+  {
+   "id": 53,
+   "total_correct": true,
+   "auto_approved": false,
+   "issues": [
+    "items_vs_subtotal"
+   ],
+   "attempts": 1,
+   "used_llm": true,
+   "pred": {
+    "merchant": "Kopisegit",
+    "date": null,
+    "invoice_number": null,
+    "currency": null,
+    "items": [
+     {
+      "name": "Pecel Komplit + Nasi",
+      "quantity": "1",
+      "unit_price": "42.000",
+      "price": "42.000"
+     },
+     {
+      "name": "SOTO KUDUS",
+      "quantity": "1",
+      "unit_price": "47.000",
+      "price": "47.000"
+     },
+     {
+      "name": "Mineral water",
+      "quantity": "2",
+      "unit_price": "18.000",
+      "price": "36.000"
+     }
+    ],
+    "subtotal": "107.000",
+    "discount": null,
+    "service_charge": "5.350",
+    "tax": "11.235",
+    "total": "123.585",
+    "cash": null,
+    "change": null
+   }
+  },
+  {
+   "id": 54,
+   "total_correct": true,
+   "auto_approved": true,
+   "issues": [],
+   "attempts": 1,
+   "used_llm": false,
+   "pred": {
+    "merchant": "D",
+    "date": null,
+    "invoice_number": null,
+    "currency": null,
+    "items": [
+     {
+      "name": "KACANG MERAH",
+      "quantity": null,
+      "unit_price": null,
+      "price": "10,000"
+     }
+    ],
+    "subtotal": "10,000",
+    "discount": null,
+    "service_charge": null,
+    "tax": null,
+    "total": "10,000",
+    "cash": "10,000",
+    "change": null
+   }
+  },
+  {
+   "id": 55,
+   "total_correct": false,
+   "auto_approved": false,
+   "issues": [
+    "non_positive_total"
+   ],
+   "attempts": 1,
+   "used_llm": true,
+   "pred": {
+    "merchant": "1APPLE CINNAMON PASTRY 22,000",
+    "date": null,
+    "invoice_number": null,
+    "currency": null,
+    "items": [
+     {
+      "name": "1APPLE CINNAMON PASTRY",
+      "quantity": null,
+      "unit_price": null,
+      "price": "22,000"
+     },
+     {
+      "name": "2ROYAL CHEESE TART",
+      "quantity": null,
+      "unit_price": null,
+      "price": "32,000"
+     }
+    ],
+    "subtotal": null,
+    "discount": null,
+    "service_charge": null,
+    "tax": null,
+    "total": "000",
+    "cash": null,
+    "change": null
+   }
+  },
+  {
+   "id": 56,
+   "total_correct": true,
+   "auto_approved": true,
+   "issues": [],
+   "attempts": 1,
+   "used_llm": false,
+   "pred": {
+    "merchant": "AIR MINERAL .8,181",
+    "date": null,
+    "invoice_number": null,
+    "currency": null,
+    "items": [],
+    "subtotal": "8,181",
+    "discount": null,
+    "service_charge": null,
+    "tax": "818",
+    "total": "8.999",
+    "cash": "10,000",
+    "change": null
+   }
+  },
+  {
+   "id": 57,
+   "total_correct": false,
+   "auto_approved": false,
+   "issues": [
+    "missing_total"
+   ],
+   "attempts": 1,
+   "used_llm": true,
+   "pred": {
+    "merchant": null,
+    "date": null,
+    "invoice_number": null,
+    "currency": null,
+    "items": [
+     {
+      "name": "ICED GT",
+      "quantity": null,
+      "unit_price": "-22,000",
+      "price": null
+     },
+     {
+      "name": "ICEO TT",
+      "quantity": null,
+      "unit_price": "-20,000",
+      "price": null
+     }
+    ],
+    "subtotal": null,
+    "discount": null,
+    "service_charge": null,
+    "tax": null,
+    "total": null,
+    "cash": "42,000",
+    "change": null
+   }
+  },
+  {
+   "id": 58,
+   "total_correct": false,
+   "auto_approved": false,
+   "issues": [
+    "missing_total"
+   ],
+   "attempts": 1,
+   "used_llm": true,
+   "pred": {
+    "merchant": "PHO BO TAI 55,000",
+    "date": null,
+    "invoice_number": null,
+    "currency": null,
+    "items": [
+     {
+      "name": "PHO BO TAI",
+      "quantity": null,
+      "unit_price": null,
+      "price": "55,000"
+     }
+    ],
+    "subtotal": "55,000",
+    "discount": null,
+    "service_charge": null,
+    "tax": "5,500",
+    "total": null,
+    "cash": "100,000",
+    "change": "39,500"
+   }
+  },
+  {
+   "id": 59,
+   "total_correct": true,
+   "auto_approved": false,
+   "issues": [
+    "subtotal_vs_total"
+   ],
+   "attempts": 1,
+   "used_llm": true,
+   "pred": {
+    "merchant": null,
+    "date": null,
+    "invoice_number": null,
+    "currency": null,
+    "items": [
+     {
+      "name": "Tahu Isi",
+      "quantity": "2",
+      "unit_price": "80.000",
+      "price": "160.000"
+     },
+     {
+      "name": "Tea",
+      "quantity": "5",
+      "unit_price": "30.000",
+      "price": "150.000"
+     },
+     {
+      "name": "Kepiting",
+      "quantity": "1",
+      "unit_price": "7.400",
+      "price": "7.400"
+     },
+     {
+      "name": "Udang Telur Asin - Regular",
+      "quantity": "1",
+      "unit_price": "47.500",
+      "price": "47.500"
+     },
+     {
+      "name": "Kailan 2 Rasa",
+      "quantity": "1",
+      "unit_price": null,
+      "price": null
+     },
+     {
+      "name": "Hantau' - 2 pcs",
+      "quantity": "1",
+      "unit_price": "25.000",
+      "price": "25.000"
+     },
+     {
+      "name": "Sweet Tea",
+      "quantity": "2",
+      "unit_price": null,
+      "price": null
+     },
+     {
+      "name": "Nasi Putih",
+      "quantity": "7",
+      "unit_price": "42.000",
+      "price": "294.000"
+     },
+     {
+      "name": "Mantau - 3 pcs",
+      "quantity": "1",
+      "unit_price": "37.500",
+      "price": "37.500"
+     }
+    ],
+    "subtotal": "618,490",
+    "discount": null,
+    "service_charge": null,
+    "tax": "619849",
+    "total": "680,500",
+    "cash": null,
+    "change": null
+   }
+  },
+  {
+   "id": 60,
+   "total_correct": true,
+   "auto_approved": true,
+   "issues": [],
+   "attempts": 1,
+   "used_llm": false,
+   "pred": {
+    "merchant": "Topping Milo Sparkle (untuk 1 Po",
+    "date": null,
+    "invoice_number": null,
+    "currency": null,
+    "items": [
+     {
+      "name": "1x 1.250",
+      "quantity": null,
+      "unit_price": null,
+      "price": "1.250"
+     },
+     {
+      "name": "2x 12.500",
+      "quantity": null,
+      "unit_price": null,
+      "price": "25.000"
+     }
+    ],
+    "subtotal": "26.250",
+    "discount": null,
+    "service_charge": null,
+    "tax": "26.250",
+    "total": "26.250",
+    "cash": null,
+    "change": null
+   }
+  },
+  {
+   "id": 61,
+   "total_correct": true,
+   "auto_approved": true,
+   "issues": [],
+   "attempts": 1,
+   "used_llm": true,
+   "pred": {
+    "merchant": null,
+    "date": null,
+    "invoice_number": null,
+    "currency": null,
+    "items": [
+     {
+      "name": "TALAH UNGU",
+      "quantity": "1x 5500",
+      "unit_price": "6,500",
+      "price": "6,500"
+     },
+     {
+      "name": "AREH-AREH",
+      "quantity": "1X 3000",
+      "unit_price": "8,000",
+      "price": "8,000"
+     },
+     {
+      "name": "LEHPER",
+      "quantity": "2X 9000",
+      "unit_price": "18,000",
+      "price": "18,000"
+     },
+     {
+      "name": "HIKA SEDANG U",
+      "quantity": "1X D",
+      "unit_price": null,
+      "price": null
+     },
+     {
+      "name": "PLASTIK KECIL U",
+      "quantity": "1X D",
+      "unit_price": null,
+      "price": null
+     },
+     {
+      "name": "TEHKOTAK",
+      "quantity": "1X 5000",
+      "unit_price": "5,00U",
+      "price": "5,00"
+     }
+    ],
+    "subtotal": "24,500",
+    "discount": null,
+    "service_charge": null,
+    "tax": null,
+    "total": "24,500",
+    "cash": "24,500",
+    "change": null
+   }
+  },
+  {
+   "id": 62,
+   "total_correct": true,
+   "auto_approved": true,
+   "issues": [],
+   "attempts": 1,
+   "used_llm": false,
+   "pred": {
+    "merchant": "XXI",
+    "date": null,
+    "invoice_number": null,
+    "currency": null,
+    "items": [
+     {
+      "name": "XXI Java Tea (M)",
+      "quantity": null,
+      "unit_price": null,
+      "price": "18.000"
+     },
+     {
+      "name": "Combo 2",
+      "quantity": null,
+      "unit_price": null,
+      "price": "30.000"
+     }
+    ],
+    "subtotal": null,
+    "discount": null,
+    "service_charge": null,
+    "tax": null,
+    "total": "48.000",
+    "cash": "50.000",
+    "change": null
+   }
+  },
+  {
+   "id": 63,
+   "total_correct": true,
+   "auto_approved": true,
+   "issues": [],
+   "attempts": 1,
+   "used_llm": false,
+   "pred": {
+    "merchant": "Kopi Susu Kampung. x1 19.000",
+    "date": null,
+    "invoice_number": null,
+    "currency": null,
+    "items": [
+     {
+      "name": "Kopi Susu Kampung. x1",
+      "quantity": null,
+      "unit_price": null,
+      "price": "19.000"
+     },
+     {
+      "name": "Kopi Susu Kampung. x2",
+      "quantity": null,
+      "unit_price": null,
+      "price": "38.000"
+     }
+    ],
+    "subtotal": "57.000",
+    "discount": null,
+    "service_charge": null,
+    "tax": null,
+    "total": "57.000",
+    "cash": "60.000",
+    "change": "3.000"
+   }
+  },
+  {
+   "id": 64,
+   "total_correct": true,
+   "auto_approved": true,
+   "issues": [],
+   "attempts": 1,
+   "used_llm": false,
+   "pred": {
+    "merchant": "SIHGLE SCOOP 16.000",
+    "date": null,
+    "invoice_number": null,
+    "currency": null,
+    "items": [
+     {
+      "name": "SIHGLE SCOOP",
+      "quantity": null,
+      "unit_price": null,
+      "price": "16.000"
+     }
+    ],
+    "subtotal": null,
+    "discount": null,
+    "service_charge": null,
+    "tax": null,
+    "total": "16.000",
+    "cash": null,
+    "change": null
+   }
+  },
+  {
+   "id": 65,
+   "total_correct": true,
+   "auto_approved": true,
+   "issues": [],
+   "attempts": 1,
+   "used_llm": true,
+   "pred": {
+    "merchant": "ubur Polos+ Telur",
+    "date": null,
+    "invoice_number": null,
+    "currency": null,
+    "items": [
+     {
+      "name": "13.000",
+      "quantity": "1",
+      "unit_price": "13.000",
+      "price": "13.000"
+     }
+    ],
+    "subtotal": "13.000",
+    "discount": null,
+    "service_charge": null,
+    "tax": null,
+    "total": "13.000",
+    "cash": null,
+    "change": null
+   }
+  },
+  {
+   "id": 66,
+   "total_correct": true,
+   "auto_approved": false,
+   "issues": [
+    "subtotal_vs_total"
+   ],
+   "attempts": 1,
+   "used_llm": true,
+   "pred": {
+    "merchant": "PILLOM DURIA",
+    "date": null,
+    "invoice_number": null,
+    "currency": "Z",
+    "items": [
+     {
+      "name": "PB1 102",
+      "quantity": "3.636",
+      "unit_price": "10.000Z",
+      "price": "36.364Z"
+     }
+    ],
+    "subtotal": "36.364Z",
+    "discount": null,
+    "service_charge": null,
+    "tax": null,
+    "total": "40,000Z",
+    "cash": "50.000Z",
+    "change": "10,000"
+   }
+  },
+  {
+   "id": 67,
+   "total_correct": true,
+   "auto_approved": true,
+   "issues": [],
+   "attempts": 1,
+   "used_llm": false,
+   "pred": {
+    "merchant": "2005-CHEESE JOHN 9.500,00 X1 9.500,00",
+    "date": null,
+    "invoice_number": null,
+    "currency": null,
+    "items": [
+     {
+      "name": "2005-CHEESE JOHN 9.500,00 X1",
+      "quantity": null,
+      "unit_price": null,
+      "price": "9.500,00"
+     }
+    ],
+    "subtotal": null,
+    "discount": null,
+    "service_charge": null,
+    "tax": null,
+    "total": "9.500,00",
+    "cash": "9.500,00",
+    "change": null
+   }
+  },
+  {
+   "id": 68,
+   "total_correct": false,
+   "auto_approved": true,
+   "issues": [],
+   "attempts": 1,
+   "used_llm": false,
+   "pred": {
+    "merchant": "ICEDTT 20,000 -20,000",
+    "date": null,
+    "invoice_number": null,
+    "currency": null,
+    "items": [
+     {
+      "name": "ICEDTT 20,000",
+      "quantity": null,
+      "unit_price": null,
+      "price": "-20,000"
+     }
+    ],
+    "subtotal": null,
+    "discount": null,
+    "service_charge": null,
+    "tax": null,
+    "total": "50,000",
+    "cash": null,
+    "change": "30,000"
+   }
+  },
+  {
+   "id": 69,
+   "total_correct": true,
+   "auto_approved": true,
+   "issues": [],
+   "attempts": 1,
+   "used_llm": false,
+   "pred": {
+    "merchant": "23/0/2017",
+    "date": "23/0/2017",
+    "invoice_number": null,
+    "currency": null,
+    "items": [
+     {
+      "name": "1[MD] SOFT MORNING ROLL",
+      "quantity": null,
+      "unit_price": null,
+      "price": "18,000"
+     },
+     {
+      "name": "2REAL HONEY PANCAKE BREAD",
+      "quantity": null,
+      "unit_price": null,
+      "price": "20,000"
+     },
+     {
+      "name": "4CUSTARD BRIOCHE",
+      "quantity": null,
+      "unit_price": null,
+      "price": "36,000"
+     }
+    ],
+    "subtotal": null,
+    "discount": null,
+    "service_charge": null,
+    "tax": null,
+    "total": "74,000",
+    "cash": "100,000",
+    "change": "26,000"
+   }
+  },
+  {
+   "id": 70,
+   "total_correct": true,
+   "auto_approved": false,
+   "issues": [
+    "subtotal_vs_total"
+   ],
+   "attempts": 1,
+   "used_llm": true,
+   "pred": {
+    "merchant": null,
+    "date": null,
+    "invoice_number": null,
+    "currency": null,
+    "items": [
+     {
+      "name": "UDANG RE",
+      "quantity": "2",
+      "unit_price": "216,000",
+      "price": "432,000"
+     },
+     {
+      "name": "=*LARGE*==",
+      "quantity": "2",
+      "unit_price": null,
+      "price": null
+     },
+     {
+      "name": "AYM GR JUN NJAN",
+      "quantity": "1",
+      "unit_price": "108,000",
+      "price": "108,000"
+     },
+     {
+      "name": "SAPO TH SEAFOOD",
+      "quantity": "2",
+      "unit_price": null,
+      "price": "172,000"
+     },
+     {
+      "name": "=*LARGE*==",
+      "quantity": "2",
+      "unit_price": null,
+      "price": null
+     },
+     {
+      "name": "POCAI3",
+      "quantity": "2",
+      "unit_price": "111,000",
+      "price": "222,000"
+     },
+     {
+      "name": "GURAME FILLET M",
+      "quantity": "1",
+      "unit_price": "163,000",
+      "price": "163,000"
+     },
+     {
+      "name": "ASAM MANIS",
+      "quantity": null,
+      "unit_price": null,
+      "price": null
+     },
+     {
+      "name": "BIHUN GORENG JJ",
+      "quantity": "1",
+      "unit_price": "116,000",
+      "price": "116,000"
+     },
+     {
+      "name": "=*LARGE*==",
+      "quantity": null,
+      "unit_price": null,
+      "price": null
+     },
+     {
+      "name": "ICED TEA",
+      "quantity": "5",
+      "unit_price": "12,000",
+      "price": "60,000"
+     },
+     {
+      "name": "NASI PUTIHI",
+      "quantity": "1",
+      "unit_price": "70,000",
+      "price": "70,000"
+     }
+    ],
+    "subtotal": "1,213,000",
+    "discount": null,
+    "service_charge": "80,580",
+    "tax": "142,358",
+    "total": "1,565,938",
+    "cash": null,
+    "change": null
+   }
+  },
+  {
+   "id": 71,
+   "total_correct": true,
+   "auto_approved": false,
+   "issues": [
+    "cash_vs_change"
+   ],
+   "attempts": 1,
+   "used_llm": true,
+   "pred": {
+    "merchant": "CukaApel Tefes 1 000861",
+    "date": null,
+    "invoice_number": null,
+    "currency": null,
+    "items": [],
+    "subtotal": null,
+    "discount": null,
+    "service_charge": null,
+    "tax": null,
+    "total": "198000",
+    "cash": "200200",
+    "change": "22000"
+   }
+  },
+  {
+   "id": 72,
+   "total_correct": false,
+   "auto_approved": false,
+   "issues": [
+    "missing_total"
+   ],
+   "attempts": 1,
+   "used_llm": true,
+   "pred": {
+    "merchant": null,
+    "date": null,
+    "invoice_number": null,
+    "currency": null,
+    "items": [
+     {
+      "name": "Choco Devil",
+      "quantity": null,
+      "unit_price": "15,909",
+      "price": null
+     }
+    ],
+    "subtotal": null,
+    "discount": null,
+    "service_charge": null,
+    "tax": null,
+    "total": null,
+    "cash": "17,500",
+    "change": "20,000"
+   }
+  },
+  {
+   "id": 73,
+   "total_correct": true,
+   "auto_approved": true,
+   "issues": [],
+   "attempts": 1,
+   "used_llm": false,
+   "pred": {
+    "merchant": "1001-Choco Bun",
+    "date": null,
+    "invoice_number": null,
+    "currency": null,
+    "items": [
+     {
+      "name": "X1",
+      "quantity": "22.000",
+      "unit_price": null,
+      "price": "22.000"
+     }
+    ],
+    "subtotal": null,
+    "discount": null,
+    "service_charge": null,
+    "tax": null,
+    "total": "22.000",
+    "cash": "25.000",
+    "change": null
+   }
+  },
+  {
+   "id": 74,
+   "total_correct": true,
+   "auto_approved": false,
+   "issues": [
+    "items_vs_subtotal"
+   ],
+   "attempts": 1,
+   "used_llm": true,
+   "pred": {
+    "merchant": null,
+    "date": null,
+    "invoice_number": null,
+    "currency": null,
+    "items": [
+     {
+      "name": "BLACKCURRANT",
+      "quantity": "1",
+      "unit_price": "32,000",
+      "price": "32,000"
+     },
+     {
+      "name": "SPRITE",
+      "quantity": "1",
+      "unit_price": "32,000",
+      "price": "32,000"
+     },
+     {
+      "name": "BEVERAGE",
+      "quantity": null,
+      "unit_price": null,
+      "price": "64,000"
+     },
+     {
+      "name": "GRILLED CALAMARI",
+      "quantity": "1",
+      "unit_price": "85,000",
+      "price": "85,000"
+     },
+     {
+      "name": "DINE FOR 2",
+      "quantity": "1",
+      "unit_price": "129,000",
+      "price": "129,000"
+     },
+     {
+      "name": "DANISH FISH & CHIPS DF",
+      "quantity": null,
+      "unit_price": null,
+      "price": "134,000"
+     },
+     {
+      "name": "NEW YORK FISH & CHIPS",
+      "quantity": null,
+      "unit_price": null,
+      "price": "129,000"
+     },
+     {
+      "name": "FOOD",
+      "quantity": "2",
+      "unit_price": "134,000",
+      "price": "268,000"
+     }
+    ],
+    "subtotal": "278,000",
+    "discount": null,
+    "service_charge": "22,240",
+    "tax": "30,024",
+    "total": "330,264",
+    "cash": null,
+    "change": null
+   }
+  },
+  {
+   "id": 75,
+   "total_correct": true,
+   "auto_approved": true,
+   "issues": [],
+   "attempts": 1,
+   "used_llm": true,
+   "pred": {
+    "merchant": null,
+    "date": null,
+    "invoice_number": null,
+    "currency": null,
+    "items": [
+     {
+      "name": "1CHOCO FUFF",
+      "quantity": "1",
+      "unit_price": "29,091",
+      "price": "29,091"
+     },
+     {
+      "name": "1 CREAMY BEEF CLS FTC",
+      "quantity": "1",
+      "unit_price": "42,727",
+      "price": "42,727"
+     },
+     {
+      "name": "1NEW ORIENTAL CHK RICE",
+      "quantity": "1",
+      "unit_price": "34,545",
+      "price": "34,545"
+     },
+     {
+      "name": "1LIPTON PITCHER",
+      "quantity": "1",
+      "unit_price": "54,545",
+      "price": "54,545"
+     },
+     {
+      "name": "1SC/P SUPER SUPREHE",
+      "quantity": "1",
+      "unit_price": "47,273",
+      "price": "47,273"
+     },
+     {
+      "name": "1CB/P BLACK PEPP BEEF",
+      "quantity": "1",
+      "unit_price": "48,182",
+      "price": "48,182"
+     }
+    ],
+    "subtotal": "256,363",
+    "discount": null,
+    "service_charge": null,
+    "tax": "25,637",
+    "total": "282,000",
+    "cash": null,
+    "change": null
+   }
+  },
+  {
+   "id": 76,
+   "total_correct": false,
+   "auto_approved": false,
+   "issues": [
+    "missing_total"
+   ],
+   "attempts": 1,
+   "used_llm": true,
+   "pred": {
+    "merchant": null,
+    "date": null,
+    "invoice_number": null,
+    "currency": "\uffe5",
+    "items": [
+     {
+      "name": "BASO TAHU",
+      "quantity": "46000",
+      "unit_price": null,
+      "price": "46000"
+     },
+     {
+      "name": "NASI PUTIH",
+      "quantity": "12000",
+      "unit_price": null,
+      "price": "12000"
+     }
+    ],
+    "subtotal": null,
+    "discount": null,
+    "service_charge": null,
+    "tax": null,
+    "total": null,
+    "cash": "110000",
+    "change": null
+   }
+  },
+  {
+   "id": 77,
+   "total_correct": true,
+   "auto_approved": true,
+   "issues": [],
+   "attempts": 1,
+   "used_llm": true,
+   "pred": {
+    "merchant": "TRIPPLECHEESE",
+    "date": null,
+    "invoice_number": null,
+    "currency": null,
+    "items": [
+     {
+      "name": "X17,000",
+      "quantity": "1",
+      "unit_price": "17,000",
+      "price": "17,000"
+     }
+    ],
+    "subtotal": "17,000",
+    "discount": null,
+    "service_charge": null,
+    "tax": null,
+    "total": "17,000",
+    "cash": "22,000",
+    "change": "5,000"
+   }
+  },
+  {
+   "id": 78,
+   "total_correct": true,
+   "auto_approved": true,
+   "issues": [],
+   "attempts": 1,
+   "used_llm": false,
+   "pred": {
+    "merchant": "Lemon Tea (L) 25.000",
+    "date": null,
+    "invoice_number": null,
+    "currency": null,
+    "items": [
+     {
+      "name": "Lemon Tea (L)",
+      "quantity": null,
+      "unit_price": null,
+      "price": "25.000"
+     },
+     {
+      "name": "Extra Jelly Lychee",
+      "quantity": null,
+      "unit_price": null,
+      "price": "5.000"
+     }
+    ],
+    "subtotal": null,
+    "discount": null,
+    "service_charge": null,
+    "tax": null,
+    "total": "30.000",
+    "cash": "30.000",
+    "change": null
+   }
+  },
+  {
+   "id": 79,
+   "total_correct": true,
+   "auto_approved": true,
+   "issues": [],
+   "attempts": 1,
+   "used_llm": false,
+   "pred": {
+    "merchant": "1001-Choco Bun",
+    "date": null,
+    "invoice_number": null,
+    "currency": null,
+    "items": [
+     {
+      "name": "X1",
+      "quantity": "22.000",
+      "unit_price": null,
+      "price": "22.000"
+     }
+    ],
+    "subtotal": null,
+    "discount": null,
+    "service_charge": null,
+    "tax": null,
+    "total": "22.000",
+    "cash": null,
+    "change": null
+   }
+  },
+  {
+   "id": 80,
+   "total_correct": false,
+   "auto_approved": false,
+   "issues": [
+    "missing_total"
+   ],
+   "attempts": 1,
+   "used_llm": true,
+   "pred": {
+    "merchant": null,
+    "date": null,
+    "invoice_number": null,
+    "currency": null,
+    "items": [
+     {
+      "name": "Viet Milk Coffee",
+      "quantity": "3",
+      "unit_price": "25.000",
+      "price": "75.000"
+     }
+    ],
+    "subtotal": "75.000",
+    "discount": null,
+    "service_charge": null,
+    "tax": null,
+    "total": null,
+    "cash": "25.000",
+    "change": "1.000"
+   }
+  },
+  {
+   "id": 81,
+   "total_correct": true,
+   "auto_approved": true,
+   "issues": [],
+   "attempts": 1,
+   "used_llm": false,
+   "pred": {
+    "merchant": "3002-Kyoto Choco Mochi",
+    "date": null,
+    "invoice_number": null,
+    "currency": null,
+    "items": [
+     {
+      "name": "x2",
+      "quantity": "14.000",
+      "unit_price": null,
+      "price": "28.000"
+     },
+     {
+      "name": "X1",
+      "quantity": "22.000",
+      "unit_price": null,
+      "price": "22.000"
+     }
+    ],
+    "subtotal": null,
+    "discount": null,
+    "service_charge": null,
+    "tax": null,
+    "total": "50.000",
+    "cash": null,
+    "change": null
+   }
+  },
+  {
+   "id": 82,
+   "total_correct": false,
+   "auto_approved": false,
+   "issues": [
+    "missing_total"
+   ],
+   "attempts": 1,
+   "used_llm": true,
+   "pred": {
+    "merchant": null,
+    "date": null,
+    "invoice_number": null,
+    "currency": null,
+    "items": [
+     {
+      "name": "Chocolate Log Cake",
+      "quantity": "1",
+      "unit_price": "115,000",
+      "price": "115,000"
+     },
+     {
+      "name": "Snowman Cake Chocolate",
+      "quantity": "1",
+      "unit_price": "60,000",
+      "price": "60,000"
+     },
+     {
+      "name": "Strawberry Log Cake",
+      "quantity": "2",
+      "unit_price": null,
+      "price": "210,000"
+     }
+    ],
+    "subtotal": "385,000",
+    "discount": null,
+    "service_charge": null,
+    "tax": null,
+    "total": null,
+    "cash": "385,000",
+    "change": null
+   }
+  },
+  {
+   "id": 83,
+   "total_correct": true,
+   "auto_approved": true,
+   "issues": [],
+   "attempts": 1,
+   "used_llm": true,
+   "pred": {
+    "merchant": "COOKIES AND CRERM",
+    "date": null,
+    "invoice_number": null,
+    "currency": null,
+    "items": [
+     {
+      "name": "Subtotal",
+      "quantity": null,
+      "unit_price": "20.909",
+      "price": "20.909"
+     }
+    ],
+    "subtotal": "20.909",
+    "discount": null,
+    "service_charge": null,
+    "tax": "2.091",
+    "total": "23.000",
+    "cash": "25.000",
+    "change": "2.000"
+   }
+  },
+  {
+   "id": 84,
+   "total_correct": true,
+   "auto_approved": true,
+   "issues": [],
+   "attempts": 1,
+   "used_llm": true,
+   "pred": {
+    "merchant": "Kroket",
+    "date": null,
+    "invoice_number": null,
+    "currency": "Rp",
+    "items": [
+     {
+      "name": "Kroket",
+      "quantity": "1",
+      "unit_price": "12.000",
+      "price": "12.000"
+     },
+     {
+      "name": "Arem Arem",
+      "quantity": "2",
+      "unit_price": "12.000",
+      "price": "24.000"
+     }
+    ],
+    "subtotal": "36.000",
+    "discount": null,
+    "service_charge": null,
+    "tax": "3.600",
+    "total": "39.600",
+    "cash": "39.600",
+    "change": null
+   }
+  },
+  {
+   "id": 85,
+   "total_correct": false,
+   "auto_approved": false,
+   "issues": [
+    "items_vs_subtotal"
+   ],
+   "attempts": 1,
+   "used_llm": true,
+   "pred": {
+    "merchant": null,
+    "date": null,
+    "invoice_number": null,
+    "currency": null,
+    "items": [
+     {
+      "name": "Nasi Putih",
+      "quantity": "3",
+      "unit_price": null,
+      "price": "30.000"
+     },
+     {
+      "name": "Nasi Tambah",
+      "quantity": "1",
+      "unit_price": null,
+      "price": "40.000"
+     },
+     {
+      "name": "Ayam Pop",
+      "quantity": "2",
+      "unit_price": "7.000",
+      "price": "14.000"
+     },
+     {
+      "name": "Samabal Sp",
+      "quantity": null,
+      "unit_price": "40.000",
+      "price": "40.000"
+     },
+     {
+      "name": "Sambal Gabus Asin Cb",
+      "quantity": null,
+      "unit_price": "11.000",
+      "price": "11.000"
+     },
+     {
+      "name": "Kerupuk kuah",
+      "quantity": null,
+      "unit_price": "18.000",
+      "price": "18.000"
+     },
+     {
+      "name": "Ikan Bawal Besa",
+      "quantity": "2",
+      "unit_price": "28.500",
+      "price": "57.000"
+     },
+     {
+      "name": "Telur Dadar",
+      "quantity": "1",
+      "unit_price": "10.000",
+      "price": "10.000"
+     },
+     {
+      "name": "Teh Es",
+      "quantity": "1",
+      "unit_price": "7.000",
+      "price": "7.000"
+     },
+     {
+      "name": "Teh Manis",
+      "quantity": null,
+      "unit_price": "9.000",
+      "price": "9.000"
+     },
+     {
+      "name": "Es Batu",
+      "quantity": "7",
+      "unit_price": "4.000",
+      "price": "28.000"
+     }
+    ],
+    "subtotal": "159.500",
+    "discount": null,
+    "service_charge": null,
+    "tax": "17.950",
+    "total": "177.450",
+    "cash": "197.450",
+    "change": null
+   }
+  },
+  {
+   "id": 86,
+   "total_correct": true,
+   "auto_approved": true,
+   "issues": [],
+   "attempts": 1,
+   "used_llm": false,
+   "pred": {
+    "merchant": "1 Cbeezemania 9.500",
+    "date": "1 Mamamia 12",
+    "invoice_number": null,
+    "currency": null,
+    "items": [
+     {
+      "name": "Cbeezemania",
+      "quantity": "1",
+      "unit_price": null,
+      "price": "9.500"
+     },
+     {
+      "name": "Mamamia",
+      "quantity": "1",
+      "unit_price": null,
+      "price": "12,500"
+     }
+    ],
+    "subtotal": "22,000",
+    "discount": null,
+    "service_charge": null,
+    "tax": null,
+    "total": "22,000",
+    "cash": "52,000",
+    "change": "30,000"
+   }
+  },
+  {
+   "id": 87,
+   "total_correct": true,
+   "auto_approved": true,
+   "issues": [],
+   "attempts": 1,
+   "used_llm": false,
+   "pred": {
+    "merchant": "VIETNA P.HO ON",
+    "date": null,
+    "invoice_number": null,
+    "currency": null,
+    "items": [],
+    "subtotal": null,
+    "discount": null,
+    "service_charge": null,
+    "tax": null,
+    "total": "40.150",
+    "cash": null,
+    "change": null
+   }
+  },
+  {
+   "id": 88,
+   "total_correct": true,
+   "auto_approved": false,
+   "issues": [
+    "unparseable_change"
+   ],
+   "attempts": 1,
+   "used_llm": true,
+   "pred": {
+    "merchant": "AnntieAnnes",
+    "date": null,
+    "invoice_number": null,
+    "currency": "null",
+    "items": [
+     {
+      "name": "X19,000",
+      "quantity": "1",
+      "unit_price": "19.000",
+      "price": "19,000"
+     },
+     {
+      "name": "X28,000",
+      "quantity": "2",
+      "unit_price": null,
+      "price": "28,000"
+     }
+    ],
+    "subtotal": "47,000",
+    "discount": null,
+    "service_charge": null,
+    "tax": null,
+    "total": "47,000",
+    "cash": "89,450",
+    "change": "null"
+   }
+  },
+  {
+   "id": 89,
+   "total_correct": false,
+   "auto_approved": false,
+   "issues": [
+    "cash_vs_change"
+   ],
+   "attempts": 1,
+   "used_llm": true,
+   "pred": {
+    "merchant": null,
+    "date": null,
+    "invoice_number": null,
+    "currency": null,
+    "items": [
+     {
+      "name": "XOXL Cnspy Chicken",
+      "quantity": "40,000",
+      "unit_price": null,
+      "price": "40,000"
+     }
+    ],
+    "subtotal": null,
+    "discount": null,
+    "service_charge": null,
+    "tax": null,
+    "total": "48,888",
+    "cash": "50,000",
+    "change": "10,000"
+   }
+  },
+  {
+   "id": 90,
+   "total_correct": true,
+   "auto_approved": true,
+   "issues": [],
+   "attempts": 1,
+   "used_llm": false,
+   "pred": {
+    "merchant": "1 CIRENG PANDAWA 26,818",
+    "date": null,
+    "invoice_number": null,
+    "currency": null,
+    "items": [
+     {
+      "name": "CIRENG PANDAWA",
+      "quantity": "1",
+      "unit_price": null,
+      "price": "26,818"
+     }
+    ],
+    "subtotal": "26,818",
+    "discount": null,
+    "service_charge": null,
+    "tax": "2,681",
+    "total": "29,500",
+    "cash": "29,500",
+    "change": null
+   }
+  },
+  {
+   "id": 91,
+   "total_correct": true,
+   "auto_approved": true,
+   "issues": [],
+   "attempts": 1,
+   "used_llm": false,
+   "pred": {
+    "merchant": "IBAKSO.BNGKS 15.000",
+    "date": null,
+    "invoice_number": null,
+    "currency": null,
+    "items": [
+     {
+      "name": "IBAKSO.BNGKS",
+      "quantity": null,
+      "unit_price": null,
+      "price": "15.000"
+     },
+     {
+      "name": "BGORENGAN",
+      "quantity": null,
+      "unit_price": null,
+      "price": "6.000"
+     }
+    ],
+    "subtotal": null,
+    "discount": null,
+    "service_charge": null,
+    "tax": null,
+    "total": "21.000",
+    "cash": "30.000",
+    "change": null
+   }
+  },
+  {
+   "id": 92,
+   "total_correct": true,
+   "auto_approved": true,
+   "issues": [],
+   "attempts": 1,
+   "used_llm": false,
+   "pred": {
+    "merchant": "901016 -TICKETCP",
+    "date": null,
+    "invoice_number": null,
+    "currency": null,
+    "items": [],
+    "subtotal": null,
+    "discount": null,
+    "service_charge": null,
+    "tax": null,
+    "total": "240.000",
+    "cash": "250.000",
+    "change": "10.000"
+   }
+  },
+  {
+   "id": 93,
+   "total_correct": false,
+   "auto_approved": false,
+   "issues": [
+    "subtotal_vs_total"
+   ],
+   "attempts": 1,
+   "used_llm": true,
+   "pred": {
+    "merchant": null,
+    "date": null,
+    "invoice_number": null,
+    "currency": null,
+    "items": [
+     {
+      "name": "IX",
+      "quantity": "16,363",
+      "unit_price": null,
+      "price": "16,363"
+     }
+    ],
+    "subtotal": "16,363",
+    "discount": null,
+    "service_charge": null,
+    "tax": "1,636",
+    "total": "6,664.10",
+    "cash": null,
+    "change": null
+   }
+  },
+  {
+   "id": 94,
+   "total_correct": true,
+   "auto_approved": false,
+   "issues": [
+    "subtotal_vs_total"
+   ],
+   "attempts": 1,
+   "used_llm": true,
+   "pred": {
+    "merchant": "ETNAMES S ON",
+    "date": null,
+    "invoice_number": null,
+    "currency": null,
+    "items": [
+     {
+      "name": "TNAM 28,000",
+      "quantity": "1",
+      "unit_price": "28.000",
+      "price": "28.000"
+     },
+     {
+      "name": "E TAHU GORENG O",
+      "quantity": "1",
+      "unit_price": null,
+      "price": "17.000"
+     },
+     {
+      "name": "PHO TAICHINR 63,000 \u5de5 P",
+      "quantity": "1",
+      "unit_price": "63.000",
+      "price": "63.000"
+     },
+     {
+      "name": "TEA 11,000",
+      "quantity": "1",
+      "unit_price": null,
+      "price": "11.000"
+     }
+    ],
+    "subtotal": "119.000",
+    "discount": null,
+    "service_charge": "8,330",
+    "tax": null,
+    "total": "140,063",
+    "cash": "140,063",
+    "change": null
+   }
+  },
+  {
+   "id": 95,
+   "total_correct": false,
+   "auto_approved": false,
+   "issues": [
+    "items_exceed_total"
+   ],
+   "attempts": 1,
+   "used_llm": true,
+   "pred": {
+    "merchant": "BASO TAHU 143.181 43.181",
+    "date": null,
+    "invoice_number": null,
+    "currency": null,
+    "items": [
+     {
+      "name": "BASO TAHU 143.181",
+      "quantity": null,
+      "unit_price": null,
+      "price": "43.181"
+     },
+     {
+      "name": "ES JERUK",
+      "quantity": null,
+      "unit_price": null,
+      "price": "56.181"
+     }
+    ],
+    "subtotal": null,
+    "discount": null,
+    "service_charge": null,
+    "tax": null,
+    "total": "5,618",
+    "cash": "201",
+    "change": null
+   }
+  },
+  {
+   "id": 96,
+   "total_correct": false,
+   "auto_approved": false,
+   "issues": [
+    "missing_total"
+   ],
+   "attempts": 1,
+   "used_llm": true,
+   "pred": {
+    "merchant": null,
+    "date": null,
+    "invoice_number": null,
+    "currency": "null",
+    "items": [
+     {
+      "name": "BBQ Chicken",
+      "quantity": "1",
+      "unit_price": "41,000",
+      "price": "41,000"
+     }
+    ],
+    "subtotal": "41,000",
+    "discount": "-Tidak Pedas",
+    "service_charge": null,
+    "tax": null,
+    "total": null,
+    "cash": "50,000",
+    "change": "9,000"
+   }
+  },
+  {
+   "id": 97,
+   "total_correct": true,
+   "auto_approved": true,
+   "issues": [],
+   "attempts": 1,
+   "used_llm": false,
+   "pred": {
+    "merchant": "LIEAYAN",
+    "date": null,
+    "invoice_number": null,
+    "currency": null,
+    "items": [
+     {
+      "name": "BUBURGO",
+      "quantity": null,
+      "unit_price": null,
+      "price": "40.000"
+     },
+     {
+      "name": "PUYUH GO",
+      "quantity": null,
+      "unit_price": null,
+      "price": "6.000"
+     },
+     {
+      "name": "SATEzATIEGO",
+      "quantity": null,
+      "unit_price": null,
+      "price": "9.000"
+     }
+    ],
+    "subtotal": null,
+    "discount": null,
+    "service_charge": null,
+    "tax": null,
+    "total": "55.000",
+    "cash": "55.000",
+    "change": null
+   }
+  },
+  {
+   "id": 98,
+   "total_correct": true,
+   "auto_approved": false,
+   "issues": [
+    "items_vs_subtotal",
+    "subtotal_vs_total"
+   ],
+   "attempts": 1,
+   "used_llm": true,
+   "pred": {
+    "merchant": "Dancie",
+    "date": null,
+    "invoice_number": null,
+    "currency": null,
+    "items": [
+     {
+      "name": "BLACK PEPPER MEATBALL PAS",
+      "quantity": "1",
+      "unit_price": "79,000",
+      "price": "79,000"
+     },
+     {
+      "name": "TRUFFLE CREAM",
+      "quantity": null,
+      "unit_price": null,
+      "price": "59,000"
+     },
+     {
+      "name": "SERVICE EARL GREY MILK TEA",
+      "quantity": "1",
+      "unit_price": "215,000",
+      "price": "215,000"
+     }
+    ],
+    "subtotal": "12,900",
+    "discount": null,
+    "service_charge": "6%",
+    "tax": "10%",
+    "total": "250,690",
+    "cash": null,
+    "change": null
+   }
+  },
+  {
+   "id": 99,
+   "total_correct": true,
+   "auto_approved": false,
+   "issues": [
+    "cash_vs_change"
+   ],
+   "attempts": 1,
+   "used_llm": true,
+   "pred": {
+    "merchant": null,
+    "date": null,
+    "invoice_number": null,
+    "currency": null,
+    "items": [
+     {
+      "name": "FL Cake-French",
+      "quantity": "0",
+      "unit_price": null,
+      "price": null
+     },
+     {
+      "name": "Vanila SLC",
+      "quantity": "0",
+      "unit_price": null,
+      "price": null
+     },
+     {
+      "name": "FL Cake-Green",
+      "quantity": "0",
+      "unit_price": null,
+      "price": null
+     },
+     {
+      "name": "Tea SLC",
+      "quantity": "0",
+      "unit_price": null,
+      "price": null
+     },
+     {
+      "name": "FL Cake-Belgium",
+      "quantity": "0",
+      "unit_price": null,
+      "price": null
+     },
+     {
+      "name": "Choco SLC",
+      "quantity": "0",
+      "unit_price": null,
+      "price": null
+     }
+    ],
+    "subtotal": "68,180",
+    "discount": "0",
+    "service_charge": null,
+    "tax": "6,818",
+    "total": "75,000",
+    "cash": "0",
+    "change": "0"
+   }
+  }
+ ]
+}

@@ -36,45 +36,73 @@ def ocr_text(i: int, source: str) -> str:
     return cached.read_text(encoding="utf-8")
 
 
-def run(extractor_name: str, source: str, limit: int | None) -> dict:
+def score_one(extractor, i: int, source: str) -> dict:
+    gold = json.loads((DATA / f"{i:03d}.gold.json").read_text(encoding="utf-8"))
+    text = ocr_text(i, source)
+    started = time.perf_counter()
+    failed = False
+    try:
+        ex = validate(extractor.extract(text), get_settings().amount_tolerance)
+        pred = ex.receipt.model_dump()
+        attempts, issues = ex.attempts, [x.code for x in ex.issues if x.severity == "error"]
+        used_llm = "llm" in ex.extractor and "unavailable" not in ex.extractor
+    except ValueError:
+        failed = True
+        pred, attempts, issues = {"items": []}, get_settings().llm_max_attempts, ["extraction_failed"]
+        used_llm = True
+    latency = (time.perf_counter() - started) * 1000
+    return {
+        "id": i,
+        "total_correct": same_amount(pred.get("total"), gold.get("total")),
+        "auto_approved": not issues,
+        "issues": issues,
+        "attempts": attempts,
+        "used_llm": used_llm,
+        "pred": json.loads(json.dumps(pred, default=str)),
+        "latency_ms": latency,
+        "failed": failed,
+        "field_counts": {f: list(c) for f, c in field_counts(pred, gold).items()},
+        "item_counts": list(match_items(pred.get("items") or [], gold["items"])),
+    }
+
+
+def run(extractor_name: str, source: str, limit: int | None, split: str = "test", fresh: bool = False) -> dict:
+    """Score every receipt, checkpointing each one, so a run that gets interrupted resumes where it stopped."""
     extractor = build_extractor(extractor_name)
     ids = sorted(int(p.name[:3]) for p in DATA.glob("*.gold.json"))[:limit]
+    model = get_settings().model if extractor_name != "rules" else "none"
+    checkpoint = ROOT / ".cache" / "checkpoints" / f"{split}_{source}_{extractor_name}_{model.replace(':', '-')}.jsonl"
+    checkpoint.parent.mkdir(parents=True, exist_ok=True)
+    if fresh:
+        checkpoint.unlink(missing_ok=True)
+    done: dict[int, dict] = {}
+    if checkpoint.exists():
+        for line in checkpoint.read_text(encoding="utf-8").splitlines():
+            if line.strip():
+                rec = json.loads(line)
+                done[rec["id"]] = rec
+        if done:
+            print(f"  resuming: {len(done)} receipts already scored", flush=True)
+    with checkpoint.open("a", encoding="utf-8") as fh:
+        for n, i in enumerate(ids, 1):
+            if i not in done:
+                done[i] = score_one(extractor, i, source)
+                fh.write(json.dumps(done[i], ensure_ascii=False) + "\n")
+                fh.flush()
+            if n % 10 == 0:
+                print(f"  {n}/{len(ids)}", flush=True)
+    records = [done[i] for i in ids]
+
     counts = {f: [0, 0, 0] for f in FIELDS}
     items = [0, 0, 0]
-    per_doc, latencies, failures = [], [], 0
-    for n, i in enumerate(ids, 1):
-        gold = json.loads((DATA / f"{i:03d}.gold.json").read_text(encoding="utf-8"))
-        text = ocr_text(i, source)
-        started = time.perf_counter()
-        try:
-            ex = validate(extractor.extract(text), get_settings().amount_tolerance)
-            pred = ex.receipt.model_dump()
-            attempts, issues = ex.attempts, [x.code for x in ex.issues if x.severity == "error"]
-            used_llm = "llm" in ex.extractor and "unavailable" not in ex.extractor
-        except ValueError:
-            failures += 1
-            pred, attempts, issues = {"items": []}, get_settings().llm_max_attempts, ["extraction_failed"]
-            used_llm = True
-        latencies.append((time.perf_counter() - started) * 1000)
-        for f, (tp, fp, fn) in field_counts(pred, gold).items():
-            counts[f][0] += tp
-            counts[f][1] += fp
-            counts[f][2] += fn
-        it = match_items(pred.get("items") or [], gold["items"])
-        items = [a + b for a, b in zip(items, it, strict=True)]
-        per_doc.append(
-            {
-                "id": i,
-                "total_correct": same_amount(pred.get("total"), gold.get("total")),
-                "auto_approved": not issues,
-                "issues": issues,
-                "attempts": attempts,
-                "used_llm": used_llm,
-                "pred": pred,
-            }
-        )
-        if n % 10 == 0:
-            print(f"  {n}/{len(ids)}", flush=True)
+    for rec in records:
+        for f, c in rec["field_counts"].items():
+            counts[f] = [a + b for a, b in zip(counts[f], c, strict=True)]
+        items = [a + b for a, b in zip(items, rec["item_counts"], strict=True)]
+    latencies = [rec["latency_ms"] for rec in records]
+    failures = sum(rec["failed"] for rec in records)
+    keep = ("id", "total_correct", "auto_approved", "issues", "attempts", "used_llm", "pred")
+    per_doc = [{k: rec[k] for k in keep} for rec in records]
 
     auto = [d for d in per_doc if d["auto_approved"]]
     review = [d for d in per_doc if not d["auto_approved"]]
@@ -152,12 +180,13 @@ def main() -> None:
         "--split", choices=["test", "validation", "train"], default="test", help="develop on validation/train, report on test"
     )
     ap.add_argument("--report", action="store_true")
+    ap.add_argument("--fresh", action="store_true", help="ignore checkpoints from earlier, interrupted runs")
     args = ap.parse_args()
     global DATA
     DATA = ROOT / ".cache" / "cord" / args.split
     RESULTS.mkdir(parents=True, exist_ok=True)
     if not args.report and args.split != "test":
-        result = run(args.extractor, args.ocr, args.limit)
+        result = run(args.extractor, args.ocr, args.limit, args.split, args.fresh)
         dev = ROOT / ".cache" / "dev_runs"
         dev.mkdir(exist_ok=True)
         (dev / f"{args.split[:3]}_{args.ocr}_{args.extractor}.json").write_text(json.dumps(result, indent=1), encoding="utf-8")
@@ -171,7 +200,7 @@ def main() -> None:
         )
         return
     if not args.report:
-        result = run(args.extractor, args.ocr, args.limit)
+        result = run(args.extractor, args.ocr, args.limit, args.split, args.fresh)
         suffix = f"_n{args.limit}" if args.limit else ""
         (RESULTS / f"{args.ocr}_{args.extractor}{suffix}.json").write_text(json.dumps(result, indent=1), encoding="utf-8")
         print(

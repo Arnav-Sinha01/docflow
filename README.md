@@ -46,19 +46,26 @@ flowchart LR
 
 Evaluated on **[CORD v2](https://huggingface.co/datasets/naver-clova-ix/cord-v2)**: real Indonesian restaurant and shop
 receipts with labelled totals, taxes, discounts, payments and line items. All rule and prompt work used the validation
-split (100 receipts) and the train split (800). The **test split (100 receipts)** is reported below. The input here is
-the dataset's own OCR text, so this measures extraction and validation without OCR errors on top.
+split (100 receipts) and the train split (800). The **test split (100 receipts)** is reported below, twice: from the
+dataset's own OCR text (extraction and validation alone), and from the **receipt photos** through RapidOCR (the full
+pipeline).
 
-| Extractor | Totals correct | Field F1 | Item F1 | Auto-approved | Correct when auto-approved | LLM used | Extraction p50 / p95 |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| Regex rules only | 82% | 0.875 | 0.779 | 67% | 97.0% | 0% | 0.1 ms / 0.2 ms |
-| **Cascade** (rules, LLM only on failure) | **88%** | **0.894** | **0.813** | **77%** | **97.4%** | 33% | 0.2 ms / 12.9 s |
+| Input | Extractor | Totals correct | Field F1 | Item F1 | Auto-approved | Correct when auto-approved | LLM used | Extraction p50 / p95 |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| Dataset text | Regex rules only | 82% | 0.875 | 0.779 | 67% | 97.0% | 0% | 0.1 ms / 0.2 ms |
+| Dataset text | LLM only | 75% | 0.817 | 0.712 | 42% | 97.6% | 100% | 8.3 s / 17.6 s |
+| Dataset text | **Cascade** (rules, LLM on failure) | **88%** | **0.894** | **0.813** | **77%** | **97.4%** | 33% | 0.2 ms / 12.9 s |
+| Photo → RapidOCR | Regex rules only | 66% | 0.768 | 0.618 | 45% | 95.6% | 0% | 0.3 ms / 0.7 ms |
+| Photo → RapidOCR | LLM only | 65% | 0.735 | 0.555 | 28% | 100% | 100% | 7.4 s / 18.0 s |
+| Photo → RapidOCR | **Cascade** | **72%** | **0.791** | 0.595 | **54%** | **96.3%** | 55% | 5.2 s / 16.6 s |
 
 - **The cascade is the shipped default.** It gets 6 more points of totals right than rules alone and auto-approves 10 more
   receipts per hundred at the same precision, while calling the model for only a third of documents. Two thirds of receipts cost about a millisecond.
-- **Why not send everything to the LLM?** On a 25-receipt validation sample, Qwen2.5-3B alone got 80% of totals right,
-  against 92% for the rules on the same receipts, at 6.9 s per receipt instead of about 0.1 ms. A small local model is most useful
-  as the fallback for receipts the rules cannot reconcile.
+- **Why not send everything to the LLM?** Alone, Qwen2.5-3B is less accurate than the rules (75% vs 82% of totals),
+  about 65,000x slower (8.3 s vs 0.13 ms per receipt), and auto-approves far fewer receipts. A small local model is most useful as the fallback for
+  receipts the rules cannot reconcile, and that is where the cascade's gains come from.
+- **Validation keeps photos safe even when OCR is messy.** From photos, totals drop to 72%, but the receipts that skip
+  review are still 96.3% correct: misread digits usually break the arithmetic, so those receipts land in the review queue.
 - **"Auto-approved" is the number that matters to a finance team:** a receipt that skips human review was right
   97.4% of the time. Every other receipt waits in the review queue with the reason attached.
 - Per-field scores, latency and every prediction are in [`evals/results/`](evals/results).
@@ -188,7 +195,9 @@ photo-only receipt through OCR in the container.
 
 ## Limitations
 
-- OCR is the bigger error source on photos. On the validation split, with the same code, running RapidOCR on the photos instead of using the dataset's text dropped cascade totals from 93% to 75%. The OCR merges neighbouring rows (`Total... Pay Cash 50.000 Change:9,000`) and glues tokens together (`PB110%`). The validator mostly catches the damage and sends those receipts to review instead of approving them: 93.5% of the receipts it did auto-approve were still correct.
+- OCR is the bigger error source on photos: the cascade gets 88% of totals from clean text but 72% from photos. RapidOCR
+  merges neighbouring rows (`Total... Pay Cash 50.000 Change:9,000`) and glues tokens together (`PB110%`). A
+  layout-aware OCR or a vision-language model reading the photo directly is the next thing to try.
 - Evaluated on Indonesian restaurant receipts (CORD). Invoices with tables spanning pages, or handwriting, would need layout-aware models.
 - The 3B model sometimes adds a currency symbol to answers; amounts themselves come from SQL, never from the model.
 - Schema changes use `create_all`; a real deployment would add Alembic migrations.
