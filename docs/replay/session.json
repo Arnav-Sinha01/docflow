@@ -1,0 +1,790 @@
+{
+ "recorded": {
+  "date": "2026-12-26",
+  "what": "13 receipt photos from the CORD-v2 test set (CC BY 4.0). Each was read by OCR, then by the rules, the fine-tuned 0.5B model and Qwen2.5-3B in turn, stopping at the first record that passed every check. 6 never passed and went to the review queue; I reviewed 4 of them and left the rest for you. The dataset blurs shop names, so the merchant field often holds the first readable line instead."
+ },
+ "documents": [
+  {
+   "id": "64d5a60a-4c4e-4376-a995-73a3ba003a80",
+   "filename": "cord-001.png",
+   "status": "auto_approved",
+   "merchant": "J.STB PROMO 17500",
+   "date": null,
+   "currency": null,
+   "total": "91000.00",
+   "source": "upload",
+   "issues": [],
+   "created_at": "2026-12-26T18:19:02.813726",
+   "extractor": "cascade:rules",
+   "model": null,
+   "latency_ms": 0.2,
+   "fields": {
+    "merchant": "J.STB PROMO 17500",
+    "date": null,
+    "invoice_number": null,
+    "currency": null,
+    "items": [
+     {
+      "name": "J.STB PROMO",
+      "quantity": null,
+      "unit_price": null,
+      "price": "17500"
+     },
+     {
+      "name": "Y.B.BAT",
+      "quantity": null,
+      "unit_price": null,
+      "price": "46000"
+     },
+     {
+      "name": "Y.BASO PROM",
+      "quantity": null,
+      "unit_price": null,
+      "price": "27500"
+     }
+    ],
+    "subtotal": null,
+    "discount": null,
+    "service_charge": null,
+    "tax": null,
+    "total": "91000",
+    "cash": "91000",
+    "change": null
+   },
+   "issues_detail": [],
+   "history": [],
+   "text": "J.STB PROMO 17500\nY.B.BAT 46000\nY.BASO PROM 27500\nTOTAL 91000\nCASH 91000",
+   "file": "replay/img/cord-001.jpg"
+  },
+  {
+   "id": "8897baf8-bc9b-4e70-ae84-82d18cd78807",
+   "filename": "cord-008.png",
+   "status": "auto_approved",
+   "merchant": "1[REG]BLACKSAKURA 45,455",
+   "date": null,
+   "currency": null,
+   "total": "50000.00",
+   "source": "upload",
+   "issues": [],
+   "created_at": "2026-12-26T18:19:05.059904",
+   "extractor": "cascade:rules",
+   "model": null,
+   "latency_ms": 0.1,
+   "fields": {
+    "merchant": "1[REG]BLACKSAKURA 45,455",
+    "date": null,
+    "invoice_number": null,
+    "currency": null,
+    "items": [
+     {
+      "name": "1[REG]BLACKSAKURA",
+      "quantity": null,
+      "unit_price": null,
+      "price": "45,455"
+     },
+     {
+      "name": "1COOKIEDOH SAUCES",
+      "quantity": null,
+      "unit_price": null,
+      "price": "0"
+     },
+     {
+      "name": "1NATA DE COCO",
+      "quantity": null,
+      "unit_price": null,
+      "price": "0"
+     }
+    ],
+    "subtotal": "45,455",
+    "discount": null,
+    "service_charge": null,
+    "tax": "4,545",
+    "total": "50,000",
+    "cash": null,
+    "change": null
+   },
+   "issues_detail": [],
+   "history": [],
+   "text": "1[REG]BLACKSAKURA 45,455\n1COOKIEDOH SAUCES 0\n1NATA DE COCO 0\nSub Total 45,455\nPB1(1G%) 4,545\nRounding 0\nTotal 50,000\nCard Payment 50,000\n★★★ ★★★",
+   "file": "replay/img/cord-008.jpg"
+  },
+  {
+   "id": "0f2336a7-8240-4fb7-80a0-30ea34f29188",
+   "filename": "cord-009.png",
+   "status": "approved",
+   "merchant": "Bumbu Kaldu Ayam",
+   "date": null,
+   "currency": null,
+   "total": "36000.00",
+   "source": "upload",
+   "issues": [
+    "items_vs_subtotal"
+   ],
+   "created_at": "2026-12-26T18:19:22.266407",
+   "extractor": "cascade:llm",
+   "model": "qwen2.5:3b",
+   "latency_ms": 15455.2,
+   "fields": {
+    "merchant": "Bumbu Kaldu Ayam",
+    "date": null,
+    "invoice_number": null,
+    "currency": null,
+    "items": [
+     {
+      "name": "Bumbu Kaldu Ayam",
+      "quantity": "1",
+      "unit_price": "36000",
+      "price": "36000"
+     },
+     {
+      "name": "Sub Tofal",
+      "quantity": null,
+      "unit_price": "36000",
+      "price": "36000"
+     }
+    ],
+    "subtotal": "36000",
+    "discount": null,
+    "service_charge": null,
+    "tax": null,
+    "total": "36000",
+    "cash": "50000",
+    "change": "14000"
+   },
+   "issues_detail": [
+    {
+     "code": "items_vs_subtotal",
+     "message": "Line items sum to 72000, subtotal says 36000.",
+     "severity": "error"
+    }
+   ],
+   "history": [
+    {
+     "action": "correct",
+     "reviewer": "Arnav",
+     "changes": {
+      "subtotal": {
+       "from": "72000",
+       "to": "36000"
+      },
+      "total": {
+       "from": null,
+       "to": "36000"
+      }
+     },
+     "note": "No grand total printed; cash 50,000 - change 14,000 = 36,000. The model doubled the subtotal.",
+     "at": "2026-12-26T18:22:18.532612"
+    },
+    {
+     "action": "approve",
+     "reviewer": "Arnav",
+     "changes": {},
+     "note": "The second item is the subtotal line read as an item; the amounts are right now.",
+     "at": "2026-12-26T18:22:23.870430"
+    }
+   ],
+   "text": "Bumbu Kaldu Ayam 1 36000\n36000\nSub Tofal 36000\nDiscount (0 %)\nTunai 50000\nKembalian 14000",
+   "file": "replay/img/cord-009.jpg"
+  },
+  {
+   "id": "acc686b7-3cbd-4a39-aff2-4d9725a14311",
+   "filename": "cord-014.png",
+   "status": "approved",
+   "merchant": "RedVelvet Cheese Slc 38,000",
+   "date": null,
+   "currency": null,
+   "total": "281435.00",
+   "source": "upload",
+   "issues": [
+    "cash_vs_change"
+   ],
+   "created_at": "2026-12-26T18:19:45.730946",
+   "extractor": "cascade:ft",
+   "model": "docflow-receipts-0.5b",
+   "latency_ms": 20665.1,
+   "fields": {
+    "merchant": "RedVelvet Cheese Slc 38,000",
+    "date": null,
+    "invoice_number": null,
+    "currency": null,
+    "items": [
+     {
+      "name": "Red Velvet Cheese Slc",
+      "quantity": "1",
+      "unit_price": null,
+      "price": "38,000"
+     },
+     {
+      "name": "Chicken Baked Rice",
+      "quantity": "1",
+      "unit_price": null,
+      "price": "55,000"
+     },
+     {
+      "name": "Fish n Chips",
+      "quantity": "1",
+      "unit_price": null,
+      "price": "65,000"
+     },
+     {
+      "name": "Hushroom Soup",
+      "quantity": "1",
+      "unit_price": null,
+      "price": "35,000"
+     },
+     {
+      "name": "Chanonile",
+      "quantity": "1",
+      "unit_price": null,
+      "price": "25,000"
+     },
+     {
+      "name": "Iced Tea",
+      "quantity": "1",
+      "unit_price": null,
+      "price": "20,000"
+     }
+    ],
+    "subtotal": "238,000",
+    "discount": null,
+    "service_charge": "17,850",
+    "tax": "25,585",
+    "total": "281,435",
+    "cash": "200,000",
+    "change": "18,565"
+   },
+   "issues_detail": [
+    {
+     "code": "cash_vs_change",
+     "message": "Cash 200000 - change 18565 != total 281435.",
+     "severity": "error"
+    }
+   ],
+   "history": [
+    {
+     "action": "approve",
+     "reviewer": "Arnav",
+     "changes": {},
+     "note": "A 100,000 coupon covers the gap: 200,000 cash + 100,000 coupon - 18,565 change = 281,435.",
+     "at": "2026-12-26T18:22:17.306991"
+    }
+   ],
+   "text": "RedVelvet Cheese Slc 38,000\nChicken Baked Rice 55,000\nFish n Chips 65,000\nHushroom Soup 35,000\nChanonile 25,000\n1Iced Tea 20,000\nSUBTOTAL 238,000\nService 17,850\nPB1 25,585\nTOTAL 281.435\nCoupon 100,000\nCASH 200,000\nChange 18,565",
+   "file": "replay/img/cord-014.jpg"
+  },
+  {
+   "id": "98968a88-a775-42bd-bcf7-07c009eb61d5",
+   "filename": "cord-016.png",
+   "status": "auto_approved",
+   "merchant": "1[LG] BLACKSAKURA 59,091",
+   "date": null,
+   "currency": null,
+   "total": "70000.00",
+   "source": "upload",
+   "issues": [],
+   "created_at": "2026-12-26T18:19:47.898649",
+   "extractor": "cascade:rules",
+   "model": null,
+   "latency_ms": 1.2,
+   "fields": {
+    "merchant": "1[LG] BLACKSAKURA 59,091",
+    "date": null,
+    "invoice_number": null,
+    "currency": null,
+    "items": [
+     {
+      "name": "1[LG] BLACKSAKURA",
+      "quantity": null,
+      "unit_price": null,
+      "price": "59,091"
+     },
+     {
+      "name": "1LONGAN",
+      "quantity": null,
+      "unit_price": null,
+      "price": "0"
+     },
+     {
+      "name": "1ROASTED ALMOND",
+      "quantity": null,
+      "unit_price": null,
+      "price": "0"
+     },
+     {
+      "name": "1NANGGO",
+      "quantity": null,
+      "unit_price": null,
+      "price": "0"
+     },
+     {
+      "name": "VINERAL WATER （bundling)5k",
+      "quantity": "1",
+      "unit_price": null,
+      "price": "4,545"
+     }
+    ],
+    "subtotal": "63,636",
+    "discount": null,
+    "service_charge": null,
+    "tax": "6,364",
+    "total": "70,000",
+    "cash": "100,000",
+    "change": "30,000"
+   },
+   "issues_detail": [],
+   "history": [],
+   "text": "1[LG] BLACKSAKURA 59,091\n1LONGAN 0\n1ROASTED ALMOND 0\n1NANGGO 0\n1 VINERAL WATER （bundling)5k 4,545\nSub Total 63,636\nPB1(10%) 6,364\nRounding 0\nTotal 70,000\nCash Payment 100,000\nChange 30,000",
+   "file": "replay/img/cord-016.jpg"
+  },
+  {
+   "id": "38d07dfa-e34b-4f75-a9cc-29215f426cf1",
+   "filename": "cord-018.png",
+   "status": "auto_approved",
+   "merchant": "Propolis Cair 1 156000",
+   "date": null,
+   "currency": null,
+   "total": "156000.00",
+   "source": "upload",
+   "issues": [],
+   "created_at": "2026-12-26T18:19:52.358122",
+   "extractor": "cascade:ft",
+   "model": "docflow-receipts-0.5b",
+   "latency_ms": 2956.8,
+   "fields": {
+    "merchant": "Propolis Cair 1 156000",
+    "date": null,
+    "invoice_number": null,
+    "currency": null,
+    "items": [
+     {
+      "name": "Propolis Cair",
+      "quantity": "1",
+      "unit_price": null,
+      "price": "156000"
+     }
+    ],
+    "subtotal": null,
+    "discount": null,
+    "service_charge": null,
+    "tax": null,
+    "total": "156000",
+    "cash": "156000",
+    "change": "Rp.0"
+   },
+   "issues_detail": [],
+   "history": [],
+   "text": "Propolis Cair 1 156000\n156000\nSub Tofal 156000\nTunai 156000\nKembalian Rp.0",
+   "file": "replay/img/cord-018.jpg"
+  },
+  {
+   "id": "583f2706-2abc-4ebb-bfa6-998b78b48c18",
+   "filename": "cord-024.png",
+   "status": "auto_approved",
+   "merchant": "5001-Corn Flskes Cookies",
+   "date": null,
+   "currency": null,
+   "total": "118000.00",
+   "source": "upload",
+   "issues": [],
+   "created_at": "2026-12-26T18:19:54.096252",
+   "extractor": "cascade:rules",
+   "model": null,
+   "latency_ms": 0.2,
+   "fields": {
+    "merchant": "5001-Corn Flskes Cookies",
+    "date": null,
+    "invoice_number": null,
+    "currency": null,
+    "items": [
+     {
+      "name": "Rp.56.000 X",
+      "quantity": null,
+      "unit_price": null,
+      "price": "Rp.56.000"
+     },
+     {
+      "name": "Rp.62.000",
+      "quantity": null,
+      "unit_price": null,
+      "price": "Rp.62.000"
+     },
+     {
+      "name": "Rp.0 X1",
+      "quantity": null,
+      "unit_price": null,
+      "price": "Rp.0"
+     }
+    ],
+    "subtotal": null,
+    "discount": null,
+    "service_charge": null,
+    "tax": null,
+    "total": "Rp.118.000",
+    "cash": null,
+    "change": null
+   },
+   "issues_detail": [],
+   "history": [],
+   "text": "5001-Corn Flskes Cookies\nRp.56.000 X Rp.56.000\n5003-Chokoreto Cookies\nRp.62.000 Rp.62.000\n6002-Plastic Bag Mediun\nRp.0 X1 Rp.0\nTotal Items 3\nTotal. Rp.118.000\nDebet Card 118.000",
+   "file": "replay/img/cord-024.jpg"
+  },
+  {
+   "id": "8b6da1e7-30e4-4d45-ad6a-7d6d43f4ab12",
+   "filename": "cord-031.png",
+   "status": "auto_approved",
+   "merchant": "SALMON PESTO 85,500",
+   "date": null,
+   "currency": null,
+   "total": "113886.00",
+   "source": "upload",
+   "issues": [],
+   "created_at": "2026-12-26T18:19:56.844819",
+   "extractor": "cascade:ft",
+   "model": "docflow-receipts-0.5b",
+   "latency_ms": 643.3,
+   "fields": {
+    "merchant": "SALMON PESTO 85,500",
+    "date": null,
+    "invoice_number": null,
+    "currency": null,
+    "items": [
+     {
+      "name": "SALMON PESTO",
+      "quantity": "2",
+      "unit_price": null,
+      "price": "85,500"
+     }
+    ],
+    "subtotal": "85,500",
+    "discount": null,
+    "service_charge": "10,260",
+    "tax": "18,126",
+    "total": "113,886",
+    "cash": null,
+    "change": null
+   },
+   "issues_detail": [],
+   "history": [],
+   "text": "SALMON PESTO 85,500\nSALMON PESTO 85,500\nDisc -100%(ITM06) -85,500\nSUBTTL 85,500\nSVC CHG 6% 10,260\nPB110% 18,126\nTOTAL 113,886",
+   "file": "replay/img/cord-031.jpg"
+  },
+  {
+   "id": "c9e3cc5f-63fd-4dcc-8bac-ab34acf9e292",
+   "filename": "cord-036.png",
+   "status": "auto_approved",
+   "merchant": "XOXL Cnspy Chicken 40.000",
+   "date": null,
+   "currency": null,
+   "total": "40000.00",
+   "source": "upload",
+   "issues": [],
+   "created_at": "2026-12-26T18:19:59.726931",
+   "extractor": "cascade:ft",
+   "model": "docflow-receipts-0.5b",
+   "latency_ms": 806.3,
+   "fields": {
+    "merchant": "XOXL Cnspy Chicken 40.000",
+    "date": null,
+    "invoice_number": null,
+    "currency": null,
+    "items": [
+     {
+      "name": "XOXL Cnspy Chicken",
+      "quantity": "1",
+      "unit_price": null,
+      "price": "40.000"
+     }
+    ],
+    "subtotal": "40.000",
+    "discount": null,
+    "service_charge": null,
+    "tax": null,
+    "total": "40.000",
+    "cash": "100.000",
+    "change": "60,000"
+   },
+   "issues_detail": [],
+   "history": [],
+   "text": "XOXL Cnspy Chicken 40.000\n-Sedang\nITEMS:1 40.000\nTatal 40.000\nPay Cash 100.000 Change:60,000",
+   "file": "replay/img/cord-036.jpg"
+  },
+  {
+   "id": "473fbd84-8ad4-4864-a18b-23d45ce64f9c",
+   "filename": "cord-048.png",
+   "status": "approved",
+   "merchant": "1X S-Hazelnut KOI Cafe @25,000 25,000",
+   "date": null,
+   "currency": null,
+   "total": "25000.00",
+   "source": "upload",
+   "issues": [
+    "items_vs_subtotal"
+   ],
+   "created_at": "2026-12-26T18:20:11.576497",
+   "extractor": "cascade:ft",
+   "model": "docflow-receipts-0.5b",
+   "latency_ms": 10159.7,
+   "fields": {
+    "merchant": "1X S-Hazelnut KOI Cafe @25,000 25,000",
+    "date": null,
+    "invoice_number": null,
+    "currency": null,
+    "items": [
+     {
+      "name": "S-Hazelnut KOI Cafe",
+      "quantity": "1X",
+      "unit_price": null,
+      "price": "25,000"
+     }
+    ],
+    "subtotal": "22,728",
+    "discount": null,
+    "service_charge": null,
+    "tax": "2,272",
+    "total": "25,000",
+    "cash": "100,000",
+    "change": "75,000"
+   },
+   "issues_detail": [
+    {
+     "code": "items_vs_subtotal",
+     "message": "Line items sum to 25000, subtotal says 22728.",
+     "severity": "error"
+    }
+   ],
+   "history": [
+    {
+     "action": "approve",
+     "reviewer": "Arnav",
+     "changes": {},
+     "note": "The price includes tax: 22,728 + 2,272 = 25,000.",
+     "at": "2026-12-26T18:22:17.712321"
+    }
+   ],
+   "text": "1X S-Hazelnut KOI Cafe @25,000 25,000\n25%\nLess Ice\nPB1: 2,272\nSubtotal: 22,728\nTotal: 25,000\nCash: 100,000\nCHANGE: 75,000",
+   "file": "replay/img/cord-048.jpg"
+  },
+  {
+   "id": "8a0865be-9430-41e6-bbf7-27eb3c002b45",
+   "filename": "cord-071.png",
+   "status": "approved",
+   "merchant": "CukaApel Tefes 1 000861",
+   "date": null,
+   "currency": null,
+   "total": "198000.00",
+   "source": "upload",
+   "issues": [
+    "cash_vs_change"
+   ],
+   "created_at": "2026-12-26T18:20:36.442201",
+   "extractor": "cascade:llm",
+   "model": "qwen2.5:3b",
+   "latency_ms": 10204.8,
+   "fields": {
+    "merchant": "CukaApel Tefes 1 000861",
+    "date": null,
+    "invoice_number": null,
+    "currency": null,
+    "items": [],
+    "subtotal": null,
+    "discount": null,
+    "service_charge": null,
+    "tax": null,
+    "total": "198000",
+    "cash": "200200",
+    "change": "22000"
+   },
+   "issues_detail": [
+    {
+     "code": "cash_vs_change",
+     "message": "Cash 200200 - change 22000 != total 198000.",
+     "severity": "error"
+    },
+    {
+     "code": "no_items",
+     "message": "No line items found.",
+     "severity": "warning"
+    }
+   ],
+   "history": [
+    {
+     "action": "approve",
+     "reviewer": "Arnav",
+     "changes": {},
+     "note": "The receipt itself prints cash 200,200 and change 22,000. The total matches the one item.",
+     "at": "2026-12-26T18:22:18.105153"
+    }
+   ],
+   "text": "CukaApel Tefes 1 000861\n198000\nSub Tolal 198000\nTunai 200200\nKembalian 22000",
+   "file": "replay/img/cord-071.jpg"
+  },
+  {
+   "id": "790f11be-39e9-4a73-9ad1-58a67d016b90",
+   "filename": "cord-070.png",
+   "status": "needs_review",
+   "merchant": "2 UDANG RE216,000 432,000",
+   "date": null,
+   "currency": null,
+   "total": "1565938.00",
+   "source": "upload",
+   "issues": [
+    "items_vs_subtotal"
+   ],
+   "created_at": "2026-12-26T18:21:27.164735",
+   "extractor": "cascade:ft",
+   "model": "docflow-receipts-0.5b",
+   "latency_ms": 47473.6,
+   "fields": {
+    "merchant": "2 UDANG RE216,000 432,000",
+    "date": null,
+    "invoice_number": null,
+    "currency": null,
+    "items": [
+     {
+      "name": "UDANG RE",
+      "quantity": "2",
+      "unit_price": null,
+      "price": "432,000"
+     },
+     {
+      "name": "AYM GR JUN NJAN",
+      "quantity": "2",
+      "unit_price": null,
+      "price": "108,000"
+     },
+     {
+      "name": "SAPO TH SEAFOOD",
+      "quantity": "1",
+      "unit_price": null,
+      "price": "172,000"
+     },
+     {
+      "name": "POCAI 3",
+      "quantity": "2",
+      "unit_price": null,
+      "price": "111,000"
+     },
+     {
+      "name": "GURAME FILLET M",
+      "quantity": "2",
+      "unit_price": null,
+      "price": "163,000"
+     },
+     {
+      "name": "ASAM MANIS",
+      "quantity": "1",
+      "unit_price": null,
+      "price": "116,000"
+     },
+     {
+      "name": "BIHUN GORENG JJ",
+      "quantity": "1",
+      "unit_price": null,
+      "price": "116,000"
+     },
+     {
+      "name": "ICED TEA",
+      "quantity": "5",
+      "unit_price": null,
+      "price": "60,000"
+     },
+     {
+      "name": "NASI PUTIH",
+      "quantity": "1",
+      "unit_price": null,
+      "price": "70,000"
+     },
+     {
+      "name": "FOOD",
+      "quantity": "5",
+      "unit_price": null,
+      "price": "1,213,000"
+     },
+     {
+      "name": "BEVERAGES",
+      "quantity": "60,000",
+      "unit_price": null,
+      "price": "60,000"
+     },
+     {
+      "name": "OTHERS",
+      "quantity": "70,000",
+      "unit_price": null,
+      "price": "70,000"
+     }
+    ],
+    "subtotal": "1,343,000",
+    "discount": null,
+    "service_charge": "80,580",
+    "tax": "142,358",
+    "total": "1,565,938",
+    "cash": null,
+    "change": null
+   },
+   "issues_detail": [
+    {
+     "code": "items_vs_subtotal",
+     "message": "Line items sum to 2691000, subtotal says 1343000.",
+     "severity": "error"
+    }
+   ],
+   "history": [],
+   "text": "2 UDANG RE216,000 432,000\n2 =*LARGE*==\nAYM GR JUN NJAN 108,000\nSAPO TH SEAFOOD 172,000\n=*LARGE*==\n2 POCAI3 111,000222,000\n2\nGURAME FILLET M 163,000\nASAM MANIS\nBIHUN GORENG JJ 116,000\n=*LARGE*==\n5 ICED TEA12,000 60,000\nNASI PUTIHI0,000 70,000\nFOOD 1,213,000\nBEVERAGES 60,000\nOTHERS 70,000\nSUBTOTAL 1,343,000\nSERVICE CHARGE 80,580\nTax 10% 142,358\nDU 1,565,938",
+   "file": "replay/img/cord-070.jpg"
+  },
+  {
+   "id": "2b8382a5-e8c9-4753-9041-b04d36511469",
+   "filename": "cord-066.png",
+   "status": "needs_review",
+   "merchant": "PILLOM DURIA 36.364",
+   "date": null,
+   "currency": null,
+   "total": "40000.00",
+   "source": "upload",
+   "issues": [
+    "items_vs_subtotal"
+   ],
+   "created_at": "2026-12-26T18:21:41.088237",
+   "extractor": "cascade:ft",
+   "model": "docflow-receipts-0.5b",
+   "latency_ms": 12399.7,
+   "fields": {
+    "merchant": "PILLOM DURIA 36.364",
+    "date": null,
+    "invoice_number": null,
+    "currency": null,
+    "items": [
+     {
+      "name": "PILLOM DURIA",
+      "quantity": null,
+      "unit_price": null,
+      "price": "36,364"
+     },
+     {
+      "name": "PLASTIK 25",
+      "quantity": null,
+      "unit_price": null,
+      "price": "36,364"
+     }
+    ],
+    "subtotal": "36,364",
+    "discount": null,
+    "service_charge": null,
+    "tax": "3,636",
+    "total": "40,000",
+    "cash": "50,000",
+    "change": "10,000"
+   },
+   "issues_detail": [
+    {
+     "code": "items_vs_subtotal",
+     "message": "Line items sum to 72728, subtotal says 36364.",
+     "severity": "error"
+    }
+   ],
+   "history": [],
+   "text": "PILLOM DURIA 36.364\nPLASTIK 25\nSUBTOTAL 36.364\nPB1 102 10.000Z\n3.636\nTOTAL 40,000\nCASH 50.000\nCHANGE 10,000",
+   "file": "replay/img/cord-066.jpg"
+  }
+ ]
+}

@@ -8,8 +8,13 @@ total, and checks that the numbers add up. If they do, the document is approved 
 to a review queue with the reason, and a person approves, rejects or corrects it.
 
 Around the extraction there are the parts that usually come with it in a real setup: a FastAPI service on PostgreSQL,
-an MCP server and a small tool-calling agent for asking questions about the data, a Playwright bot that downloads
-invoices from a supplier portal, and an n8n workflow that alerts reviewers.
+a review screen, an MCP server and a small tool-calling agent for asking questions about the data, a Playwright bot
+that downloads invoices from a supplier portal, and an n8n workflow that alerts reviewers.
+
+[Try the review screen](https://arnav-sinha01.github.io/docflow/). It replays a session I recorded from the running
+service on 13 receipt photos, so no server is involved, and you can approve or reject the two receipts I left in the queue.
+
+![Reviewing a flagged receipt: the failed check, the approval with a note, and the audit trail](docs/demo.gif)
 
 ```mermaid
 flowchart LR
@@ -138,6 +143,15 @@ Reviewers can approve, reject or correct. A correction is validated against the 
 rules, so a fix that still doesn't add up stays in the queue. Every action is written to an append-only
 `review_events` table. Uploading the same file twice returns the existing document (SHA-256 of the bytes).
 
+The service serves a review screen at `/` (plain JavaScript, no build step). It lists the queue with the reason each
+document was flagged, shows the original next to the extracted fields, marks every amount it used in the OCR text, and
+sends approve, correct and reject to the same API. To show originals, set `DOCFLOW_STORAGE_DIR`: each upload is then
+kept under its SHA-256, never under the name the client sent, and served back with a `sandbox` content security policy.
+
+The [public page](https://arnav-sinha01.github.io/docflow/) is that screen pointed at a recorded session.
+`scripts/record_replay.py` uploads CORD test photos to a running service, records the reviews, and writes
+`docs/replay/session.json` from the API's own answers. A test fails if the copy in `docs/` drifts from `docflow/web/`.
+
 ### Agent access
 
 The operations (search, document details, review queue, spend by merchant or month, queue stats and approve) are
@@ -172,7 +186,7 @@ test keeps the node graph valid and checks that the API paths it calls exist.
 python -m venv .venv && . .venv/bin/activate       # Windows: .venv\Scripts\activate
 pip install -r requirements-dev.txt
 ollama pull qwen2.5:3b                             # optional, the rules work without a model
-uvicorn docflow.api:app --host 127.0.0.1 --port 8000
+uvicorn docflow.api:app --host 127.0.0.1 --port 8000   # review screen at http://127.0.0.1:8000/
 
 curl -s -F "file=@receipt.jpg" http://127.0.0.1:8000/v1/documents
 curl -s http://127.0.0.1:8000/v1/review-queue
@@ -190,13 +204,15 @@ python -m rpa.bot --portal http://127.0.0.1:8100 --docflow http://127.0.0.1:8000
 ```
 
 Settings are environment variables (`DOCFLOW_*`, see `.env.example`): database URL, model, extractor
-(`rules`, `llm`, `cascade`, `ft` or `cascade-ft`), the fine-tuned model's Ollama name (`DOCFLOW_FT_MODEL`), API key, webhook URL and secret, upload limit and arithmetic tolerance.
+(`rules`, `llm`, `cascade`, `ft` or `cascade-ft`), the fine-tuned model's Ollama name (`DOCFLOW_FT_MODEL`), API key,
+webhook URL and secret, where to keep originals (`DOCFLOW_STORAGE_DIR`), upload limit and arithmetic tolerance.
 
 | Endpoint | Purpose |
 |---|---|
 | `POST /v1/documents` | Upload (PDF, PNG, JPG, WEBP, TIFF, BMP). `201` if new, `200` with `x-docflow-duplicate` if already seen |
 | `GET /v1/documents?q=&status=&date_from=&date_to=` | Search |
-| `GET /v1/documents/{id}` | Fields, validation issues, review history |
+| `GET /v1/documents/{id}` | Fields, validation issues, review history, the OCR text |
+| `GET /v1/documents/{id}/file` | The original upload, when `DOCFLOW_STORAGE_DIR` is set |
 | `GET /v1/review-queue` | Documents waiting for review, oldest first |
 | `POST /v1/documents/{id}/review` | `approve`, `reject` or `correct` (409 if already final) |
 | `GET /v1/reports/spend?group_by=merchant\|month` | Approved spend |
@@ -216,9 +232,9 @@ Runs save a checkpoint after every receipt, so an interrupted run picks up where
 
 ## Tests
 
-105 tests, 95% coverage. They cover parsing, the rules and validation, the LLM client and the fine-tuned client against
+111 tests, 95% coverage. They cover parsing, the rules and validation, the LLM client and the fine-tuned client against
 a mock server (schema, retries, outage, the schema-on-retry path), a 20-receipt replay that fails CI if accuracy drops, OCR on PDFs and real images, the API workflow (review, corrections, duplicates, reports, CSV, API
-key, signed webhooks), the agent and its guardrail, the MCP server, the n8n graph, the eval metrics, and an end-to-end
+key, signed webhooks), the review screen and stored originals, the agent and its guardrail, the MCP server, the n8n graph, the eval metrics, and an end-to-end
 RPA run in a headless browser.
 
 CI runs them on Python 3.10 and 3.12 against both SQLite and PostgreSQL 16, then builds the Docker image and runs a
@@ -239,8 +255,9 @@ photo-only receipt through OCR inside the container.
 
 CORD v2 (Park et al., 2019, *CORD: A Consolidated Receipt Dataset for Post-OCR Parsing*) is CC BY 4.0. It's
 downloaded when you run the eval. The only part committed is `tests/fixtures/cord_dev20.json`: the text and labels of
-20 validation receipts, which the CI eval gate scores on every push. That file and the per-receipt predictions in
-`evals/results/` are derived from CORD and shared under the same licence. The sample receipts in the tests and the mock portal are generated.
+20 validation receipts, which the CI eval gate scores on every push, and the 13 test photos the public review page
+replays (`docs/replay/`, resized). Those files and the per-receipt predictions in `evals/results/` are derived from
+CORD and shared under the same licence. The sample receipts in the tests and the mock portal are generated.
 
 ## Stack
 
