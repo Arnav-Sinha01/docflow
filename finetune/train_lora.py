@@ -1,6 +1,6 @@
 """LoRA / QLoRA fine-tuning of a small Qwen2.5 instruct model on the receipt data from build_data.py.
 
-    python finetune/train_lora.py --base Qwen/Qwen2.5-0.5B-Instruct --data F:/mission-ml/data/ft --out F:/mission-ml/runs/r1
+    python finetune/train_lora.py --base Qwen/Qwen2.5-0.5B-Instruct --data work/data/ft --out work/runs/r1
     python finetune/train_lora.py --base Qwen/Qwen2.5-1.5B-Instruct --qlora ...      # 4-bit base, fits a 4 GB GPU
 
 Loss is on the answer tokens only. It checkpoints every --save-every steps and resumes from the latest one, so a run

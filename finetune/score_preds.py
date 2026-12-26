@@ -1,6 +1,6 @@
 """Score saved dev-set predictions from train_lora.py with exactly the metrics the main eval uses.
 
-    python -m finetune.score_preds F:/mission-ml/runs/r1/epoch2/val_preds.jsonl
+    python -m finetune.score_preds work/runs/r1/epoch2/val_preds.jsonl
 
 Predictions are replayed through FineTunedExtractor.parse (header fields from rules, amounts from the model) and
 then validated, so totals accuracy, field F1, item F1 and the auto-approve rate mean the same as in evals/results.

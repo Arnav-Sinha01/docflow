@@ -32,17 +32,17 @@ Two environments: the DocFlow one for data and evaluation (it has RapidOCR), and
 
 ```bash
 # data (DocFlow environment)
-python -m evals.prepare_cord --split train --images --out F:/mission-ml/data/cord
-python -m finetune.overlap --train F:/mission-ml/data/cord/train --out F:/mission-ml/data/cord/train_excluded.json
-python -m finetune.build_data --train-dir F:/mission-ml/data/cord/train --out F:/mission-ml/data/ft-keep --ocr-targets keep
+python -m evals.prepare_cord --split train --images --out work/data/cord
+python -m finetune.overlap --train work/data/cord/train --out work/data/cord/train_excluded.json
+python -m finetune.build_data --train-dir work/data/cord/train --out work/data/ft-keep --ocr-targets keep
 
 # training (CUDA environment: torch, transformers, peft, accelerate; bitsandbytes for --qlora)
-python finetune/train_lora.py --base Qwen/Qwen2.5-0.5B-Instruct --data F:/mission-ml/data/ft-keep --out F:/mission-ml/runs/r1
-python -m finetune.score_preds F:/mission-ml/runs/r1/epoch*/val_preds.jsonl      # DocFlow environment
+python finetune/train_lora.py --base Qwen/Qwen2.5-0.5B-Instruct --data work/data/ft-keep --out work/runs/r1
+python -m finetune.score_preds work/runs/r1/epoch*/val_preds.jsonl      # DocFlow environment
 
 # serving
-python finetune/export.py --base Qwen/Qwen2.5-0.5B-Instruct --adapter F:/mission-ml/runs/r1/epoch2 \
-    --out F:/mission-ml/runs/r1/merged --name docflow-receipts-0.5b --quantize q8_0
+python finetune/export.py --base Qwen/Qwen2.5-0.5B-Instruct --adapter work/runs/r1/epoch2 \
+    --out work/runs/r1/merged --name docflow-receipts-0.5b --quantize q8_0
 DOCFLOW_FT_MODEL=docflow-receipts-0.5b python -m evals.run_eval --extractor cascade-ft --ocr rapidocr
 ```
 

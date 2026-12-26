@@ -1,7 +1,7 @@
 """Merge a trained LoRA adapter into its base model and register it with Ollama, so DocFlow serves it like any model.
 
-    python finetune/export.py --base Qwen/Qwen2.5-0.5B-Instruct --adapter F:/mission-ml/runs/r1/epoch2 \
-        --out F:/mission-ml/runs/r1/merged --name docflow-receipts-0.5b --quantize q8_0
+    python finetune/export.py --base Qwen/Qwen2.5-0.5B-Instruct --adapter work/runs/r1/epoch2 \
+        --out work/runs/r1/merged --name docflow-receipts-0.5b --quantize q8_0
 
 The adapter is merged into the full-precision base weights (for a QLoRA run too: merging into the 4-bit weights would
 bake in the quantisation error twice). Without --adapter the base model takes the same path, so the prompted baseline and the

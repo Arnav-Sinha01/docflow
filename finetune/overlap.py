@@ -1,6 +1,6 @@
 """Find CORD train receipts that repeat a validation or test receipt, so they can be left out of fine-tuning.
 
-    python -m finetune.overlap --train F:/mission-ml/data/cord/train --out F:/mission-ml/data/cord/train_excluded.json
+    python -m finetune.overlap --train work/data/cord/train --out work/data/cord/train_excluded.json
 
 CORD's splits have different ids but not always different receipts: some texts appear in more than one split. A train
 receipt is excluded when, compared with any validation or test receipt, it has the same text, the same items and total,

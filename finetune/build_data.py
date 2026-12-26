@@ -1,6 +1,6 @@
 """Build the chat-format training and dev files for the fine-tuned extractor.
 
-    python -m finetune.build_data --train-dir F:/mission-ml/data/cord/train --out F:/mission-ml/data/ft
+    python -m finetune.build_data --train-dir work/data/cord/train --out work/data/ft
 
 Each receipt gives two examples: the dataset's own OCR text and RapidOCR text from the photo, so the model learns
 to read noisy OCR too. Train receipts that duplicate or nearly duplicate a validation or test receipt are dropped
