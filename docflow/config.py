@@ -20,6 +20,7 @@ class Settings(BaseSettings):
     # 1.0 = off. Ollama's default (1.1) discourages repeating a number that is printed twice, such as subtotal = total.
     llm_repeat_penalty: float | None = 1.0
     max_upload_mb: float = 15.0
+    storage_dir: str | None = None  # keep each uploaded file here, named by its SHA-256, so a reviewer can see it
     webhook_url: str | None = None  # n8n (or any) webhook notified on review / approval events
     webhook_secret: str | None = None  # HMAC-SHA256 signature in X-DocFlow-Signature
     amount_tolerance: float = 0.005  # relative tolerance for arithmetic checks, on top of a 1-unit rounding allowance

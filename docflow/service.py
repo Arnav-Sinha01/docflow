@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import logging
+from pathlib import Path
 
 from sqlalchemy import select
 from sqlalchemy.orm import Session
@@ -54,6 +55,12 @@ def _apply(doc: Document, ex: Extraction) -> None:
     doc.total = total if total is not None and abs(total) < 10**12 else None
 
 
+def stored_file(storage_dir: str, digest: str, filename: str) -> Path:
+    """Where an upload is kept: its SHA-256 plus the original extension, so the name can't be chosen by the client."""
+    suffix = Path(filename).suffix.lower()
+    return Path(storage_dir) / f"{digest}{suffix if suffix[1:].isalnum() and len(suffix) <= 6 else ''}"
+
+
 def process_document(
     session: Session, data: bytes, filename: str, source: str = "api", settings: Settings | None = None, extractor=None
 ) -> tuple[Document, bool]:
@@ -82,6 +89,10 @@ def process_document(
     _apply(doc, ex)
     session.add(doc)
     session.commit()
+    if settings.storage_dir:
+        path = stored_file(settings.storage_dir, digest, filename)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(data)
     logger.info("document %s %s via %s in %.0f ms", doc.id, doc.status, doc.extractor, doc.latency_ms)
     emit("document.needs_review" if doc.status == Status.NEEDS_REVIEW else "document.auto_approved", summary(doc), settings)
     return doc, True

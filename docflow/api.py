@@ -16,12 +16,13 @@ import os
 import time
 import uuid
 from contextlib import asynccontextmanager
+from pathlib import Path
 from typing import Literal
 
 import httpx
 from fastapi import APIRouter, Depends, FastAPI, File, Form, HTTPException, Query, Request, Response, UploadFile
 from fastapi.concurrency import run_in_threadpool
-from fastapi.responses import StreamingResponse
+from fastapi.responses import FileResponse, StreamingResponse
 from pydantic import BaseModel, Field
 from sqlalchemy import select, text
 from sqlalchemy.orm import Session
@@ -31,7 +32,7 @@ from .config import get_settings
 from .db import Document, get_engine, get_session, init_db
 from .extract import LLMUnavailable
 from .ocr import SUPPORTED, UnsupportedDocument
-from .service import InvalidTransition, NotFound, process_document, review, summary
+from .service import InvalidTransition, NotFound, process_document, review, stored_file, summary
 
 logger = logging.getLogger("docflow.api")
 logging.basicConfig(level=os.environ.get("LOG_LEVEL", "INFO"), format="%(asctime)s %(levelname)s %(name)s %(message)s")
@@ -174,6 +175,31 @@ def document(doc_id: str, session: Session = Depends(get_session)) -> dict:
         raise HTTPException(404, str(exc)) from exc
 
 
+MEDIA_TYPES = {
+    ".pdf": "application/pdf", ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg",
+    ".webp": "image/webp", ".tif": "image/tiff", ".tiff": "image/tiff", ".bmp": "image/bmp",
+}  # fmt: skip
+
+
+@v1.get("/documents/{doc_id}/file", tags=["documents"])
+def document_file(doc_id: str, session: Session = Depends(get_session)) -> FileResponse:
+    """The original upload, if DOCFLOW_STORAGE_DIR was set when it arrived."""
+    doc = session.get(Document, doc_id)
+    if doc is None:
+        raise HTTPException(404, "Document not found")
+    storage = get_settings().storage_dir
+    path = stored_file(storage, doc.sha256, doc.filename) if storage else None
+    if path is None or not path.is_file():
+        raise HTTPException(404, "The original file is not stored. Set DOCFLOW_STORAGE_DIR to keep uploads.")
+    # Only the formats DocFlow accepts are served, each with a fixed type, and the browser may not run anything in it.
+    headers = {
+        "x-content-type-options": "nosniff",
+        "content-security-policy": "sandbox",
+        "cache-control": "private, max-age=3600",
+    }
+    return FileResponse(path, media_type=MEDIA_TYPES.get(path.suffix, "application/octet-stream"), headers=headers)
+
+
 @v1.post("/documents/{doc_id}/review", response_model=DocumentSummary, tags=["review"])
 def review_document(doc_id: str, req: ReviewRequest, session: Session = Depends(get_session)) -> dict:
     try:
@@ -241,6 +267,20 @@ async def ask(req: AskRequest, session: Session = Depends(get_session)) -> dict:
         return await run_in_threadpool(run_agent, session, req.question)
     except httpx.HTTPError as exc:
         raise HTTPException(503, f"Model server unavailable: {exc}") from exc
+
+
+WEB = Path(__file__).parent / "web"
+
+
+@app.get("/", include_in_schema=False)
+def web_app() -> FileResponse:
+    """The reviewer screen. It calls the /v1 API from the browser, with the API key the reviewer enters."""
+    return FileResponse(WEB / "index.html", media_type="text/html")
+
+
+@app.get("/web/{name}", include_in_schema=False)
+def web_asset(name: Literal["app.js", "app.css"]) -> FileResponse:
+    return FileResponse(WEB / name, media_type="text/javascript" if name.endswith(".js") else "text/css")
 
 
 @app.get("/v1/formats", tags=["documents"])

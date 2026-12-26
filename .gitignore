@@ -10,3 +10,5 @@ coverage.xml
 .env
 rpa/state.json
 rpa/artifacts/
+work/
+data/files/

@@ -44,12 +44,14 @@ def document_details(session: Session, document_id: str) -> dict:
     return summary(doc) | {
         "extractor": doc.extractor,
         "model": doc.model,
+        "latency_ms": round(doc.latency_ms or 0.0, 1),
         "fields": doc.data,
         "issues_detail": doc.issues,
         "history": [
             {"action": e.action, "reviewer": e.reviewer, "changes": e.changes, "note": e.note, "at": e.created_at.isoformat()}
             for e in doc.events
         ],
+        "text": doc.text,
     }
 
 
