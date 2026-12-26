@@ -61,18 +61,21 @@ pipeline. Five test receipts have no labelled total, so 95% is the most any setu
 affected. Latency is extraction only, without OCR, on an RTX 3050 laptop GPU through Ollama.
 
 The cascade runs the rules first and calls a model only when their result doesn't add up. With the 3B as the fallback
-it is the default, and it gets 8 more totals right on photos than the rules alone. The 3B on its own is worse than the
-rules and thousands of times slower, so it earns its place only as a fallback.
+it is the default, and it gets 8 more totals right on photos than the rules alone. The 3B on its own is no better than the
+rules (80% against 82% of totals on dataset text, 67% against 66% on photos) and thousands of times slower, so it
+earns its place only as a fallback.
 
-The fine-tuned 0.5B ([finetune/](finetune)) is the biggest change. It was trained on the 800 train receipts with LoRA,
-on the dataset text and on RapidOCR's reading of the photos, and it is served through the same Ollama path at 0.8 GB of
+The fine-tuned 0.5B ([finetune/](finetune)) is the biggest change. It was trained with LoRA on 691 of the 800 train
+receipts (the other 109 are near-copies of validation or test receipts), on the dataset text and on RapidOCR's
+reading of the photos, and it is served through the same Ollama path at 0.8 GB of
 GPU memory. With the same short prompt and output schema it beats the 3B by 24 points of totals on photos (95% interval
 +15 to +33) and the untrained 0.5B by 46 (+36 to +56), in under a second. On photos it is also ahead of the default
 cascade by 11 points of totals (+4 to +18) while auto-approving more, and on the 69 test receipts with no near-copy in
 the training data the gain is the same (+12, from +3 to +22).
 
 Adding it to the cascade, between the rules and the 3B, gets 8 more totals right on photos than the default (+2 to +14)
-and auto-approves 17 more (+10 to +25). It also auto-approved one more receipt with a wrong total on each kind of input.
+and auto-approves 17 more (+10 to +25). It also auto-approved one more receipt with a wrong labelled total on photos, and on dataset text one more
+receipt with no labelled total, which can't be judged and so counts as wrong.
 Before running the test I had decided that the default would only change if that count did not go up, so the default
 is still rules then the 3B, and `cascade-ft` is a setting. The fine-tuned model alone did better still on photos, but
 it wasn't the configuration the rule was written for, and I'm not switching to it after seeing the test.
@@ -85,7 +88,7 @@ The column I watch most is the wrong totals among auto-approved receipts, since 
 no labelled total can't be judged, so those are counted separately. Per-field scores, latencies and every prediction
 are in [`evals/results/`](evals/results).
 
-### The test set was used twice
+### Earlier test runs
 
 My first test run got 76% of totals right, and only 87.1% of the auto-approved receipts were correct. The same rules
 had scored 89% and 98.6% on validation, so they were overfitted to the validation layouts. I read four test receipts
@@ -104,7 +107,8 @@ both because a test set you've already looked at isn't fully blind any more.
 The table above is a third run. Two settings changed on validation before it: Ollama's default repeat penalty is now
 off for every model (it was working against copying numbers, since a total often repeats a subtotal), and the
 printed-total rule was added. The rules, 3B and cascade rows were rerun with both. Against the second run that moved
-the default cascade by +2 totals on each input (dataset text 0 to +5, photos -2 to +6). The fine-tuned rows are their
+the default cascade by +2 totals on each input (dataset text 0 to +5, photos -2 to +6), but item F1 on dataset
+text fell from 0.813 to 0.798 (-0.031 to -0.001). The fine-tuned rows are their
 first and only test run, after the model, prompt and decoding were frozen on validation. How that model was chosen,
 and what didn't work, is in [finetune/README.md](finetune/README.md).
 
@@ -186,7 +190,7 @@ python -m rpa.bot --portal http://127.0.0.1:8100 --docflow http://127.0.0.1:8000
 ```
 
 Settings are environment variables (`DOCFLOW_*`, see `.env.example`): database URL, model, extractor
-(`rules` / `llm` / `cascade`), API key, webhook URL and secret, upload limit and arithmetic tolerance.
+(`rules`, `llm`, `cascade`, `ft` or `cascade-ft`), the fine-tuned model's Ollama name (`DOCFLOW_FT_MODEL`), API key, webhook URL and secret, upload limit and arithmetic tolerance.
 
 | Endpoint | Purpose |
 |---|---|
@@ -212,8 +216,8 @@ Runs save a checkpoint after every receipt, so an interrupted run picks up where
 
 ## Tests
 
-91 tests, 89% coverage. They cover parsing, the rules and validation, the LLM client against a mock server (schema,
-retries, outage), OCR on PDFs and real images, the API workflow (review, corrections, duplicates, reports, CSV, API
+105 tests, 95% coverage. They cover parsing, the rules and validation, the LLM client and the fine-tuned client against
+a mock server (schema, retries, outage, the schema-on-retry path), a 20-receipt replay that fails CI if accuracy drops, OCR on PDFs and real images, the API workflow (review, corrections, duplicates, reports, CSV, API
 key, signed webhooks), the agent and its guardrail, the MCP server, the n8n graph, the eval metrics, and an end-to-end
 RPA run in a headless browser.
 
@@ -222,7 +226,8 @@ photo-only receipt through OCR inside the container.
 
 ## Known limitations
 
-- Most errors on photos come from OCR: 88% of totals from clean text vs 72% from photos. RapidOCR merges neighbouring
+- Most errors on photos come from OCR: the default cascade gets 90% of totals from clean text and 74% from photos,
+  and the fine-tuned model 95% and 85%. RapidOCR merges neighbouring
   rows (`Total... Pay Cash 50.000 Change:9,000`) and glues tokens together (`PB110%`). A layout-aware OCR, or a
   vision-language model reading the photo directly, is what I'd try next.
 - It has only been tested on Indonesian restaurant and shop receipts. Invoices with tables across pages, or

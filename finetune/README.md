@@ -13,8 +13,8 @@ and the header fields come from the rule extractor. Training on nulls for the he
 to ignore text that is printed. The header fields aren't scored by the eval, so for this model they are unmeasured.
 
 Each receipt gives two training examples: the dataset's own OCR text, and RapidOCR text from the photo, which is
-what the service sees in production. RapidOCR loses or misreads some labelled amounts (272 amounts in 142 of 684
-train receipts). Two variants handle that differently. `keep` trains on the true amount anyway, so the model learns
+what the service sees in production. RapidOCR loses or misreads some labelled amounts (272 amounts in 142 of the 684
+train photos it could read; 7 photos gave no text and were skipped). Two variants handle that differently. `keep` trains on the true amount anyway, so the model learns
 to repair OCR. `null` blanks amounts that aren't in the text, so the model learns to copy only what it can see. The
 choice between them is made on the validation split.
 
@@ -22,7 +22,7 @@ choice between them is made on the validation split.
 
 CORD's splits share near-copies: 31 of the 100 test receipts and 33 of the 100 validation receipts have a match in
 train (the same text, or the same items and total, or text similarity of 85 or more). `overlap.py` drops those 109
-train receipts before training, and the results also report the 69 test receipts with no match in the original
+train receipts before training, which leaves 691 receipts and 1,375 examples. The results also report the 69 test receipts with no match in the original
 train split. All choices (variant, epochs, model size) are made on validation. The test split is scored once per
 final configuration, and it had already been used twice for the earlier results in the main README.
 
@@ -117,9 +117,11 @@ Five test receipts have no labelled total.
 | Test, RapidOCR text | Totals | Field F1 | Item F1 | Auto-approved | Wrong, labelled + no label | p50 |
 |---|---:|---:|---:|---:|---:|---:|
 | Qwen2.5-0.5B, prompted, same prompt and schema | 39% | 0.324 | 0.259 | 0% | 0 | 7.5 s |
-| Qwen2.5-3B, prompted, same prompt and schema | 61% | 0.648 | 0.469 | 36% | 0 + 1 | 8.9 s |
+| Qwen2.5-3B, prompted, same prompt and schema | 61% | 0.648 | 0.469 | 36% | 0 + 1 | 8.9 s* |
 | Qwen2.5-0.5B, fine-tuned (`keep`, epoch 3) | 85% | 0.898 | 0.787 | 67% | 1 + 1 | 0.7 s |
-| Qwen2.5-1.5B, fine-tuned (QLoRA, epoch 1) | 86% | 0.879 | 0.732 | 62% | 1 + 2 | 1.5 s |
+| Qwen2.5-1.5B, fine-tuned (QLoRA, epoch 1) | 86% | 0.879 | 0.732 | 62% | 1 + 2 | 1.5 s* |
+
+\* Another program used the GPU during all or part of this run, so this latency may be too high.
 
 | Test, dataset text | Totals | Field F1 | Item F1 | Auto-approved | Wrong, labelled + no label | p50 |
 |---|---:|---:|---:|---:|---:|---:|
@@ -130,7 +132,8 @@ Five test receipts have no labelled total.
 
 Fine-tuning is worth 46 points of totals on RapidOCR text over the same model prompted (+36 to +56) and 24 over a
 model six times its size (+15 to +33). On the 69 test receipts with no near-copy in the training data, the gain over
-the 3B is the same (+23, from +13 to +33). The 1.5B is no better than the 0.5B on totals (+1, -5 to +7) and twice as
+the 3B is the same (+23, from +13 to +33). The 3B does better with the main extractor's longer prompt (67% on
+RapidOCR text), so the gap to the best 3B setup is 18 points, not 24. The 1.5B is no better than the 0.5B on totals (+1, -5 to +7) and twice as
 slow, which matches what validation showed. The prompted 0.5B failed to produce usable JSON on 14 to 16 receipts even
 with the schema, and the 1.5B's 62% of photo receipts auto-approved is lower than the 0.5B's 67%.
 
