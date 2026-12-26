@@ -39,32 +39,51 @@ flowchart LR
 ## Results
 
 Measured on the test split of [CORD v2](https://huggingface.co/datasets/naver-clova-ix/cord-v2): 100 real receipts from
-Indonesian shops and restaurants, with labelled totals, taxes, discounts, payments and line items. All my rule and
-prompt work used the validation split (100 receipts) and the train split (800). Each setup was run on the dataset's own
-OCR text, which measures extraction on its own, and on the receipt photos through RapidOCR, which is the whole pipeline.
+Indonesian shops and restaurants, with labelled totals, taxes, discounts, payments and line items. All rule, prompt and
+training work used the validation split (100 receipts) and the train split (800). Each setup was run on the dataset's
+own OCR text, which measures extraction on its own, and on the receipt photos through RapidOCR, which is the whole
+pipeline. Five test receipts have no labelled total, so 95% is the most any setup can score on totals.
 
-| Input | Extractor | Totals correct | Field F1 | Item F1 | Auto-approved | Correct when auto-approved | LLM used | Extraction p50 / p95 |
-|---|---|---:|---:|---:|---:|---:|---:|---:|
-| Dataset text | Regex rules only | 82% | 0.875 | 0.779 | 67% | 97.0% | 0% | 0.1 ms / 0.2 ms |
-| Dataset text | LLM only | 75% | 0.817 | 0.712 | 42% | 97.6% | 100% | 8.3 s / 17.6 s |
-| Dataset text | **Cascade** | **88%** | **0.894** | **0.813** | **77%** | **97.4%** | 33% | 0.2 ms / 12.9 s |
-| Photo → RapidOCR | Regex rules only | 66% | 0.768 | 0.618 | 45% | 95.6% | 0% | 0.3 ms / 0.7 ms |
-| Photo → RapidOCR | LLM only | 65% | 0.735 | 0.555 | 28% | 100% | 100% | 7.4 s / 18.0 s |
-| Photo → RapidOCR | **Cascade** | **72%** | **0.791** | 0.595 | **54%** | **96.3%** | 55% | 5.2 s / 16.6 s |
+| Input | Extractor | Totals correct | Field F1 | Item F1 | Auto-approved | Auto-approved with a wrong total | Extraction p50 / p95 |
+|---|---|---:|---:|---:|---:|---:|---:|
+| Dataset text | Regex rules only | 82% | 0.875 | 0.779 | 67% | 1, plus 1 with no label | under 1 ms |
+| Dataset text | Qwen2.5-3B only | 80% | 0.838 | 0.689 | 45% | 0 | 9.7 s / 19.4 s |
+| Dataset text | Cascade: rules, then the 3B (default) | 90% | 0.904 | 0.798 | 78% | 1, plus 1 with no label | 1 ms / 17.2 s |
+| Dataset text | Fine-tuned Qwen2.5-0.5B only | 95% | 0.963 | 0.920 | 82% | 0, plus 3 with no label | 0.8 s / 1.8 s |
+| Dataset text | Cascade: rules, fine-tuned 0.5B, then the 3B | 92% | 0.930 | 0.846 | 90% | 1, plus 2 with no label | 1 ms / 11.4 s |
+| Photo → RapidOCR | Regex rules only | 66% | 0.768 | 0.618 | 45% | 1, plus 1 with no label | under 1 ms |
+| Photo → RapidOCR | Qwen2.5-3B only | 67% | 0.759 | 0.568 | 31% | 0 | 8.2 s / 20.2 s |
+| Photo → RapidOCR | Cascade: rules, then the 3B (default) | 74% | 0.808 | 0.590 | 55% | 1, plus 1 with no label | 5.5 s / 20.7 s |
+| Photo → RapidOCR | Fine-tuned Qwen2.5-0.5B only | 85% | 0.898 | 0.787 | 67% | 1, plus 1 with no label | 0.7 s / 1.9 s |
+| Photo → RapidOCR | Cascade: rules, fine-tuned 0.5B, then the 3B | 82% | 0.847 | 0.655 | 72% | 2, plus 1 with no label | 0.6 s / 18.6 s* |
 
-"Cascade" means rules first, and the LLM only when the rules' result doesn't add up. It's the default. Compared with
-rules alone it gets 6 more totals right per hundred receipts and auto-approves 10 more at about the same precision. The
-model is called for a third of the receipts, so the other two thirds still take about a millisecond.
+\* Another program was using the GPU for the end of this run, so treat that latency as an upper bound. Accuracy is not
+affected. Latency is extraction only, without OCR, on an RTX 3050 laptop GPU through Ollama.
 
-Running the LLM on everything is worse. On its own, Qwen2.5-3B gets 75% of totals against 82% for the rules, takes
-8.3 s per receipt instead of 0.13 ms, and auto-approves far fewer. It works better as a fallback for the receipts the
-rules can't reconcile.
+The cascade runs the rules first and calls a model only when their result doesn't add up. With the 3B as the fallback
+it is the default, and it gets 8 more totals right on photos than the rules alone. The 3B on its own is worse than the
+rules and thousands of times slower, so it earns its place only as a fallback.
 
-Photos are harder: totals drop to 72%. The receipts that still get auto-approved are 96.3% correct, though, because a
-misread digit usually breaks the arithmetic and the receipt goes to review instead.
+The fine-tuned 0.5B ([finetune/](finetune)) is the biggest change. It was trained on the 800 train receipts with LoRA,
+on the dataset text and on RapidOCR's reading of the photos, and it is served through the same Ollama path at 0.8 GB of
+GPU memory. With the same short prompt and output schema it beats the 3B by 24 points of totals on photos (95% interval
++15 to +33) and the untrained 0.5B by 46 (+36 to +56), in under a second. On photos it is also ahead of the default
+cascade by 11 points of totals (+4 to +18) while auto-approving more, and on the 69 test receipts with no near-copy in
+the training data the gain is the same (+12, from +3 to +22).
 
-The column I watch most is "correct when auto-approved", since those receipts never get looked at by a person.
-Per-field scores, latencies and every prediction are in [`evals/results/`](evals/results).
+Adding it to the cascade, between the rules and the 3B, gets 8 more totals right on photos than the default (+2 to +14)
+and auto-approves 17 more (+10 to +25). It also auto-approved one more receipt with a wrong total on each kind of input.
+Before running the test I had decided that the default would only change if that count did not go up, so the default
+is still rules then the 3B, and `cascade-ft` is a setting. The fine-tuned model alone did better still on photos, but
+it wasn't the configuration the rule was written for, and I'm not switching to it after seeing the test.
+
+A model's total is only auto-approved if that number is printed somewhere in the document text. The fine-tuned model
+sometimes repairs an amount OCR misread, which is often right, but the arithmetic check can't tell a good repair from a
+bad one, so those receipts go to review. This rule applies to every row in the table.
+
+The column I watch most is the wrong totals among auto-approved receipts, since nobody looks at those. A receipt with
+no labelled total can't be judged, so those are counted separately. Per-field scores, latencies and every prediction
+are in [`evals/results/`](evals/results).
 
 ### The test set was used twice
 
@@ -79,8 +98,15 @@ The main problems were:
 - nothing checked that the total covers the line items when a receipt has no subtotal (the important one)
 
 I added an `items_exceed_total` check, which sends those receipts to the LLM or to review. On train, totals went from
-75.9% to 87.6% and auto-approved precision from 93.4% to 98.5%. The table above is the second test run. I'm reporting
+75.9% to 87.6% and auto-approved precision from 93.4% to 98.5%. The second test run gave 88% (dataset text) and 72% (photos) for the cascade. I'm reporting
 both because a test set you've already looked at isn't fully blind any more.
+
+The table above is a third run. Two settings changed on validation before it: Ollama's default repeat penalty is now
+off for every model (it was working against copying numbers, since a total often repeats a subtotal), and the
+printed-total rule was added. The rules, 3B and cascade rows were rerun with both. Against the second run that moved
+the default cascade by +2 totals on each input (dataset text 0 to +5, photos -2 to +6). The fine-tuned rows are their
+first and only test run, after the model, prompt and decoding were frozen on validation. How that model was chosen,
+and what didn't work, is in [finetune/README.md](finetune/README.md).
 
 ## How it works
 
@@ -207,8 +233,9 @@ photo-only receipt through OCR inside the container.
 ## Data
 
 CORD v2 (Park et al., 2019, *CORD: A Consolidated Receipt Dataset for Post-OCR Parsing*) is CC BY 4.0. It's
-downloaded when you run the eval and isn't committed. The per-receipt predictions in `evals/results/` are derived from
-it and shared under the same licence. The sample receipts in the tests and the mock portal are generated.
+downloaded when you run the eval. The only part committed is `tests/fixtures/cord_dev20.json`: the text and labels of
+20 validation receipts, which the CI eval gate scores on every push. That file and the per-receipt predictions in
+`evals/results/` are derived from CORD and shared under the same licence. The sample receipts in the tests and the mock portal are generated.
 
 ## Stack
 

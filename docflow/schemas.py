@@ -7,6 +7,9 @@ from decimal import Decimal, InvalidOperation
 
 from pydantic import BaseModel, Field
 
+AMOUNT = r"-?\(?(?:rp\.?|rs\.?|inr|idr|\$|₹)?\s*(?:\d{1,3}(?:[.,]\d{3})+(?:[.,]\d{1,2})?|\d+(?:[.,]\d{1,2})?)\)?(?!\d)"
+AMOUNT_RE = re.compile(AMOUNT, re.I)
+
 
 def parse_amount(raw: str | int | float | Decimal | None) -> Decimal | None:
     """Parse a printed amount into a Decimal.
@@ -39,6 +42,11 @@ def parse_amount(raw: str | int | float | Decimal | None) -> Decimal | None:
     except InvalidOperation:
         return None
     return -value if negative else value
+
+
+def printed_amounts(text: str) -> set[Decimal]:
+    """Every number in a document's text that reads as an amount, without its sign."""
+    return {abs(v) for m in AMOUNT_RE.finditer(text) if (v := parse_amount(m.group(0))) is not None}
 
 
 class LineItem(BaseModel):
@@ -86,6 +94,7 @@ class Extraction(BaseModel):
     attempts: int = 1
     latency_ms: float = 0.0
     issues: list[Issue] = Field(default_factory=list)
+    stages_tried: list[str] = Field(default_factory=list, description="Models the cascade called for this document")
 
     @property
     def needs_review(self) -> bool:

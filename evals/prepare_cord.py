@@ -3,6 +3,7 @@
     python -m evals.prepare_cord                      # test split: scored once, for the README
     python -m evals.prepare_cord --split validation   # dev split: used for all prompt and rule development
     python -m evals.prepare_cord --split train        # 800 receipts, labels + gold OCR only (no images): error analysis
+    python -m evals.prepare_cord --split train --images --out <dir>   # the same 800 with photos (~1.8 GB): fine-tuning
 
 Writes .cache/cord/<split>/<id>.png, <id>.gold.json (normalised labels) and <id>.goldocr.txt (the dataset's own OCR words,
 grouped into rows). Nothing from the dataset is committed to the repository.
@@ -70,8 +71,19 @@ def _first(v):
     return v
 
 
+def _block(v) -> dict:
+    """A few train receipts store sub_total / total as a list of blocks; merge them, later keys winning."""
+    if isinstance(v, list):
+        merged: dict = {}
+        for part in v:
+            if isinstance(part, dict):
+                merged.update({k: x for k, x in part.items() if x})
+        return merged
+    return v or {}
+
+
 def normalise(gt_parse: dict) -> dict:
-    sub, tot = gt_parse.get("sub_total") or {}, gt_parse.get("total") or {}
+    sub, tot = _block(gt_parse.get("sub_total")), _block(gt_parse.get("total"))
     menu = gt_parse.get("menu") or []
     menu = [menu] if isinstance(menu, dict) else menu
     items = [
@@ -122,12 +134,96 @@ def prepare_train_labels() -> None:
     print(f"wrote {i} receipt labels to {out} (gold OCR only; no images)")
 
 
+def download(url: str, dest: Path, workers: int = 8, chunk: int = 16 << 20, deadline_s: float = 60) -> None:
+    """Parallel ranged download that resumes. Some connections to the CDN crawl at a few KB/s, so a chunk that
+    misses its deadline is dropped and fetched again on a fresh connection."""
+    import time
+    from concurrent.futures import ThreadPoolExecutor, as_completed
+
+    with urllib.request.urlopen(urllib.request.Request(url, headers={"Range": "bytes=0-0"}), timeout=60) as r:
+        size = int(r.headers["Content-Range"].split("/")[1])
+    part, done_file = dest.with_suffix(".part"), dest.with_suffix(".done")
+    done = set(json.loads(done_file.read_text())) if done_file.exists() and part.exists() else set()
+    if not part.exists():
+        with part.open("wb") as fh:
+            fh.truncate(size)
+    starts = [s for s in range(0, size, chunk) if s not in done]
+
+    def fetch(start: int) -> int:
+        end = min(start + chunk, size) - 1
+        for attempt in range(8):
+            try:
+                began, buf = time.monotonic(), bytearray()
+                req = urllib.request.Request(url, headers={"Range": f"bytes={start}-{end}"})
+                with urllib.request.urlopen(req, timeout=30) as r:
+                    while piece := r.read(1 << 18):
+                        buf += piece
+                        if time.monotonic() - began > deadline_s:
+                            raise TimeoutError("slow connection")
+                if len(buf) != end - start + 1:
+                    raise OSError(f"short read {len(buf)}")
+                with part.open("r+b") as fh:
+                    fh.seek(start)
+                    fh.write(buf)
+                return start
+            except OSError:
+                if attempt == 7:
+                    raise
+        return start
+
+    with ThreadPoolExecutor(workers) as pool:
+        for n, fut in enumerate(as_completed([pool.submit(fetch, s) for s in starts]), 1):
+            done.add(fut.result())
+            done_file.write_text(json.dumps(sorted(done)))
+            if n % 8 == 0:
+                print(f"    {dest.name}: {len(done) * chunk / size:.0%}", flush=True)
+    part.replace(dest)
+    done_file.unlink(missing_ok=True)
+
+
+def prepare_train_full(root: Path) -> None:
+    """All 800 train receipts with their photos (about 1.8 GB of parquet), for fine-tuning on real OCR output.
+    Downloads everything first, then unpacks a few receipts at a time and hands memory back between files."""
+    import pyarrow as pa
+    import pyarrow.parquet as pq
+
+    raw, out = root / "raw", root / "train"
+    raw.mkdir(parents=True, exist_ok=True)
+    out.mkdir(parents=True, exist_ok=True)
+    for name in TRAIN_FILES:
+        if not (raw / name).exists():
+            print(f"  downloading {name}...", flush=True)
+            download(BASE + name, raw / name)
+    i = 0
+    for name in TRAIN_FILES:
+        pf = pq.ParquetFile(raw / name, memory_map=True, pre_buffer=False)
+        # Each file is one 200-receipt row group: small batches keep decoded images to a few MB at a time.
+        for batch in pf.iter_batches(batch_size=4, columns=["image", "ground_truth"], use_threads=False):
+            for row in batch.to_pylist():
+                png = out / f"{i:03d}.png"
+                if not png.exists():
+                    png.write_bytes(row["image"]["bytes"])
+                if not (out / f"{i:03d}.gold.json").exists():
+                    _write(out, i, row["ground_truth"])
+                i += 1
+        del pf
+        pa.default_memory_pool().release_unused()
+        print(f"  {name}: {i} receipts so far", flush=True)
+    print(f"wrote {i} train receipts with images to {out}")
+
+
 def main() -> None:
     import argparse
 
     ap = argparse.ArgumentParser()
     ap.add_argument("--split", choices=[*FILES, "train"], default="test")
-    split = ap.parse_args().split
+    ap.add_argument("--images", action="store_true", help="train only: download the full split, photos included")
+    ap.add_argument("--out", type=Path, help="train --images: where to put raw/ and train/ (default .cache/cord)")
+    args = ap.parse_args()
+    split = args.split
+    if split == "train" and args.images:
+        prepare_train_full(args.out or CACHE / "cord")
+        return
     if split == "train":
         prepare_train_labels()
         return

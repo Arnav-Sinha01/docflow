@@ -1,0 +1,581 @@
+{
+ "source": "CORD v2 validation split, ids 0-19 (CC BY 4.0, Park et al. 2019)",
+ "receipts": [
+  {
+   "id": 0,
+   "gold_text": "1 REAL GANACHE 16,500\n1 EGG TART 13,000\n1 PIZZA TOAST 16,000\nTOTAL 45,500\nCASH 50,000\nCHANGE 4,500",
+   "rapidocr_text": "1REAL GANACHE 16,500\n1EGG TART 13,000\n1PIZZA TOAST 16,000\nTOTAL 45,500\nCASH 50,000\nCHANGE 4,500",
+   "gold": {
+    "subtotal": null,
+    "discount": null,
+    "service_charge": null,
+    "tax": null,
+    "total": "45,500",
+    "cash": "50,000",
+    "change": "4,500",
+    "items": [
+     {
+      "name": "REAL GANACHE",
+      "quantity": "1",
+      "price": "16,500"
+     },
+     {
+      "name": "EGG TART",
+      "quantity": "1",
+      "price": "13,000"
+     },
+     {
+      "name": "PIZZA TOAST",
+      "quantity": "1",
+      "price": "16,000"
+     }
+    ]
+   }
+  },
+  {
+   "id": 1,
+   "gold_text": "Kopi Susu Kolonel 1 23.000\nTotal 23.000\nTunai 50.000\nKembali 27.000",
+   "rapidocr_text": "Kopi Susu Kolonel 23.000\nTotal 23.000\nTunai 50.000\nKembali 27.000\n** **",
+   "gold": {
+    "subtotal": null,
+    "discount": null,
+    "service_charge": null,
+    "tax": null,
+    "total": "23.000",
+    "cash": "50.000",
+    "change": "27.000",
+    "items": [
+     {
+      "name": "Kopi Susu Kolonel",
+      "quantity": "1",
+      "price": "23.000"
+     }
+    ]
+   }
+  },
+  {
+   "id": 2,
+   "gold_text": "1 S-Ovaltine 20,000 20,000\n50%\nPB1: 1,818\nSubtotal: 18,181\nTotal: 20,000\nCash: 100,000\nCHANGE: 80,000\n10% Tax Included",
+   "rapidocr_text": "20,000 20,000\n1S-0valtine\n50%\nPB1: 1,818\nSubtotal: 18,181\nTotal: 20,000\nCash: 100,000\nCHANGE: 80,000\n10%Tax Included",
+   "gold": {
+    "subtotal": "18,181",
+    "discount": null,
+    "service_charge": null,
+    "tax": "1,818",
+    "total": "20,000",
+    "cash": "100,000",
+    "change": "80,000",
+    "items": [
+     {
+      "name": "S-Ovaltine 50%",
+      "quantity": "1",
+      "price": "20,000"
+     }
+    ]
+   }
+  },
+  {
+   "id": 3,
+   "gold_text": "1X M-Caramel Black Tea @28,000 28,000\n70%\nLess Ice\nPB1: 0\nSubtotal: 28,000\nTotal: 28,000\nCash: 28,000\nCHANGE: 0",
+   "rapidocr_text": "1X M-Carame1 Black Tea @28,000 28,000\n70%\nLess Ice\nPB1: 0\nSubtotal: 28,000\nTotal: 28,000\nCash: 28,000\nCHANGE:",
+   "gold": {
+    "subtotal": "28,000",
+    "discount": null,
+    "service_charge": null,
+    "tax": "0",
+    "total": "28,000",
+    "cash": "28,000",
+    "change": "0",
+    "items": [
+     {
+      "name": "M-Caramel Black Tea",
+      "quantity": "1X",
+      "price": "28,000"
+     }
+    ]
+   }
+  },
+  {
+   "id": 4,
+   "gold_text": "1 BBQ Chicken 41,000\n1 Sedang 0\nITEMS: 1 41,000\nTotal. 50.000 41,000\nPay Cash Change :9,000",
+   "rapidocr_text": "BBQ Chicken 41,000\n-Sedang 0\nITEMS:1 41,000 41,000\nTotal... Pay Cash 50.000 Change:9,000",
+   "gold": {
+    "subtotal": "41,000",
+    "discount": null,
+    "service_charge": null,
+    "tax": null,
+    "total": "41,000",
+    "cash": "50.000",
+    "change": ":9,000",
+    "items": [
+     {
+      "name": "BBQ Chicken",
+      "quantity": "1",
+      "price": "41,000"
+     }
+    ]
+   }
+  },
+  {
+   "id": 5,
+   "gold_text": "LE MINERAL 8,000\n1.00\nNET1 AMT 7,273\nTAX AMT 727\nTOTAL 8,000\nCASH 8,000",
+   "rapidocr_text": "LE HINERAL\nNETI ANT 7.273\nTAX ANT 221\nTOTAL\nCASH 8:00",
+   "gold": {
+    "subtotal": "7,273",
+    "discount": null,
+    "service_charge": null,
+    "tax": "727",
+    "total": "8,000",
+    "cash": "8,000",
+    "change": null,
+    "items": [
+     {
+      "name": "LE MINERAL",
+      "quantity": "1.00",
+      "price": "8,000"
+     }
+    ]
+   }
+  },
+  {
+   "id": 6,
+   "gold_text": "1 POTATO SAUSAGE BREAD 19,000\n1 OREO GREEN TEA SPREAD 52,000\n1 WHITE CHOCO BANANA SPREAD 52,000\nTOTAL 123,000\nCARD 123,000",
+   "rapidocr_text": "1POTATO SAUSAGE BREAD 19,000\n1 OREO GREEN TEA SPREAD !52,000\nWHITE CHOCO BANANA SPREAD !52,000\nTOTAL 123,000\nCARD 123,000",
+   "gold": {
+    "subtotal": null,
+    "discount": null,
+    "service_charge": null,
+    "tax": null,
+    "total": "123,000",
+    "cash": null,
+    "change": null,
+    "items": [
+     {
+      "name": "POTATO SAUSAGE BREAD",
+      "quantity": "1",
+      "price": "19,000"
+     },
+     {
+      "name": "OREO GREEN TEA SPREAD",
+      "quantity": "1",
+      "price": "52,000"
+     },
+     {
+      "name": "WHITE CHOCO BANANA SPREAD",
+      "quantity": "1",
+      "price": "52,000"
+     }
+    ]
+   }
+  },
+  {
+   "id": 7,
+   "gold_text": "4 Choco Devil 63,636\nCP 360 Club Card -9,545\nSubTotal: 63,636\nDiscount: -9,545\nPB1: 5,409\nTotal: 59,500\ncash: 100,000\n40,500\nChange:",
+   "rapidocr_text": "Choco Devil 63,636\nCP 360 Club Card -9,545\nSubTotal: 63,636\nDiscount: -9,545\nPBI: 5,409\nTotal: 59,500\ncash: 100,0002\nChange: 40,500",
+   "gold": {
+    "subtotal": "63,636",
+    "discount": "-9,545",
+    "service_charge": null,
+    "tax": "5,409",
+    "total": "59,500",
+    "cash": "100,000",
+    "change": "40,500",
+    "items": [
+     {
+      "name": "Choco Devil",
+      "quantity": "4",
+      "price": "63,636"
+     }
+    ]
+   }
+  },
+  {
+   "id": 8,
+   "gold_text": "3X @6500\nTALAM UNGU 19,500\nDISC ITEM -40.000%\nAMOUNT -7,800\n1X @0\nMIKA KECIL 0\n4.00xITEMs\nSUBTOTAL 11,700\nTOTAL 11,700\nCASH 20,000\nCHANGE 8,300",
+   "rapidocr_text": "3X 06500\nTALAM UNGU 19,500\nDISC ITEM -40.000%\nAMOUNT -7,800\n1X @\nMIKA KECIL 0\n4.00XITEHS\nSUBTOTAL 11,700\nTOTAL 11,700\nCASH 20,000\nCHANGE 8,300",
+   "gold": {
+    "subtotal": "11,700",
+    "discount": null,
+    "service_charge": null,
+    "tax": null,
+    "total": "11,700",
+    "cash": "20,000",
+    "change": "8,300",
+    "items": [
+     {
+      "name": "TALAM UNGU",
+      "quantity": "3X",
+      "price": "19,500"
+     },
+     {
+      "name": "MIKA KECIL",
+      "quantity": "1X",
+      "price": "0"
+     }
+    ]
+   }
+  },
+  {
+   "id": 9,
+   "gold_text": "1 Tahu Ikan Oma Giok 20,000\nTOTAL 20,000\nCASH 20,000\nCHANGED 0",
+   "rapidocr_text": "Tahu Ikan Oma Giok 20.000\nTOTAL 20.00\nCASH 20.000\nCHANGED 0",
+   "gold": {
+    "subtotal": null,
+    "discount": null,
+    "service_charge": null,
+    "tax": null,
+    "total": "20,000",
+    "cash": "20,000",
+    "change": "0",
+    "items": [
+     {
+      "name": "Tahu Ikan Oma Giok",
+      "quantity": "1",
+      "price": "20,000"
+     }
+    ]
+   }
+  },
+  {
+   "id": 10,
+   "gold_text": "2 Serbu 1 40.000\n2 Choco Peanut Bread 20.000\nTOTAL 60.000\nCASH 60.000\nCHANGED 0",
+   "rapidocr_text": "2 Serbu 1 40.000\n2 Choco Peanut Bread 20.000\nTOTAL 60.000\nCASH 60.000\nCHANGED",
+   "gold": {
+    "subtotal": null,
+    "discount": null,
+    "service_charge": null,
+    "tax": null,
+    "total": "60.000",
+    "cash": "60.000",
+    "change": "0",
+    "items": [
+     {
+      "name": "Serbu 1",
+      "quantity": "2",
+      "price": "40.000"
+     },
+     {
+      "name": "Choco Peanut Bread",
+      "quantity": "2",
+      "price": "20.000"
+     }
+    ]
+   }
+  },
+  {
+   "id": 11,
+   "gold_text": "Se'I Sapi Sambal Matah ( R ) 1 20.000\nSe'I Sapi Lada Hitam (J) 1 35.000\nNasi Putih 2 10.000\nMilk Shake Coklat 1 16.000\nSubtotal 81.000\nPB 1 10% 8.100\nTotal 89.100\nKartu 89.100\nKembali 0",
+   "rapidocr_text": "Se'I Sapi Sambal Matah（R）1 20.000\nSe'I Spi Lada Hitam (J) 35.000\nNasi Putih2 10.000\nMilk Shake Coklat 16.000\nSubtotal 81.000\nPB110% 8.100\nTotal 89.100\nKartu 89.100\nKembali 0",
+   "gold": {
+    "subtotal": "81.000",
+    "discount": null,
+    "service_charge": null,
+    "tax": "8.100",
+    "total": "89.100",
+    "cash": null,
+    "change": "0",
+    "items": [
+     {
+      "name": "Se'I Sapi Sambal Matah ( R )",
+      "quantity": "1",
+      "price": "20.000"
+     },
+     {
+      "name": "Se'I Sapi Lada Hitam (J)",
+      "quantity": "1",
+      "price": "35.000"
+     },
+     {
+      "name": "Nasi Putih",
+      "quantity": "2",
+      "price": "10.000"
+     },
+     {
+      "name": "Milk Shake Coklat",
+      "quantity": "1",
+      "price": "16.000"
+     }
+    ]
+   }
+  },
+  {
+   "id": 12,
+   "gold_text": "ES KOPI SUSU 4 72.000\nTotal 72.000\nGoPay 72.000\nKembali 0",
+   "rapidocr_text": "ES KOPI SUSU4 72.000\nTotal 72.000\nGoPay 72.000\nKembali",
+   "gold": {
+    "subtotal": null,
+    "discount": null,
+    "service_charge": null,
+    "tax": null,
+    "total": "72.000",
+    "cash": null,
+    "change": "0",
+    "items": [
+     {
+      "name": "ES KOPI SUSU",
+      "quantity": "4",
+      "price": "72.000"
+     }
+    ]
+   }
+  },
+  {
+   "id": 13,
+   "gold_text": "1 MINERAL 600 ML 7,727\n1 BULGOGI RICE R 33,636\nSubtotal 41,364\nTax 4,136\nTotal 45,500\nCASH 50,000\nCash CHANGE -4,500",
+   "rapidocr_text": "BOINGA\n1 MINERAL 600 ML 7,727\n1BULGOGI RICER 33,636\nSubtotal 41,364\nTax 4,136\nTotal 45,500\nCASH 50,000\nCash CHANGE -4,500",
+   "gold": {
+    "subtotal": "41,364",
+    "discount": null,
+    "service_charge": null,
+    "tax": "4,136",
+    "total": "45,500",
+    "cash": "50,000",
+    "change": "-4,500",
+    "items": [
+     {
+      "name": "MINERAL 600 ML",
+      "quantity": "1",
+      "price": "7,727"
+     },
+     {
+      "name": "BULGOGI RICE R",
+      "quantity": "1",
+      "price": "33,636"
+     }
+    ]
+   }
+  },
+  {
+   "id": 14,
+   "gold_text": "Arem Arem\n2 x @ 12.000 24.000\nKroket\n1 x @ 12.000 12.000\nSubtotal Rp 36.000\nTax (10.0%) Rp 3.600\nTotal Rp 39.600\nOther Rp 39.600",
+   "rapidocr_text": "Arem Arem\n2x@12.000 24.000\nKroket\n1x @12.000 12.000\nSubtotal Rp36.000\nTax(10.0%) Rp3.600\nTotal Rp39.600\nOther Rp39.600",
+   "gold": {
+    "subtotal": "Rp 36.000",
+    "discount": null,
+    "service_charge": null,
+    "tax": "Rp 3.600",
+    "total": "Rp 39.600",
+    "cash": null,
+    "change": null,
+    "items": [
+     {
+      "name": "Arem Arem",
+      "quantity": "2 x",
+      "price": "24.000"
+     },
+     {
+      "name": "Kroket",
+      "quantity": "1 x",
+      "price": "12.000"
+     }
+    ]
+   }
+  },
+  {
+   "id": 15,
+   "gold_text": "Arem Arem\n2 12.000 24.000\nPepenero Pastel\n2 15.000 30.000\nSubtotal Rp 54.000\nTax (10.0%) Rp 5.400\nTotal Rp 59.400\nCash Rp 100.000\nChange Rp 40.600",
+   "rapidocr_text": "Arem Arem\n2 12.000 24.000\nPepenero Pastel\n2 15.000 30.000\nSubtotal Rp54.000\nTax (10.0%) Rp5.400\nTotal Rp59.400\nCash Rp100.000\nChange Rp 40.600\n口",
+   "gold": {
+    "subtotal": "Rp 54.000",
+    "discount": null,
+    "service_charge": null,
+    "tax": "Rp 5.400",
+    "total": "Rp 59.400",
+    "cash": "Rp 100.000",
+    "change": "Rp 40.600",
+    "items": [
+     {
+      "name": "Arem Arem",
+      "quantity": "2",
+      "price": "24.000"
+     },
+     {
+      "name": "Pepenero Pastel",
+      "quantity": "2",
+      "price": "30.000"
+     }
+    ]
+   }
+  },
+  {
+   "id": 16,
+   "gold_text": "1 20,000\nTT 20,000\nTOTAL 20,000\nCASH 100,000\nCHANGE 80,000",
+   "rapidocr_text": "20.000\nTT 20,000\nTOTAL 20000\nCASH 100,000\nCHANGE 80,000",
+   "gold": {
+    "subtotal": null,
+    "discount": null,
+    "service_charge": null,
+    "tax": null,
+    "total": "20,000",
+    "cash": "100,000",
+    "change": "80,000",
+    "items": [
+     {
+      "name": "TT",
+      "quantity": "1",
+      "price": "20,000"
+     }
+    ]
+   }
+  },
+  {
+   "id": 17,
+   "gold_text": "LEMONADE 16OZ\n1 20,000 20,000\nSUB TOTAL 20,000\nGRAND TOTAL 20,000\nCASH IDR 100,000\nCHANGE DUE 80.000",
+   "rapidocr_text": "LEMONADE16OZ\nx20,000 20.000\nSUBTOTAL 20,000\nGRANDTOTAL 20,000\nCASHIDR 100,000\nCHANGEDUE 80.000",
+   "gold": {
+    "subtotal": "20,000",
+    "discount": null,
+    "service_charge": null,
+    "tax": null,
+    "total": "20,000",
+    "cash": "100,000",
+    "change": "80.000",
+    "items": [
+     {
+      "name": "LEMONADE 16OZ",
+      "quantity": "1",
+      "price": "20,000"
+     }
+    ]
+   }
+  },
+  {
+   "id": 18,
+   "gold_text": "beef C roll 3pcs\n1 10,000 10,000\nkaya bred\n1 15,000 15,000\n2 TOTAL 25,000\nCASH 100,000\nCHANGE 75,000",
+   "rapidocr_text": "beef c roll 3pcs\n1 10,000 10,000\nkaya bred\n15,000 15,000\n2 TOTAL 25,000\nCASH 100,000\nCHANGE 75,000",
+   "gold": {
+    "subtotal": null,
+    "discount": null,
+    "service_charge": null,
+    "tax": null,
+    "total": "25,000",
+    "cash": "100,000",
+    "change": "75,000",
+    "items": [
+     {
+      "name": "beef C roll 3pcs",
+      "quantity": "1",
+      "price": "10,000"
+     },
+     {
+      "name": "kaya bred",
+      "quantity": "1",
+      "price": "15,000"
+     }
+    ]
+   }
+  },
+  {
+   "id": 19,
+   "gold_text": "1 FUTAMI 17 GREEN TEA (CLAS 12,500\n1 EGG TART 13,000\n1 GRAIN CROQUE MONSIEUR 17,000\nTOTAL 42,500\nCASH 50,000\nCHANGE 7,500",
+   "rapidocr_text": "1FUTAMI 17 GREEN TEA (CLAS 12,500\n1EGGTART 13,000\n1GRAIN CROQUE MONSIEUR 17,000\nTOTAL 42,500\nCASH 50,000\nCHANGE 7,500",
+   "gold": {
+    "subtotal": null,
+    "discount": null,
+    "service_charge": null,
+    "tax": null,
+    "total": "42,500",
+    "cash": "50,000",
+    "change": "7,500",
+    "items": [
+     {
+      "name": "FUTAMI 17 GREEN TEA (CLAS",
+      "quantity": "1",
+      "price": "12,500"
+     },
+     {
+      "name": "EGG TART",
+      "quantity": "1",
+      "price": "13,000"
+     },
+     {
+      "name": "GRAIN CROQUE MONSIEUR",
+      "quantity": "1",
+      "price": "17,000"
+     }
+    ]
+   }
+  }
+ ],
+ "floors": {
+  "rules": {
+   "gold_text": {
+    "total_accuracy": 1.0,
+    "field_f1": 0.9504,
+    "auto_approved": 0.75,
+    "auto_approved_wrong": 0
+   },
+   "rapidocr_text": {
+    "total_accuracy": 0.8,
+    "field_f1": 0.8296,
+    "auto_approved": 0.65,
+    "auto_approved_wrong": 0
+   }
+  },
+  "ft_replay": {
+   "gold_text": {
+    "total_accuracy": 1.0,
+    "field_f1": 0.9863,
+    "auto_approved": 0.7,
+    "auto_approved_wrong": 0
+   },
+   "rapidocr_text": {
+    "total_accuracy": 0.95,
+    "field_f1": 0.9655,
+    "auto_approved": 0.65,
+    "auto_approved_wrong": 0
+   }
+  }
+ },
+ "recorded": {
+  "ft": {
+   "model": "docflow-receipts-0.5b",
+   "outputs": {
+    "gold_text": {
+     "0": "{\"items\": [{\"name\": \"REAL GANACHE\", \"quantity\": \"1\", \"price\": \"16,500\"}, {\"name\": \"EGG TART\", \"quantity\": \"1\", \"price\": \"13,000\"}, {\"name\": \"PIZZA TOAST\", \"quantity\": \"1\", \"price\": \"16,000\"}], \"subtotal\": null, \"discount\": null, \"service_charge\": null, \"tax\": null, \"total\": \"45,500\", \"cash\": \"50,000\", \"change\": \"4,500\"}",
+     "1": "{\"items\": [{\"name\": \"Kopi Susu Kolonel\", \"quantity\": \"1\", \"price\": \"23.000\"}], \"subtotal\": null, \"discount\": null, \"service_charge\": null, \"tax\": null, \"total\": \"23.000\", \"cash\": \"50.000\", \"change\": \"27.000\"}",
+     "2": "{\"items\": [{\"name\": \"S-Ovaltine\", \"quantity\": \"1\", \"price\": \"20,000\"}], \"subtotal\": \"18,181\", \"discount\": null, \"service_charge\": null, \"tax\": \"1,818\", \"total\": \"20,000\", \"cash\": \"100,000\", \"change\": \"80,000\"}",
+     "3": "{\"items\": [{\"name\": \"M-Caramel Black Tea\", \"quantity\": \"1X\", \"price\": \"28,000\"}], \"subtotal\": \"28,000\", \"discount\": null, \"service_charge\": null, \"tax\": \"0\", \"total\": \"28,000\", \"cash\": \"28,000\", \"change\": \"0\"}",
+     "4": "{\"items\": [{\"name\": \"BBQ Chicken\", \"quantity\": \"1\", \"price\": \"41,000\"}], \"subtotal\": \"41,000\", \"discount\": null, \"service_charge\": null, \"tax\": null, \"total\": \"41,000\", \"cash\": \"50,000\", \"change\": \"9,000\"}",
+     "5": "{\"items\": [{\"name\": \"LE MINERAL\", \"quantity\": null, \"price\": \"8,000\"}], \"subtotal\": \"7,273\", \"discount\": null, \"service_charge\": null, \"tax\": \"727\", \"total\": \"8,000\", \"cash\": \"8,000\", \"change\": null}",
+     "6": "{\"items\": [{\"name\": \"POTATO SAUSAGE BREAD\", \"quantity\": \"1\", \"price\": \"19,000\"}, {\"name\": \"OREO GREEN TEA SPREAD\", \"quantity\": \"1\", \"price\": \"52,000\"}, {\"name\": \"WHITE CHOCO BANANA SPREAD\", \"quantity\": \"1\", \"price\": \"52,000\"}], \"subtotal\": null, \"discount\": null, \"service_charge\": null, \"tax\": null, \"total\": \"123,000\", \"cash\": null, \"change\": null}",
+     "7": "{\"items\": [{\"name\": \"Choco Devil\", \"quantity\": \"1\", \"price\": \"63,636\"}, {\"name\": \"Club Card\", \"quantity\": \"1\", \"price\": \"-9,545\"}], \"subtotal\": \"63,636\", \"discount\": \"-9,545\", \"service_charge\": null, \"tax\": \"5,409\", \"total\": \"59,500\", \"cash\": \"40,500\", \"change\": \"40,500\"}",
+     "8": "{\"items\": [{\"name\": \"TALAM UNGU\", \"quantity\": \"3X\", \"price\": \"19,500\"}, {\"name\": \"MIKA KECIL\", \"quantity\": \"1X\", \"price\": \"0\"}], \"subtotal\": \"11,700\", \"discount\": null, \"service_charge\": null, \"tax\": null, \"total\": \"11,700\", \"cash\": \"20,000\", \"change\": \"8,300\"}",
+     "9": "{\"items\": [{\"name\": \"Tahu Ikan Oma Giok\", \"quantity\": \"1\", \"price\": \"20,000\"}], \"subtotal\": null, \"discount\": null, \"service_charge\": null, \"tax\": null, \"total\": \"20,000\", \"cash\": \"20,000\", \"change\": \"0\"}",
+     "10": "{\"items\": [{\"name\": \"Serbu\", \"quantity\": \"2\", \"price\": \"40.000\"}, {\"name\": \"Choco Peanut Bread\", \"quantity\": \"2\", \"price\": \"20.000\"}], \"subtotal\": null, \"discount\": null, \"service_charge\": null, \"tax\": null, \"total\": \"60.000\", \"cash\": \"60.000\", \"change\": \"0\"}",
+     "11": "{\"items\": [{\"name\": \"Se'I Sapi Sambal Matah ( R )\", \"quantity\": \"1\", \"price\": \"20.000\"}, {\"name\": \"Se'I Sapi Lada Hitam (J)\", \"quantity\": \"1\", \"price\": \"35.000\"}, {\"name\": \"Nasi Putih\", \"quantity\": \"2\", \"price\": \"10.000\"}, {\"name\": \"Milk Shake Coklat\", \"quantity\": \"1\", \"price\": \"16.000\"}], \"subtotal\": \"81.000\", \"discount\": null, \"service_charge\": null, \"tax\": \"8.100\", \"total\": \"89.100\", \"cash\": null, \"change\": \"0\"}",
+     "12": "{\"items\": [{\"name\": \"ES KOPI SUSU\", \"quantity\": \"4\", \"price\": \"72.000\"}], \"subtotal\": null, \"discount\": null, \"service_charge\": null, \"tax\": null, \"total\": \"72.000\", \"cash\": null, \"change\": \"0\"}",
+     "13": "{\"items\": [{\"name\": \"MINERAL 600 ML\", \"quantity\": \"1\", \"price\": \"7,727\"}, {\"name\": \"BULGOGI RICE R\", \"quantity\": \"1\", \"price\": \"33,636\"}], \"subtotal\": \"41,364\", \"discount\": null, \"service_charge\": null, \"tax\": \"4,136\", \"total\": \"45,500\", \"cash\": \"50,000\", \"change\": \"-4,500\"}",
+     "14": "{\"items\": [{\"name\": \"Arem Arem\", \"quantity\": \"2 x\", \"price\": \"24.000\"}, {\"name\": \"Kroket\", \"quantity\": \"1 x\", \"price\": \"12.000\"}], \"subtotal\": \"Rp 36.000\", \"discount\": null, \"service_charge\": null, \"tax\": \"Rp 3.600\", \"total\": \"Rp 39.600\", \"cash\": null, \"change\": null}",
+     "15": "{\"items\": [{\"name\": \"Arem Arem\", \"quantity\": \"2\", \"price\": \"24.000\"}, {\"name\": \"Pepenero Pastel\", \"quantity\": \"2\", \"price\": \"30.000\"}], \"subtotal\": \"Rp 54.000\", \"discount\": null, \"service_charge\": null, \"tax\": \"Rp 5.400\", \"total\": \"Rp 59.400\", \"cash\": \"Rp 100.000\", \"change\": \"Rp 40.600\"}",
+     "16": "{\"items\": [{\"name\": \"1\", \"quantity\": \"1\", \"price\": \"20,000\"}], \"subtotal\": null, \"discount\": null, \"service_charge\": null, \"tax\": null, \"total\": \"20,000\", \"cash\": \"100,000\", \"change\": \"80,000\"}",
+     "17": "{\"items\": [{\"name\": \"LEMONADE 16OZ\", \"quantity\": \"1\", \"price\": \"20,000\"}], \"subtotal\": \"20,000\", \"discount\": null, \"service_charge\": null, \"tax\": null, \"total\": \"20,000\", \"cash\": \"100,000\", \"change\": \"80,000\"}",
+     "18": "{\"items\": [{\"name\": \"beef C roll 3pcs\", \"quantity\": \"1\", \"price\": \"10,000\"}, {\"name\": \"kaya bred\", \"quantity\": \"1\", \"price\": \"15,000\"}], \"subtotal\": null, \"discount\": null, \"service_charge\": null, \"tax\": null, \"total\": \"25,000\", \"cash\": \"100,000\", \"change\": \"75,000\"}",
+     "19": "{\"items\": [{\"name\": \"FUTAMI 17 GREEN TEA (CLAS\", \"quantity\": \"1\", \"price\": \"17,000\"}, {\"name\": \"EGG TART\", \"quantity\": \"1\", \"price\": \"13,000\"}, {\"name\": \"GRAIN CROQUE MONSIEUR\", \"quantity\": \"1\", \"price\": \"17,000\"}], \"subtotal\": null, \"discount\": null, \"service_charge\": null, \"tax\": null, \"total\": \"42,500\", \"cash\": \"50,000\", \"change\": \"7,500\"}"
+    },
+    "rapidocr_text": {
+     "0": "{\"items\": [{\"name\": \"REAL GANACHE\", \"quantity\": \"1\", \"price\": \"16,500\"}, {\"name\": \"EGG TART\", \"quantity\": \"1\", \"price\": \"13,000\"}, {\"name\": \"PIZZA TOAST\", \"quantity\": \"1\", \"price\": \"16,000\"}], \"subtotal\": null, \"discount\": null, \"service_charge\": null, \"tax\": null, \"total\": \"45,500\", \"cash\": \"50,000\", \"change\": \"4,500\"}",
+     "1": "{\"items\": [{\"name\": \"Kopi Susu Kolonel\", \"quantity\": \"1\", \"price\": \"23.000\"}], \"subtotal\": null, \"discount\": null, \"service_charge\": null, \"tax\": null, \"total\": \"23.000\", \"cash\": \"50.000\", \"change\": \"27.000\"}",
+     "2": "{\"items\": [{\"name\": \"S-0valtine\", \"quantity\": \"1\", \"price\": \"20,000\"}], \"subtotal\": \"18,181\", \"discount\": null, \"service_charge\": null, \"tax\": \"1,818\", \"total\": \"20,000\", \"cash\": \"100,000\", \"change\": \"80,000\"}",
+     "3": "{\"items\": [{\"name\": \"M-Carame1 Black Tea\", \"quantity\": \"1X\", \"price\": \"28,000\"}], \"subtotal\": \"28,000\", \"discount\": null, \"service_charge\": null, \"tax\": \"0\", \"total\": \"28,000\", \"cash\": \"28,000\", \"change\": \"0\"}",
+     "4": "{\"items\": [{\"name\": \"BBQ Chicken\", \"quantity\": \"1\", \"price\": \"41,000\"}], \"subtotal\": \"41,000\", \"discount\": null, \"service_charge\": null, \"tax\": null, \"total\": \"41,000\", \"cash\": \"50,000\", \"change\": \"9,000\"}",
+     "5": "{\"items\": [{\"name\": \"LE MINERAL\", \"quantity\": null, \"price\": \"7,273\"}], \"subtotal\": null, \"discount\": null, \"service_charge\": null, \"tax\": \"2,21\", \"total\": \"7,494\", \"cash\": \"8,000\", \"change\": null}",
+     "6": "{\"items\": [{\"name\": \"POTATO SAUSAGE BREAD\", \"quantity\": \"1\", \"price\": \"19,000\"}, {\"name\": \"OREO GREEN TEA SPREAD\", \"quantity\": \"1\", \"price\": \"52,000\"}, {\"name\": \"WHITE CHOCO BANANA SPREAD\", \"quantity\": \"1\", \"price\": \"52,000\"}], \"subtotal\": null, \"discount\": null, \"service_charge\": null, \"tax\": null, \"total\": \"123,000\", \"cash\": null, \"change\": null}",
+     "7": "{\"items\": [{\"name\": \"Choco Devil\", \"quantity\": \"1\", \"price\": \"63,636\"}, {\"name\": \"CP Club Card\", \"quantity\": \"1\", \"price\": \"9,545\"}], \"subtotal\": \"63,636\", \"discount\": \"-9,545\", \"service_charge\": null, \"tax\": \"5,409\", \"total\": \"59,500\", \"cash\": \"100,000\", \"change\": \"40,500\"}",
+     "8": "{\"items\": [{\"name\": \"TALAM UNGU\", \"quantity\": \"3X\", \"price\": \"19,500\"}, {\"name\": \"MIKA KECIL\", \"quantity\": \"1X\", \"price\": \"0\"}], \"subtotal\": \"11,700\", \"discount\": null, \"service_charge\": null, \"tax\": null, \"total\": \"11,700\", \"cash\": \"20,000\", \"change\": \"8,300\"}",
+     "9": "{\"items\": [{\"name\": \"Tahu Ikan Oma Giok\", \"quantity\": \"1\", \"price\": \"20.000\"}], \"subtotal\": null, \"discount\": null, \"service_charge\": null, \"tax\": null, \"total\": \"20.000\", \"cash\": \"20.000\", \"change\": \"0\"}",
+     "10": "{\"items\": [{\"name\": \"Serbu\", \"quantity\": \"2\", \"price\": \"40.000\"}, {\"name\": \"Choco Peanut Bread\", \"quantity\": \"2\", \"price\": \"20.000\"}], \"subtotal\": null, \"discount\": null, \"service_charge\": null, \"tax\": null, \"total\": \"60.000\", \"cash\": \"60.000\", \"change\": \"0\"}",
+     "11": "{\"items\": [{\"name\": \"Sapi Sambal Matah (R)\", \"quantity\": \"1\", \"price\": \"20.000\"}, {\"name\": \"Sapi Lada Hitam (J)\", \"quantity\": \"1\", \"price\": \"35.000\"}, {\"name\": \"Nasi Putih\", \"quantity\": \"2\", \"price\": \"10.000\"}, {\"name\": \"Milk Shake Coklat\", \"quantity\": \"1\", \"price\": \"16.000\"}], \"subtotal\": \"81.000\", \"discount\": null, \"service_charge\": null, \"tax\": \"8.100\", \"total\": \"89.100\", \"cash\": null, \"change\": \"0\"}",
+     "12": "{\"items\": [{\"name\": \"ES KOPI SUSU\", \"quantity\": \"1\", \"price\": \"72.000\"}], \"subtotal\": null, \"discount\": null, \"service_charge\": null, \"tax\": null, \"total\": \"72.000\", \"cash\": null, \"change\": \"0\"}",
+     "13": "{\"items\": [{\"name\": \"MINERAL 600 ML\", \"quantity\": \"1\", \"price\": \"7,727\"}, {\"name\": \"BULGOGI RICE R\", \"quantity\": \"1\", \"price\": \"33,636\"}], \"subtotal\": \"41,364\", \"discount\": null, \"service_charge\": null, \"tax\": \"4,136\", \"total\": \"45,500\", \"cash\": \"50,000\", \"change\": \"-4,500\"}",
+     "14": "{\"items\": [{\"name\": \"Arem Arem\", \"quantity\": \"2x\", \"price\": \"24.000\"}, {\"name\": \"Kroket\", \"quantity\": \"1x\", \"price\": \"12.000\"}], \"subtotal\": \"Rp 36.000\", \"discount\": null, \"service_charge\": null, \"tax\": \"Rp 3.600\", \"total\": \"Rp 39.600\", \"cash\": null, \"change\": null}",
+     "15": "{\"items\": [{\"name\": \"Arem Arem\", \"quantity\": \"2\", \"price\": \"24.000\"}, {\"name\": \"Pepenero Pastel\", \"quantity\": \"2\", \"price\": \"30.000\"}], \"subtotal\": \"Rp 54.000\", \"discount\": null, \"service_charge\": null, \"tax\": \"Rp 5.400\", \"total\": \"Rp 59.400\", \"cash\": \"Rp 100.000\", \"change\": \"Rp 40.600\"}",
+     "16": "{\"items\": [{\"name\": \"100,000\", \"quantity\": null, \"price\": \"100,000\"}], \"subtotal\": null, \"discount\": null, \"service_charge\": null, \"tax\": null, \"total\": \"20,000\", \"cash\": \"100,000\", \"change\": \"80,000\"}",
+     "17": "{\"items\": [{\"name\": \"LEMONADE 16OZ\", \"quantity\": \"x2\", \"price\": \"20,000\"}], \"subtotal\": \"20,000\", \"discount\": null, \"service_charge\": null, \"tax\": null, \"total\": \"20,000\", \"cash\": \"100,000\", \"change\": \"80,000\"}",
+     "18": "{\"items\": [{\"name\": \"beef c roll 3pcs\", \"quantity\": \"1\", \"price\": \"10,000\"}, {\"name\": \"kaya bred\", \"quantity\": \"1\", \"price\": \"15,000\"}], \"subtotal\": null, \"discount\": null, \"service_charge\": null, \"tax\": null, \"total\": \"25,000\", \"cash\": \"100,000\", \"change\": \"75,000\"}",
+     "19": "{\"items\": [{\"name\": \"FUTAMI 17 GREEN TEA (CLAS\", \"quantity\": \"1\", \"price\": \"17,000\"}, {\"name\": \"EGG TART\", \"quantity\": \"1\", \"price\": \"13,000\"}, {\"name\": \"GRAIN CROQUE MONSIEUR\", \"quantity\": \"1\", \"price\": \"17,000\"}], \"subtotal\": null, \"discount\": null, \"service_charge\": null, \"tax\": null, \"total\": \"42,500\", \"cash\": \"50,000\", \"change\": \"7,500\"}"
+    }
+   }
+  }
+ }
+}

@@ -4,14 +4,16 @@ from __future__ import annotations
 
 from decimal import Decimal
 
-from .schemas import Extraction, Issue, parse_amount
+from .schemas import Extraction, Issue, parse_amount, printed_amounts
 
 
 def _close(a: Decimal, b: Decimal, tol: float) -> bool:
     return abs(a - b) <= max(Decimal("1"), abs(b) * Decimal(str(tol)))
 
 
-def validate(ex: Extraction, tolerance: float = 0.005) -> Extraction:
+def validate(ex: Extraction, tolerance: float = 0.005, text: str | None = None) -> Extraction:
+    """`text` is the document text the extraction came from. Leave it out after a human correction, which may rightly
+    differ from what OCR read."""
     r = ex.receipt
     issues: list[Issue] = []
     total, subtotal, cash, change = (r.amount(f) for f in ("total", "subtotal", "cash", "change"))
@@ -21,6 +23,9 @@ def validate(ex: Extraction, tolerance: float = 0.005) -> Extraction:
         issues.append(Issue(code="missing_total", message="No grand total found."))
     elif total <= 0:
         issues.append(Issue(code="non_positive_total", message=f"Total {total} is not positive."))
+    elif text is not None and abs(total) not in printed_amounts(text):
+        # A model can return a total that OCR misread or lost. It is often right, but nothing on the page confirms it.
+        issues.append(Issue(code="total_not_in_text", message=f"Total {total} does not appear in the document text."))
 
     for field in ("total", "subtotal", "tax", "cash", "change"):
         raw = getattr(r, field)

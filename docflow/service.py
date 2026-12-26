@@ -66,7 +66,7 @@ def process_document(
 
     ocr = read_document(data, filename)
     extractor = extractor or build_extractor(settings.extractor)
-    ex = validate(extractor.extract(ocr.text), settings.amount_tolerance)
+    ex = validate(extractor.extract(ocr.text), settings.amount_tolerance, ocr.text)
     doc = Document(
         sha256=digest,
         filename=filename[:255],

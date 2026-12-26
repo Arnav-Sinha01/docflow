@@ -93,6 +93,8 @@ class LLMExtractor:
             "think": False,
             "options": {"temperature": 0, "num_ctx": 4096},
         }
+        if self.settings.llm_repeat_penalty is not None:
+            payload["options"]["repeat_penalty"] = self.settings.llm_repeat_penalty
         try:
             resp = self.client.post("/api/chat", json=payload)
         except httpx.HTTPError as exc:

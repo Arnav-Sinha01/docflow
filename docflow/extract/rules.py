@@ -5,10 +5,7 @@ from __future__ import annotations
 import re
 import time
 
-from ..schemas import Extraction, LineItem, Receipt
-
-AMOUNT = r"-?\(?(?:rp\.?|rs\.?|inr|idr|\$|₹)?\s*(?:\d{1,3}(?:[.,]\d{3})+(?:[.,]\d{1,2})?|\d+(?:[.,]\d{1,2})?)\)?(?!\d)"
-_AMOUNT_RE = re.compile(AMOUNT, re.I)
+from ..schemas import AMOUNT, AMOUNT_RE, Extraction, LineItem, Receipt
 
 COUNT = "_count"  # pseudo-field: the line is claimed, its number is never stored
 
@@ -34,7 +31,7 @@ _SKIP_ITEM = re.compile(r"\b(total|qty|items?|tel|phone|date|time|table|kasir|ca
 
 
 def last_amount(line: str) -> str | None:
-    found = [m.group(0).strip() for m in _AMOUNT_RE.finditer(line) if re.search(r"\d", m.group(0))]
+    found = [m.group(0).strip() for m in AMOUNT_RE.finditer(line) if re.search(r"\d", m.group(0))]
     return found[-1] if found else None
 
 
