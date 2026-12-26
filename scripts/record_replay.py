@@ -79,7 +79,7 @@ def export(c: httpx.Client) -> None:
             "what": (
                 f"{len(docs)} receipt photos from the CORD-v2 test set (CC BY 4.0). Each was read by OCR, then by the rules, "
                 "the fine-tuned 0.5B model and Qwen2.5-3B in turn, stopping at the first record that passed every check. "
-                f"{flagged} never passed and went to the review queue; I reviewed {reviewed} of them and left the rest for you. "
+                f"{flagged} never passed and went to the review queue; {reviewed} were reviewed for this recording and the rest are left for you. "
                 "The dataset blurs shop names, so the merchant field often holds the first readable line instead."
             ),
         },

@@ -1,7 +1,7 @@
 {
  "recorded": {
   "date": "2026-12-26",
-  "what": "13 receipt photos from the CORD-v2 test set (CC BY 4.0). Each was read by OCR, then by the rules, the fine-tuned 0.5B model and Qwen2.5-3B in turn, stopping at the first record that passed every check. 6 never passed and went to the review queue; I reviewed 4 of them and left the rest for you. The dataset blurs shop names, so the merchant field often holds the first readable line instead."
+  "what": "13 receipt photos from the CORD-v2 test set (CC BY 4.0). Each was read by OCR, then by the rules, the fine-tuned 0.5B model and Qwen2.5-3B in turn, stopping at the first record that passed every check. 6 never passed and went to the review queue; 4 were reviewed for this recording and the rest are left for you. The dataset blurs shop names, so the merchant field often holds the first readable line instead."
  },
  "documents": [
   {
